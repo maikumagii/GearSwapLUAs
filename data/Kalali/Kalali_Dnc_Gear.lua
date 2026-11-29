@@ -164,24 +164,26 @@ function init_gear_sets()
     sets.precast.FC.Utsusemi = set_combine(sets.precast.FC, { body = "Passion Jacket" })
     sets.midcast.Utsusemi = set_combine(sets.midcast.FastRecast, { body = "Passion Jacket" })
 
-    -- Malignance gives 31% DT; Null Loop and both rings bring the default to 51%.
+    -- Hybrid default: Malignance alone gives 31% DT, so neck and rings go to offense.
+    -- Hybrid Mode PDT adds Null Loop, Murky and Moonlight back for the 50% cap.
     sets.engaged = {
         ammo = "Aurgelmir Orb +1",
         head = "Malignance Chapeau",
-        neck = "Null Loop",
+        neck = gear.jse_neck,
         ear1 = "Telos Earring",
         ear2 = "Sherida Earring",
         body = "Malignance Tabard",
         hands = "Malignance Gloves",
-        ring1 = "Murky Ring",
-        ring2 = "Moonlight Ring",
+        ring1 = "Ilabrat Ring",
+        ring2 = "Epona's Ring",
         back = "Null Shawl",
-        waist = "Reiki Yotai",
+        waist = "Sailfi Belt +1",
         legs = "Malignance Tights",
         feet = "Malignance Boots"
     }
-    -- Reiki supplies 7 DW for capped magic haste with DNC's level-99 DW trait.
-    -- Extra Melee Mode None keeps the base DW; add overlays as haste support falls.
+    -- DNC's trait gives 35% DW; capped gear and magic haste need 36%, and Haste
+    -- Samba's job ability haste covers the gap, so the default carries no DW gear.
+    -- Add overlays as haste support falls; DWMax brings back Reiki Yotai.
     sets.Suppa = { ear1 = "Suppanomimi" }
     sets.DWEarrings = { ear1 = "Suppanomimi", ear2 = "Eabani Earring" }
     sets.DWMax = {
@@ -456,8 +458,16 @@ end
 
 -- Select default macro book on initial load or subjob change.
 function select_default_macro_book()
-    -- Default macro set/book: page 1 of book 1 for every subjob.
-    set_macro_page(1, 1)
+    -- Book 6 is DNC-only; book 1 set 1 belongs to BLU. Reruns on subjob change.
+    if player.sub_job == 'WAR' then
+        set_macro_page(2, 6)
+    elseif player.sub_job == 'SAM' then
+        set_macro_page(3, 6)
+    elseif player.sub_job == 'NIN' then
+        set_macro_page(4, 6)
+    else
+        set_macro_page(1, 6) -- DRG/Etc
+    end
 end
 
 function user_job_lockstyle()
