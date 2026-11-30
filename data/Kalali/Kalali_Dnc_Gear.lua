@@ -50,7 +50,7 @@ function character_user_job_setup()
     gear.af3_body = 'Maculele Casaque +1'              -- Maculele Casaque: Striking Flourish.
     gear.af3_hands = 'Maculele Bangles +3'             -- Maculele Bangles: Reverse Flourish / skillchain bonus.
     gear.af3_legs = 'Maculele Tights +1'
-    gear.af3_feet = 'Maculele Toe Shoes +1'
+    gear.af3_feet = 'Maculele Toe Shoes +3'
     -- Aeneas / Taming Sari are future weapons, not owned entries.
 
     send_command('bind @` gs c step')
@@ -133,9 +133,10 @@ function init_gear_sets()
     sets.precast.Waltz['Healing Waltz'] = {}
 
     -- Default physical WS foundation; specific multihit / critical sets follow.
+    -- Maculele Tiara +3 beats R20 Nyame Helm: WSD 12 vs 8, Acc/Att 61/71 vs 40/55, DEX 38 vs 25.
     sets.precast.WS = {
         ammo = "Oshasha's Treatise",
-        head = "Nyame Helm",
+        head = gear.af3_head,
         neck = gear.jse_neck,
         ear1 = "Moonshade Earring",
         ear2 = "Ishvara Earring",
@@ -164,11 +165,13 @@ function init_gear_sets()
     sets.precast.FC.Utsusemi = set_combine(sets.precast.FC, { body = "Passion Jacket" })
     sets.midcast.Utsusemi = set_combine(sets.midcast.FastRecast, { body = "Passion Jacket" })
 
-    -- Hybrid default: Malignance alone gives 31% DT, so neck and rings go to offense.
+    -- Hybrid default: Maculele Tiara/Toe Shoes +3 with Malignance body, hands and
+    -- legs keep 31% DT (feet -10% offsets the Chapeau's and Boots' -6/-4%) while
+    -- adding STP +5, Acc +21 and Att +131, so neck and rings go to offense.
     -- Hybrid Mode PDT adds Null Loop, Murky and Moonlight back for the 50% cap.
     sets.engaged = {
         ammo = "Aurgelmir Orb +1",
-        head = "Malignance Chapeau",
+        head = gear.af3_head,
         neck = gear.jse_neck,
         ear1 = "Telos Earring",
         ear2 = "Sherida Earring",
@@ -179,7 +182,7 @@ function init_gear_sets()
         back = "Null Shawl",
         waist = "Sailfi Belt +1",
         legs = "Malignance Tights",
-        feet = "Malignance Boots"
+        feet = gear.af3_feet
     }
     -- DNC's trait gives 35% DW; capped gear and magic haste need 36%, and Haste
     -- Samba's job ability haste covers the gap, so the default carries no DW gear.
@@ -202,8 +205,7 @@ function init_gear_sets()
         hands = "Adhemar Wrist. +1",
         ring1 = "Ilabrat Ring",
         ring2 = "Epona's Ring",
-        waist = "Sailfi Belt +1",
-        feet = gear.herculean_ta_feet
+        waist = "Sailfi Belt +1"
     })
 
     -- Ruthless Stroke: favor WSD for the high-fTP first hit, with DEX / AGI stats.
@@ -229,8 +231,7 @@ function init_gear_sets()
         ring1 = "Ilabrat Ring",
         ring2 = "Epona's Ring",
         waist = "Fotia Belt",
-        legs = "Gleti's Breeches",
-        feet = gear.herculean_ta_feet
+        legs = "Gleti's Breeches"
     })
     sets.precast.WS['Pyrrhic Kleos'] = set_combine(sets.precast.WS['Evisceration'], {
         body = "Adhemar Jacket +1",
@@ -239,6 +240,7 @@ function init_gear_sets()
     sets.precast.WS['Dancing Edge'] = set_combine(sets.precast.WS['Pyrrhic Kleos'], {})
     sets.precast.WS['Aeolian Edge'] = set_combine(sets.precast.WS, {
         ammo = "Pemphredo Tathlum",
+        head = "Nyame Helm", -- Magic Atk. Bonus +30; Maculele Tiara has none.
         neck = "Sibyl Scarf",
         ear1 = "Moonshade Earring",
         ear2 = "Friomisi Earring",
@@ -315,12 +317,14 @@ function init_gear_sets()
     -- Match each offense mode to a complete defensive overlay.
     for _, mode in ipairs({ 'Normal', 'SomeAcc', 'Acc', 'FullAcc', 'Fodder' }) do
         local melee = mode == 'Normal' and sets.engaged or sets.engaged[mode]
+        -- Maculele Bangles/Toe Shoes +3 (-11/-10% DT) replace Malignance Gloves/Boots
+        -- (-5/-4%): +12% DT for -9 STP; the Chapeau stays for its -6% DT.
         melee.PDT = set_combine(melee, {
             head = "Malignance Chapeau",
             body = "Malignance Tabard",
-            hands = "Malignance Gloves",
+            hands = gear.af3_hands,
             legs = "Malignance Tights",
-            feet = "Malignance Boots",
+            feet = gear.af3_feet,
             ammo = "Staunch Tathlum +1",
             neck = "Null Loop",
             ear1 = "Alabaster Earring",

@@ -2333,17 +2333,6 @@ Machine-oriented owned gear index for future GearSwap Lua work.
         ]
       },
       {
-        "name": "Herculean Boots",
-        "augments": [
-          "Accuracy+12 Attack+27",
-          "\"Triple Atk.\"+4%",
-          "AGI+6"
-        ],
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:gear.herculean_ta_feet"
-        ]
-      },
-      {
         "name": "Karagoz Scarpe +2",
         "sources": [
           "data/Kalali/Kalali_Pup_Gear.lua:feet",
@@ -2373,6 +2362,13 @@ Machine-oriented owned gear index for future GearSwap Lua work.
         "sources": [
           "data/Kalali/Kalali_Rdm_Gear.lua:feet",
           "data/Kalali/Kalali_Rdm_Gear.lua:gear.af3_feet"
+        ]
+      },
+      {
+        "name": "Maculele Toe Shoes +3",
+        "sources": [
+          "data/Kalali/Kalali_Dnc_Gear.lua:gear.af3_feet",
+          "user-confirmed:dnc-maculele-plus3"
         ]
       },
       {
