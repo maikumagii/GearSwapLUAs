@@ -49,13 +49,13 @@ function character_user_job_setup()
 
     --gear.mnd_enfeebling_jse_back = {name="Sucellos's Cape",augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','MND+10','Haste+10','Damage taken-5%',}}
     --gear.int_enfeebling_jse_back = {name="Sucellos's Cape",augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','Haste+10',}}
-    --gear.str_wsd_jse_back = {name="Sucellos's Cape",augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%','Damage taken-5%',}}
+    gear.str_wsd_jse_back = {name="Sucellos's Cape",augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%'}}
     --gear.physical_mnd_wsd_jse_back = {name="Sucellos's Cape",augments={'MND+20','Accuracy+20 Attack+20','MND+10','Weapon skill damage +10%','Damage taken-5%',}}
     gear.magical_mnd_wsd_jse_back = { name = "Sucellos's Cape", augments = { 'MND+20', 'Mag. Acc+20/Mag. Dmg.+20', 'MND+10', 'Weapon skill damage +10%' } }
     --gear.int_wsd_jse_back = {name="Sucellos's Cape",augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','Weapon skill damage +10%','Damage taken-5%',}}
-    gear.nuke_jse_back = { name = "Sucellos's Cape", augments = { 'INT+20', 'Mag. Acc+20/Mag. Dmg.+20', '"Mag. Atk. Bns."+10', 'Phys. dmg. taken-10%', } }      --TODO
-    gear.tp_jse_back = { name = "Sucellos's Cape", augments = { 'DEX+20', 'Accuracy+20 Attack+20', --[[ 'Accuracy+10',]] '"Store TP"+10', 'Phys. dmg. taken-10%' } }
-    gear.cure_jse_back = { name = "Sucellos's Cape", augments = { 'MND+20', 'Mag. Acc+20/Mag. Dmg.+20', 'MND+9', '"Fast Cast"+10%', 'Phys. dmg. taken-10%', } } --TODO
+    gear.nuke_jse_back = { name = "Sucellos's Cape", augments = { 'INT+20', 'Mag. Acc+20/Mag. Dmg.+20', 'INT+10', '"Mag. Atk. Bns."+10', 'Phys. dmg. taken-10%', } }      --TODO
+    gear.tp_jse_back = { name = "Sucellos's Cape", augments = { 'DEX+20', 'Accuracy+20 Attack+20', 'Accuracy+9', '"Store TP"+10', 'Phys. dmg. taken-10%' } }
+    gear.cure_jse_back = { name = "Sucellos's Cape", augments = { 'MND+20', 'Mag. Acc+20/Mag. Dmg.+20', 'MND+10', '"Fast Cast"+10%', 'Phys. dmg. taken-10%', } } --TODO
     
     gear.ghostfyre_enhancing_skill_cape = { name = "Ghostfyre Cape", augments = { 'Mag. Acc.+9', 'Enfb.mag. skill +6', 'Enha.mag. skill +10', 'Enh. Mag. eff. dur. +11' } }
     gear.ghostfyre_enhancing_duration_cape = { name = "Ghostfyre Cape", augments = { 'Mag. Acc.+4', 'Enfb.mag. skill +1', 'Enha.mag. skill +7', 'Enh. Mag. eff. dur. +20' } }
@@ -71,9 +71,7 @@ function character_user_job_setup()
     gear.mnd_enfeebling_jse_back = gear.magical_mnd_wsd_jse_back
     gear.int_enfeebling_jse_back = gear.nuke_jse_back
     gear.int_wsd_jse_back = gear.nuke_jse_back
-    gear.str_wsd_jse_back = gear.magical_mnd_wsd_jse_back
     gear.physical_mnd_wsd_jse_back = gear.magical_mnd_wsd_jse_back
-    gear.str_wsd_jse_back = gear.physical_mnd_wsd_jse_back
 
     -- JSE Weapon/Neck/Earring
     gear.jse_ear2 = "Leth. Earring +2"

@@ -16,7 +16,7 @@ function character_user_job_setup()
     default_dual_weapons = 'DualNaegling'
 
     gear.melee_dw_back = {}
-    gear.melee_str_wsd_back = { name = "Intarabus's Cape", augments = { 'STR+20', 'Accuracy+20 Attack+20', 'Weapon skill damage +10%', } }
+    gear.melee_str_wsd_back = { name = "Intarabus's Cape", augments = { 'STR+20', 'Accuracy+20 Attack+20', 'STR+10', 'Weapon skill damage +10%', } }
     gear.melee_chr_wsd_back = gear.melee_str_wsd_back
     gear.melee_dex_wsd_back = gear.melee_str_wsd_back
     gear.melee_int_wsd_back = gear.melee_str_wsd_back

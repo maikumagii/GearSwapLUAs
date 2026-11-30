@@ -38,7 +38,7 @@ Machine-oriented owned gear index for future GearSwap Lua work.
     "ear",
     "ring"
   ],
-  "total_slot_entries": 491,
+  "total_slot_entries": 493,
   "slots": {
     "main": [
       {
@@ -1038,6 +1038,13 @@ Machine-oriented owned gear index for future GearSwap Lua work.
         ]
       },
       {
+        "name": "Maculele Tiara +3",
+        "sources": [
+          "data/Kalali/Kalali_Dnc_Gear.lua:gear.af3_head",
+          "user-confirmed:dnc-maculele-plus3"
+        ]
+      },
+      {
         "name": "Malignance Chapeau",
         "sources": [
           "data/Kalali/Kalali_Blu_Gear.lua:head",
@@ -1746,6 +1753,13 @@ Machine-oriented owned gear index for future GearSwap Lua work.
         "name": "Leyline Gloves",
         "sources": [
           "data/Kalali/Kalali_Pld_Gear.lua:hands"
+        ]
+      },
+      {
+        "name": "Maculele Bangles +3",
+        "sources": [
+          "data/Kalali/Kalali_Dnc_Gear.lua:gear.af3_hands",
+          "user-confirmed:dnc-maculele-plus3"
         ]
       },
       {
@@ -3241,6 +3255,7 @@ Machine-oriented owned gear index for future GearSwap Lua work.
         "augments": [
           "STR+20",
           "Accuracy+20 Attack+20",
+          "STR+10",
           "Weapon skill damage +10%"
         ],
         "sources": [
@@ -3451,6 +3466,7 @@ Machine-oriented owned gear index for future GearSwap Lua work.
         "augments": [
           "DEX+20",
           "Accuracy+20 Attack+20",
+          "Accuracy+9",
           "\"Store TP\"+10",
           "Phys. dmg. taken-10%"
         ],
@@ -3464,6 +3480,7 @@ Machine-oriented owned gear index for future GearSwap Lua work.
         "augments": [
           "INT+20",
           "Mag. Acc+20/Mag. Dmg.+20",
+          "INT+10",
           "\"Mag. Atk. Bns.\"+10",
           "Phys. dmg. taken-10%"
         ],
@@ -3486,7 +3503,19 @@ Machine-oriented owned gear index for future GearSwap Lua work.
           "data/Kalali/Kalali_Rdm_Gear.lua:back",
           "data/Kalali/Kalali_Rdm_Gear.lua:gear.magical_mnd_wsd_jse_back",
           "data/Kalali/Kalali_Rdm_Gear.lua:gear.mnd_enfeebling_jse_back",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.physical_mnd_wsd_jse_back",
+          "data/Kalali/Kalali_Rdm_Gear.lua:gear.physical_mnd_wsd_jse_back"
+        ]
+      },
+      {
+        "name": "Sucellos's Cape",
+        "augments": [
+          "STR+20",
+          "Accuracy+20 Attack+20",
+          "STR+10",
+          "Weapon skill damage +10%"
+        ],
+        "sources": [
+          "data/Kalali/Kalali_Rdm_Gear.lua:back",
           "data/Kalali/Kalali_Rdm_Gear.lua:gear.str_wsd_jse_back"
         ]
       },
@@ -3495,7 +3524,7 @@ Machine-oriented owned gear index for future GearSwap Lua work.
         "augments": [
           "MND+20",
           "Mag. Acc+20/Mag. Dmg.+20",
-          "MND+9",
+          "MND+10",
           "\"Fast Cast\"+10%",
           "Phys. dmg. taken-10%"
         ],
