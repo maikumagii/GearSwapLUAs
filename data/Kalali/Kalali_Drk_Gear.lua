@@ -9,14 +9,15 @@ function character_user_job_setup()
     state.MagicalDefenseMode:options('MDT')
     state.ResistDefenseMode:options('MEVA')
     state.IdleMode:options('Normal', 'PDT', 'Refresh')
-    state.Weapons:options('None', 'Loxotic', 'Lycurgos', 'Naegling', 'CrepuscularScythe')
+    state.Weapons:options('None', 'Loxotic', 'Lycurgos', 'Naegling', 'Dolichenus', 'CrepuscularScythe')
     state.WeaponSets:options('Default')
-    weapon_sets = { Default = { 'None', 'Loxotic', 'Lycurgos', 'Naegling', 'CrepuscularScythe' } }
+    weapon_sets = { Default = { 'None', 'Loxotic', 'Lycurgos', 'Naegling', 'Dolichenus', 'CrepuscularScythe' } }
     default_weapons = 'Naegling'
     autows_list = {
         Loxotic = 'Judgment',
         Lycurgos = 'Steel Cyclone',
         Naegling = 'Savage Blade',
+        Dolichenus = 'Decimation',
         CrepuscularScythe = 'Cross Reaper'
     }
     autows = 'Savage Blade'
@@ -135,6 +136,8 @@ function init_gear_sets()
     sets.weapons.Loxotic = { main = "Loxotic Mace +1", sub = "Blurred Shield +1" }
     sets.weapons.Lycurgos = { main = "Lycurgos", sub = "Utu Grip" }
     sets.weapons.Naegling = { main = "Naegling", sub = "Blurred Shield +1" }
+    -- Dolichenus: Decimation damage +120% (main hand), grants Decimation without the axe quest.
+    sets.weapons.Dolichenus = { main = "Dolichenus", sub = "Blurred Shield +1" }
     sets.weapons.CrepuscularScythe = { main = "Crepuscular Scythe", sub = "Utu Grip" }
     sets.DrainWeapon = {} -- No owned Drain weapon; preserve current melee weapons/TP.
     sets.AbsorbWeapon = {}
@@ -284,6 +287,11 @@ function init_gear_sets()
         waist = "Fotia Belt"
     })
     sets.precast.WS['Entropy'] = set_combine(sets.precast.WS['Resolution'], { ring2 = "Metamor. Ring +1" })
+    -- Decimation: 3 hits, 50% STR, flat fTP (TP only affects accuracy). Use the multi-hit
+    -- Resolution build, but swap Moonshade for a Double Attack earring.
+    sets.precast.WS['Decimation'] = set_combine(sets.precast.WS['Resolution'], { ear1 = "Cessance Earring" })
+    sets.MaxTP['Decimation'] = {}
+    sets.AccMaxTP['Decimation'] = {}
     -- Great sword sets remain ready for an owned weapon to be added later.
     sets.precast.WS['Sanguine Blade'] = set_combine(sets.precast.WS, {
         ammo = "Pemphredo Tathlum",
@@ -427,6 +435,17 @@ function init_gear_sets()
         legs = "Sakpata's Cuisses",
     })
     sets.precast.WS['Resolution'].HighBuffAcc = set_combine(sets.precast.WS['Resolution'].HighBuff, {
+        neck = "Null Loop",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        waist = "Null Belt",
+    })
+    sets.precast.WS['Decimation'].HighBuff = set_combine(sets.precast.WS['Decimation'], {
+        ammo = "Crepuscular Pebble",
+        ring2 = "Ephramad's Ring",
+        ring1 = "Sroda Ring",
+        legs = "Sakpata's Cuisses",
+    })
+    sets.precast.WS['Decimation'].HighBuffAcc = set_combine(sets.precast.WS['Decimation'].HighBuff, {
         neck = "Null Loop",
         ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
         waist = "Null Belt",

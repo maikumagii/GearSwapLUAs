@@ -58,8 +58,10 @@ send_command('bind ^@!backspace gs c buffup')            --Buffup macro because 
 
 NotifyBuffs = S { 'doom', 'petrification' }
 
-local dual_wield_default_jobs = S { 'BLU', 'COR', 'BRD', 'RDM' }
+local dual_wield_default_jobs = S { 'BLU', 'COR', 'BRD', 'RDM', 'DNC' }
 local dual_wield_sub_jobs = S { 'NIN', 'DNC' }
+-- Main jobs whose Dual Wield trait is always present at 99, so they never depend on trait detection.
+local dual_wield_main_jobs = S { 'NIN', 'DNC' }
 local base_set_dual_wield = set_dual_wield
 local dual_wield_defaults_retry_count = 0
 
@@ -75,7 +77,9 @@ local function has_dual_wield_trait()
 end
 
 local function player_can_dual_wield()
-    return can_dual_wield or has_dual_wield_trait() or (player and player.sub_job and dual_wield_sub_jobs:contains(player.sub_job))
+    return can_dual_wield or has_dual_wield_trait()
+        or (player and player.main_job and dual_wield_main_jobs:contains(player.main_job))
+        or (player and player.sub_job and dual_wield_sub_jobs:contains(player.sub_job))
 end
 
 local function apply_dual_wield_weapon_defaults()
@@ -130,7 +134,11 @@ end
 
 function set_dual_wield()
     if base_set_dual_wield then
-        base_set_dual_wield()
+        -- The base trait lookup errors on trait ids missing from resources; don't let that leave DW unset.
+        local ok, err = pcall(base_set_dual_wield)
+        if not ok then
+            print('set_dual_wield: ' .. tostring(err))
+        end
     else
         can_dual_wield = player_can_dual_wield()
     end

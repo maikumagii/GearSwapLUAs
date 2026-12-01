@@ -6,13 +6,14 @@ function character_user_job_setup()
     state.MagicalDefenseMode:options('MDT')
     state.ResistDefenseMode:options('MEVA')
     state.IdleMode:options('Normal', 'PDT')
-    state.Weapons:options('Chango', 'ShiningOne', 'Loxotic', 'Naegling', 'Proc')
+    state.Weapons:options('Chango', 'ShiningOne', 'Loxotic', 'Naegling', 'Dolichenus', 'Proc')
 
     autows_list = {
         Loxotic = 'Judgment',
         Chango = 'Upheaval',
         ShiningOne = 'Impulse Drive',
         Naegling = 'Savage Blade',
+        Dolichenus = 'Decimation',
         Proc = 'Seraph Strike',
     }
 
@@ -101,6 +102,8 @@ function init_gear_sets()
     sets.weapons.ShiningOne = { main = "Shining One", sub = "Utu Grip" }
     sets.weapons.Loxotic = { main = "Loxotic Mace +1", sub = "Blurred Shield +1" }
     sets.weapons.Naegling = { main = "Naegling", sub = "Blurred Shield +1" }
+    -- Dolichenus: Decimation damage +120% (main hand), grants Decimation without the axe quest.
+    sets.weapons.Dolichenus = { main = "Dolichenus", sub = "Blurred Shield +1" }
     sets.weapons.Proc = { main = "Loxotic Mace +1", sub = "Blurred Shield +1" }
 
     --------------------------------------
@@ -258,6 +261,15 @@ function init_gear_sets()
         ring1 = gear.niqmaddu_ring,
     })
     sets.precast.WS["Ukko's Fury"].Acc = set_combine(sets.precast.WS["Ukko's Fury"], ws_acc_overrides)
+    -- Decimation: 3 hits, 50% STR, flat fTP (TP only affects accuracy), so Moonshade is wasted.
+    -- WSD only boosts the first hit; favor multi-attack for the extra hits.
+    sets.precast.WS['Decimation'] = set_combine(sets.precast.WS, {
+        ear1 = "Schere Earring",
+        ear2 = gear.jse_ear2,
+        ring1 = gear.niqmaddu_ring,
+        back = gear.da_jse_back,
+    })
+    sets.precast.WS['Decimation'].Acc = set_combine(sets.precast.WS['Decimation'], ws_acc_overrides)
 
     -- HighBuff: attack-capped physical WS; preserve WS stats, WSD and TP bonus.
     sets.precast.WS.HighBuff = set_combine(sets.precast.WS, {
@@ -333,6 +345,15 @@ function init_gear_sets()
     sets.precast.WS["Ukko's Fury"].HighBuffAcc = set_combine(sets.precast.WS["Ukko's Fury"].HighBuff, {
         neck = "Null Loop",
         ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        waist = "Null Belt",
+    })
+    sets.precast.WS['Decimation'].HighBuff = set_combine(sets.precast.WS['Decimation'], {
+        ammo = "Crepuscular Pebble",
+        legs = gear.af3_legs,
+        hands = "Sakpata's Gauntlets",
+    })
+    sets.precast.WS['Decimation'].HighBuffAcc = set_combine(sets.precast.WS['Decimation'].HighBuff, {
+        neck = "Null Loop",
         waist = "Null Belt",
     })
 
@@ -463,6 +484,9 @@ function init_gear_sets()
         legs = gear.af3_legs,
     })
     sets.engaged.Naegling = make_weapon_engaged_set({
+        legs = gear.af3_legs,
+    })
+    sets.engaged.Dolichenus = make_weapon_engaged_set({
         legs = gear.af3_legs,
     })
     sets.engaged.Proc = make_weapon_engaged_set()

@@ -8,10 +8,12 @@ function character_user_job_setup()
     state.MagicalDefenseMode:options('MDT')
     state.ResistDefenseMode:options('MEVA')
     state.IdleMode:options('Normal', 'PDT', 'Refresh')
-    state.Weapons:options('None', 'Tauret', 'RudraTPBonus', 'DualPrime', 'DualPrimeTP')
+    state.Weapons:options('DualPrimeTP', 'None', 'Tauret', 'RudraTPBonus', 'DualPrime')
     state.WeaponSets:options('Default')
-    weapon_sets = { Default = { 'None', 'Tauret', 'RudraTPBonus', 'DualPrime', 'DualPrimeTP' } }
-    default_weapons = 'Tauret'
+    weapon_sets = { Default = { 'DualPrimeTP', 'None', 'Tauret', 'RudraTPBonus', 'DualPrime' } }
+    -- DNC always dual wields; the library ignores default_dual_weapons for native DW jobs,
+    -- so default_weapons also points at the dual set (used by `gs c weapons default`).
+    default_weapons = 'DualPrimeTP'
     default_dual_weapons = 'DualPrimeTP'
     autows_list = { Tauret = 'Evisceration', RudraTPBonus = "Rudra's Storm" }
     -- Stage 3: Ruthless Stroke / Prime aftermath are available only in Sortie.
@@ -26,7 +28,8 @@ function character_user_job_setup()
         'DWMax'
     }
 
-    -- Sortie earring effects require the right ear. Random augment rolls are unrecorded.
+    -- Sortie earring effects require the right ear. User-confirmed augments:
+    -- Accuracy+13, Magic Accuracy+13, "Store TP"+4. Equipped by name: only one copy is owned.
     gear.jse_ear2 = "Macu. Earring +1"
     gear.jse_neck = "Etoile Gorget +2" -- Rank 25: fully augmented.
 
@@ -43,7 +46,7 @@ function character_user_job_setup()
     gear.af2_head = 'Horos Tiara +2' -- Horos Tiara: Trance.
     gear.af2_body = 'Horos Casaque +1'   -- Horos Casaque: No Foot Rise.
     gear.af2_hands = ''
-    gear.af2_legs = 'Horos Tights +3' -- Horos Tights: Jig / Saber Dance.
+    gear.af2_legs = 'Horos Tights +4' -- Horos Tights: Jig / Saber Dance.
     gear.af2_feet = 'Horos T. Shoes +2'              -- Horos Toe Shoes: Step accuracy / TP cost.
 
     gear.af3_head = 'Maculele Tiara +3'                -- Maculele Tiara: Climactic Flourish.
@@ -209,15 +212,18 @@ function init_gear_sets()
     })
 
     -- Ruthless Stroke: favor WSD for the high-fTP first hit, with DEX / AGI stats.
+    -- Horos +4 beats R20 Nyame legs here: AGI 30 vs 34 is only -1 WSC at 25% AGI,
+    -- against +3 WSD, +10 accuracy and +19 attack.
     -- Existing accuracy-variant generation below also covers this set.
     sets.precast.WS['Ruthless Stroke'] = set_combine(sets.precast.WS, {
+        legs = gear.af2_legs,
         ring2 = "Ilabrat Ring"
     })
     sets.MaxTP['Ruthless Stroke'] = { ear1 = "Telos Earring" }
     sets.AccMaxTP['Ruthless Stroke'] = { ear1 = "Cessance Earring" }
 
-    -- Horos +3 has 10 WSD, 45 accuracy and 64 attack versus R20 Nyame's
-    -- 9 WSD, 40 accuracy and 55 attack. Keep Nyame for Ruthless Stroke's AGI.
+    -- Horos +4 has 12 WSD, 50 accuracy and 74 attack versus R20 Nyame's
+    -- 9 WSD, 40 accuracy and 55 attack.
     sets.precast.WS["Rudra's Storm"] = set_combine(sets.precast.WS, { legs = gear.af2_legs })
     sets.precast.WS['Shark Bite'] = set_combine(sets.precast.WS, { legs = gear.af2_legs })
     sets.precast.WS['Evisceration'] = set_combine(sets.precast.WS, {
@@ -462,16 +468,8 @@ end
 
 -- Select default macro book on initial load or subjob change.
 function select_default_macro_book()
-    -- Book 6 is DNC-only; book 1 set 1 belongs to BLU. Reruns on subjob change.
-    if player.sub_job == 'WAR' then
-        set_macro_page(2, 6)
-    elseif player.sub_job == 'SAM' then
-        set_macro_page(3, 6)
-    elseif player.sub_job == 'NIN' then
-        set_macro_page(4, 6)
-    else
-        set_macro_page(1, 6) -- DRG/Etc
-    end
+    -- DNC uses book 12, page 1 for every subjob. set_macro_page(page, book).
+    set_macro_page(1, 12)
 end
 
 function user_job_lockstyle()

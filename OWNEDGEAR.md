@@ -99,6 +99,14 @@ Machine-oriented owned gear index for future GearSwap Lua work.
         ]
       },
       {
+        "name": "Dolichenus",
+        "sources": [
+          "data/Kalali/Kalali_Drk_Gear.lua:main",
+          "data/Kalali/Kalali_War_Gear.lua:main",
+          "user-confirmed:dolichenus"
+        ]
+      },
+      {
         "name": "Daybreak",
         "sources": [
           "data/Kalali/Kalali_Brd_Gear.lua:main",
@@ -2060,6 +2068,13 @@ Machine-oriented owned gear index for future GearSwap Lua work.
         ]
       },
       {
+        "name": "Horos Tights +4",
+        "sources": [
+          "data/Kalali/Kalali_Dnc_Gear.lua:gear.af2_legs",
+          "user-confirmed:dnc-horos-tights-plus4"
+        ]
+      },
+      {
         "name": "Inyanga Shalwar +2",
         "sources": [
           "data/Kalali/Kalali_Brd_Gear.lua:legs"
@@ -3819,6 +3834,12 @@ Machine-oriented owned gear index for future GearSwap Lua work.
       {
         "name": "Macu. Earring +1",
         "copies": 1,
+        "augments": [
+          "Accuracy+13",
+          "Mag. Acc.+13",
+          "\"Store TP\"+4"
+        ],
+        "augment_note": "User-confirmed rolls; exact in-game augment strings unverified, so Lua equips it by name.",
         "sources": [
           "data/Kalali/Kalali_Dnc_Gear.lua:gear.jse_ear2",
           "data/Kalali/Kalali_Dnc_Gear.lua:ear2",
