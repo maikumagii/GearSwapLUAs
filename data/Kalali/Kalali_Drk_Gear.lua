@@ -148,7 +148,7 @@ function init_gear_sets()
 
     -- DRK mastered: owned Sworn armor is usable for casting and Dread Spikes.
     sets.precast.FC = set_combine(sets.precast.FC, {
-        head = { name = "Carmine Mask +1", augments = { 'Path:D' } },
+        head = { name = "Carmine Mask +1", augments = { 'Accuracy+20', 'Mag. Acc.+12', '"Fast Cast"+4' } },
         body = "Sworn Platemail",
         legs = "Sworn Brais",
         feet = "Sworn Sabatons",
@@ -201,7 +201,7 @@ function init_gear_sets()
         ring2 = { name = "Stikini Ring +1", bag = "Wardrobe 2" }
     })
     sets.midcast.Stun = set_combine(sets.midcast['Dark Magic'], {
-        head = { name = "Carmine Mask +1", augments = { 'Path:D' } },
+        head = { name = "Carmine Mask +1", augments = { 'Accuracy+20', 'Mag. Acc.+12', '"Fast Cast"+4' } },
         body = "Sworn Platemail",
         legs = "Sworn Brais",
         feet = "Sworn Sabatons",

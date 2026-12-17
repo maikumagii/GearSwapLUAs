@@ -22,7 +22,7 @@ function character_user_job_setup()
     gear.nuke_jse_back =
     "Cornflower Cape" --{ name = "Rosmerta's Cape", augments = { 'INT+20', 'Mag. Acc+20 /Mag. Dmg.+20', '"Mag.Atk.Bns."+10', } }
     gear.int_wsd_jse_back = gear.str_wsd_jse_back
-    gear.carmine_mask_d = { name = "Carmine Mask +1", augments = { 'Path:D' } }
+    gear.carmine_mask_d = { name = "Carmine Mask +1", augments = { 'Accuracy+20', 'Mag. Acc.+12', '"Fast Cast"+4' } }
 
     gear.jse_neck = "Mirage Stole +2"
     gear.jse_ear2 = ""

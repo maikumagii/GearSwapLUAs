@@ -136,7 +136,7 @@ function init_gear_sets()
     sets.weapons.Naegling = { main = "Naegling", sub = "Regis" }
     sets.passive.MP = { ear2 = "Ethereal Earring", waist = "Flume Belt +1" }
 
-    sets.precast.FC = set_combine(sets.precast.FC, { head = { name = "Carmine Mask +1", augments = { 'Path:D' } } })
+    sets.precast.FC = set_combine(sets.precast.FC, { head = { name = "Carmine Mask +1", augments = { 'Accuracy+20', 'Mag. Acc.+12', '"Fast Cast"+4' } } })
     sets.midcast.FastRecast = set_combine(sets.precast.FC, { ammo = "Staunch Tathlum +1" })
     -- HP increases help the trigger. The empty AF alias does not claim an enhanced threshold.
     sets.midcast.HB_Trigger = set_combine(sets.midcast.FastRecast, {
