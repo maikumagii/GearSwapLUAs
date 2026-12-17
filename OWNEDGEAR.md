@@ -4,4449 +4,787 @@ Machine-oriented owned gear index for future GearSwap Lua work.
 
 ```json
 {
-  "schema": "owned-gear/v1",
-  "generated_at": "2026-08-24T00:00:00Z",
-  "source_policy": "Parsed active personalized Lua gear files under data/Kalali, excluding data/Kalali/UnusedJobs, Kalali_Crafting.lua, and Kalali-Globals.lua. Lua comments were stripped before extraction. Empty strings, empty tables, and empty sentinel values were ignored. User-confirmed acquisitions may be added with their requesting job file as a source before a full regeneration.",
-  "duplicate_policy": "Non-accessory duplicates are collapsed by name plus augments plus bag. Ring and earring entries include copies=2 only when active Lua uses explicit bag-qualified duplicates, such as Wardrobe plus Wardrobe 2.",
-  "source_files": [
-    "data/Kalali/Kalali-Items.lua",
-    "data/Kalali-PLD.lua",
-    "data/Kalali/Kalali_Blu_Gear.lua",
-    "data/Kalali/Kalali_Brd_Gear.lua",
-    "data/Kalali/Kalali_Cor_Gear.lua",
-    "data/Kalali/Kalali_Geo_Gear.lua",
-    "data/Kalali/Kalali_Pld_Gear.lua",
-    "data/Kalali/Kalali_Pup_Gear.lua",
-    "data/Kalali/Kalali_Rdm_Gear.lua",
-    "data/Kalali/Kalali_Sch_Gear.lua",
-    "data/Kalali/Kalali_Smn_Gear.lua",
-    "data/Kalali/Kalali_War_Gear.lua"
-  ],
-  "slot_order": [
-    "main",
-    "sub",
-    "range",
-    "ammo",
-    "head",
-    "body",
-    "hands",
-    "legs",
-    "feet",
-    "neck",
-    "waist",
-    "back",
-    "ear",
-    "ring"
-  ],
-  "total_slot_entries": 493,
+  "schema": "owned-gear/v2",
+  "generated_at": "2026-12-13T00:00:00Z",
+  "source_policy": "Every equippable item in the user's in-game export (//gs export all). Job, level and item-level data come from Windower resources. Items on Porter Moogle slips are not in the export.",
+  "duplicate_policy": "One entry per name and augment set; copies is the number owned. copy_bags is the bag split used in the job files; the export does not record bags.",
+  "augment_policy": "Augment strings are exactly what GearSwap reads, so copy them verbatim into Lua. JSE earring entries omit the internal 'System: 1 ID: 1676 Val: 0' string. A 'Path: X' form only works for items listed that way here.",
+  "used_in_policy": "Active files under data/Kalali and data/User that name the item (comments ignored). It matches by name only, not by augments.",
+  "slot_policy": "Weapons that fit main and sub are listed under main.",
+  "slot_order": ["main", "sub", "range", "ammo", "head", "body", "hands", "legs", "feet", "neck", "waist", "back", "ear", "ring"],
+  "total_items": 750,
   "slots": {
     "main": [
-      {
-        "name": "Brilliance",
-        "sources": [
-          "user-confirmed:pld-burtgang-substitute"
-        ]
-      },
-      {
-        "name": "Bunzi's Rod",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:main",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.gada_enhancing_club",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.grioavolr_nuke_staff",
-          "data/Kalali/Kalali_Geo_Gear.lua:main",
-          "data/Kalali/Kalali_Rdm_Gear.lua:main",
-          "data/Kalali/Kalali_Sch_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Burtgang",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:main",
-          "user-confirmed:pld-burtgang"
-        ]
-      },
-      {
-        "name": "Carnwenhan",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Chango",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Chatoyant Staff",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:main",
-          "data/Kalali/Kalali_Rdm_Gear.lua:main",
-          "data/Kalali/Kalali_Sch_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Crepuscular Scythe",
-        "sources": [
-          "data/Kalali/Kalali_Drk_Gear.lua:main",
-          "user-confirmed:drk-weapon-modes"
-        ]
-      },
-      {
-        "name": "Crocea Mors",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Dolichenus",
-        "sources": [
-          "data/Kalali/Kalali_Drk_Gear.lua:main",
-          "data/Kalali/Kalali_War_Gear.lua:main",
-          "user-confirmed:dolichenus"
-        ]
-      },
-      {
-        "name": "Daybreak",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:main",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.gada_healing_club",
-          "data/Kalali/Kalali_Geo_Gear.lua:main",
-          "data/Kalali/Kalali_Rdm_Gear.lua:main",
-          "data/Kalali/Kalali_Sch_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Denouements",
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Espiritus",
-        "augments": [
-          "MP+50",
-          "Pet: \"Mag.Atk.Bns.\"+20",
-          "Pet: Mag. Acc.+20"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Excalibur",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Fusetto +2",
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:gear.tp_bonus_dagger"
-        ]
-      },
-      {
-        "name": "Gleti's Knife",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Gridarvor",
-        "augments": [
-          "Pet: Accuracy+70",
-          "Pet: Attack+70",
-          "Pet: \"Dbl. Atk.\"+15"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.malignance_pole",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.perp_staff",
-          "data/Kalali/Kalali_Smn_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Grioavolr",
-        "augments": [
-          "DMG:+7",
-          "Blood Pact Dmg.+7",
-          "Pet: Mag. Acc.+23",
-          "Pet: \"Mag.Atk.Bns.\"+23"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Idris",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.idris",
-          "data/Kalali/Kalali_Geo_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Kaja Knuckles",
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Kali",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Lanun Knife",
-        "augments": [
-          "Path:A"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.jse_main_stp",
-          "data/Kalali/Kalali_Cor_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Levante Dagger",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.malevolence",
-          "data/Kalali/Kalali_Pld_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Loxotic Mace +1",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:main",
-          "data/Kalali/Kalali_Drk_Gear.lua:main",
-          "user-confirmed:drk-weapon-modes"
-        ]
-      },
-      {
-        "name": "Lycurgos",
-        "sources": [
-          "data/Kalali/Kalali_Drk_Gear.lua:main",
-          "user-confirmed:drk-weapon-modes"
-        ]
-      },
-      {
-        "name": "Machaera +2",
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:gear.tp_bonus_sword"
-        ]
-      },
-      {
-        "name": "Maxentius",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:main",
-          "data/Kalali/Kalali_Geo_Gear.lua:main",
-          "data/Kalali/Kalali_Rdm_Gear.lua:main",
-          "data/Kalali/Kalali_Sch_Gear.lua:main",
-          "data/Kalali/Kalali_Smn_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Midnights",
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Mpaca's Staff",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:main",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.grioavolr_fc_staff",
-          "data/Kalali/Kalali_Geo_Gear.lua:main",
-          "data/Kalali/Kalali_Rdm_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Telopanos Staff",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Mpu Gandring",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:main",
-          "data/Kalali/Kalali_Dnc_Gear.lua:main",
-          "data/Kalali/Kalali_Rdm_Gear.lua:main",
-          "user-confirmed:mpu-gandring-stage-3"
-        ]
-      },
-      {
-        "name": "Musa",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Naegling",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:main",
-          "data/Kalali/Kalali_Brd_Gear.lua:main",
-          "data/Kalali/Kalali_Cor_Gear.lua:main",
-          "data/Kalali/Kalali_Rdm_Gear.lua:main",
-          "data/Kalali/Kalali_War_Gear.lua:main",
-          "data/Kalali/Kalali_Drk_Gear.lua:main",
-          "user-confirmed:drk-weapon-modes"
-        ]
-      },
-      {
-        "name": "Pitre Fists",
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.dyna_weapon",
-          "data/Kalali/Kalali_Pup_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Pukulatmuj +1",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:main",
-          "data/Kalali/Kalali_Rdm_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Qutrub Knife",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Rostam",
-        "augments": [
-          "Path:B"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.jse_main_ma",
-          "data/Kalali/Kalali_Cor_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Rostam",
-        "augments": [
-          "Path:C"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.jse_main_roll",
-          "data/Kalali/Kalali_Cor_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Sakpata's Sword",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:main",
-          "data/Kalali/Kalali_Rdm_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Telopanos Saber",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:main",
-          "data/Kalali/Kalali_Rdm_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Shining One",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Tauret",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:main"
-        ]
-      },
-      {
-        "name": "Tizona",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:main"
-        ]
-      }
+      {"name": "Achiuchikapu", "level": 99, "item_level": 119, "jobs": ["NIN"], "used_in": []},
+      {"name": "Apkallu Scepter", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Archduke's Sword", "level": 99, "item_level": 119, "jobs": ["WAR", "RDM", "PLD", "BLU"], "used_in": []},
+      {"name": "Ark Scythe", "level": 1, "jobs": "ALL", "used_in": ["Kalali_Mnk_Gear"]},
+      {"name": "Brilliance", "augments": ["Divine magic skill +1", "Enmity+3"], "level": 99, "item_level": 119, "jobs": ["PLD"], "used_in": []},
+      {"name": "Brunello", "level": 99, "jobs": ["RDM", "PLD", "BLU"], "used_in": []},
+      {"name": "Bunzi's Rod", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "SMN", "BLU", "SCH", "GEO"], "used_in": ["Kalali_Blu_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Burning Fists", "level": 75, "jobs": ["MNK"], "used_in": []},
+      {"name": "Burtgang", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Carnwenhan", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Chac-chacs", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Chango", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["WAR"], "used_in": ["Kalali_War_Gear"]},
+      {"name": "Chaosbringer", "level": 1, "jobs": ["WAR", "DRK", "RUN"], "used_in": []},
+      {"name": "Chatoyant Staff", "level": 51, "jobs": "ALL", "used_in": ["Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Chocobo Wand", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Club Hammer", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Crepuscular Scythe", "level": 99, "item_level": 119, "jobs": ["DRK"], "used_in": ["Kalali_Drk_Gear"]},
+      {"name": "Crocea Mors", "augments": ["Path: C"], "level": 99, "item_level": 119, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Daybreak", "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "SCH", "GEO"], "used_in": ["Kalali_Brd_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Rdm_Offhand", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Debahocho +1", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Demers. Degen +1", "level": 99, "item_level": 119, "jobs": ["WAR", "RDM", "PLD", "BRD", "DRG", "COR", "DNC"], "used_in": []},
+      {"name": "Denouements", "level": 99, "item_level": 119, "jobs": ["MNK", "PUP"], "used_in": ["Kalali_Pup_Gear"]},
+      {"name": "Dolichenus", "level": 99, "item_level": 119, "jobs": ["WAR", "DRK", "BST", "RNG", "RUN"], "used_in": ["Kalali_Drk_Gear", "Kalali_War_Gear"]},
+      {"name": "Dream Bell", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Egeking", "level": 99, "item_level": 119, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Elder Staff", "level": 75, "jobs": ["SCH"], "used_in": []},
+      {"name": "Espiritus", "augments": ["MP+50", "Pet: \"Mag.Atk.Bns.\"+20", "Pet: Mag. Acc.+20"], "level": 99, "item_level": 119, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Ethereal Dagger", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Excalibur", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["RDM", "PLD"], "used_in": ["Kalali_Pld_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Fermion Sword", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Flametongue", "level": 99, "item_level": 119, "jobs": ["WAR", "RDM", "PLD", "BLU"], "used_in": ["Kalali_Blu_Gear"]},
+      {"name": "Foreshock Sword", "level": 99, "item_level": 119, "jobs": ["PLD", "DRK", "RUN"], "used_in": []},
+      {"name": "Fourth Staff", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Fusetto +2", "augments": ["TP Bonus +1000"], "level": 90, "jobs": ["THF", "BRD", "DNC"], "used_in": ["Kalali-Items"]},
+      {"name": "Gleti's Knife", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["RDM", "THF", "BRD", "RNG", "NIN", "COR", "DNC"], "used_in": ["Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Rdm_Gear", "Kalali_Rdm_Offhand"]},
+      {"name": "Goujian", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Gridarvor", "augments": ["Pet: Accuracy+70", "Pet: Attack+70", "Pet: \"Dbl. Atk.\"+15"], "level": 99, "item_level": 119, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Grioavolr", "augments": ["Blood Pact Dmg.+7", "Pet: Mag. Acc.+23", "Pet: \"Mag.Atk.Bns.\"+23", "DMG:+7"], "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "SCH", "GEO"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Hapy Staff", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Heartbeater +1", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Honor Sword", "level": 42, "jobs": ["PLD"], "used_in": []},
+      {"name": "Iapetus", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Ibushi Shinai", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Ichigohitofuri", "level": 99, "item_level": 119, "jobs": ["SAM"], "used_in": []},
+      {"name": "Idris", "level": 99, "item_level": 119, "jobs": ["GEO"], "used_in": ["Kalali_Geo_Gear"]},
+      {"name": "Ikenga's Axe", "level": 99, "item_level": 119, "jobs": ["WAR", "BST"], "used_in": []},
+      {"name": "Ikenga's Lance", "level": 99, "item_level": 119, "jobs": ["DRG"], "used_in": []},
+      {"name": "Inferno Claws", "level": 75, "jobs": ["PUP"], "used_in": []},
+      {"name": "Ito", "level": 75, "jobs": ["SAM"], "used_in": []},
+      {"name": "Kaja Staff", "level": 99, "item_level": 119, "jobs": ["WAR", "MNK", "WHM", "BLM", "RDM", "BST", "BRD", "SMN", "SCH", "GEO"], "used_in": ["Kalali_Mnk_Gear"]},
+      {"name": "Kali", "augments": ["Mag. Acc.+15", "String instrument skill +10", "Wind instrument skill +10"], "copies": 2, "level": 99, "item_level": 119, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Karambit", "level": 99, "item_level": 119, "jobs": ["WAR", "MNK", "RDM", "THF", "DRK", "BST", "NIN", "PUP", "DNC"], "used_in": ["Kalali_Mnk_Gear", "Kalali_Pup_Gear"]},
+      {"name": "Keraunos", "augments": ["Pet: Mag. Acc.+9", "Pet: Haste+4"], "level": 99, "item_level": 119, "jobs": ["BLM", "SMN", "SCH"], "used_in": []},
+      {"name": "Khandroma", "level": 99, "jobs": ["THF", "BRD", "DNC"], "used_in": []},
+      {"name": "Kunimitsu", "level": 99, "item_level": 119, "jobs": ["NIN"], "used_in": []},
+      {"name": "Lanun Knife", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Levante Dagger", "level": 99, "item_level": 119, "jobs": ["WAR", "BLM", "RDM", "THF", "PLD", "DRK", "BST", "BRD", "RNG", "SAM", "NIN", "DRG", "SMN", "SCH", "GEO"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Loxotic Mace +1", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["WAR", "DRK", "RUN"], "used_in": ["Kalali_Drk_Gear", "Kalali_War_Gear"]},
+      {"name": "Lycurgos", "level": 99, "item_level": 119, "jobs": ["WAR", "DRK", "RUN"], "used_in": ["Kalali_Drk_Gear"]},
+      {"name": "Machaera +2", "augments": ["TP Bonus +1000"], "level": 90, "jobs": ["RDM", "PLD", "BLU"], "used_in": ["Kalali-Items"]},
+      {"name": "Malignance Sword", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK", "RUN"], "used_in": []},
+      {"name": "Marin Staff +1", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "SCH", "GEO"], "used_in": []},
+      {"name": "Maxentius", "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "SMN", "BLU", "SCH", "GEO"], "used_in": ["Kalali_Blu_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Midnights", "augments": ["Pet: Attack+25", "Pet: Accuracy+25", "Pet: Damage taken -3%"], "level": 99, "item_level": 119, "jobs": ["PUP"], "used_in": ["Kalali_Pup_Gear"]},
+      {"name": "Mpaca's Staff", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "SCH", "GEO"], "used_in": ["Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Mpu Gandring", "level": 99, "item_level": 119, "jobs": ["RDM", "THF", "BRD", "DNC"], "used_in": ["Kalali_Brd_Gear", "Kalali_Dnc_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Mumeito", "level": 1, "jobs": ["SAM"], "used_in": []},
+      {"name": "Musa", "augments": ["Path: C"], "level": 99, "item_level": 119, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Naegling", "level": 99, "item_level": 119, "jobs": ["WAR", "RDM", "THF", "PLD", "DRK", "BST", "BRD", "RNG", "NIN", "DRG", "BLU", "COR", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Rdm_Gear", "Kalali_War_Gear"]},
+      {"name": "Nmd. Moogle Rod", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Paikea", "level": 99, "jobs": ["BLM", "SMN", "SCH"], "used_in": []},
+      {"name": "Pitre Fists", "augments": ["Path: C"], "level": 99, "item_level": 119, "jobs": ["PUP"], "used_in": ["Kalali_Pup_Gear"]},
+      {"name": "Premium Mogti", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Pukulatmuj +1", "level": 99, "item_level": 119, "jobs": ["WAR", "RDM", "THF", "PLD", "DRK", "BRD", "RNG", "NIN", "DRG", "BLU", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Qutrub Knife", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Rostam", "augments": ["Path: B"], "level": 99, "item_level": 119, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Rostam", "augments": ["Path: C"], "level": 99, "item_level": 119, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Sakpata's Fists", "level": 99, "item_level": 119, "jobs": ["MNK", "PUP"], "used_in": []},
+      {"name": "Sakpata's Sword", "level": 99, "item_level": 119, "jobs": ["RDM", "PLD", "BLU"], "used_in": ["Kalali_Blu_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Sandung", "augments": ["Accuracy+50", "Crit. hit rate+5%", "\"Triple Atk.\"+3"], "level": 99, "item_level": 119, "jobs": ["THF"], "used_in": []},
+      {"name": "Scepter Staff", "level": 75, "jobs": ["SMN"], "used_in": []},
+      {"name": "Sh. Moogle Rod +1", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Shamash", "level": 99, "jobs": ["WAR"], "used_in": []},
+      {"name": "Shining One", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "SAM", "DRG"], "used_in": ["Kalali_Drg_Gear", "Kalali_War_Gear"]},
+      {"name": "Soboro Sukehiro", "level": 50, "jobs": ["SAM"], "used_in": []},
+      {"name": "Solstice", "level": 99, "item_level": 119, "jobs": ["GEO"], "used_in": []},
+      {"name": "Sowilo Claymore", "level": 1, "jobs": ["RUN"], "used_in": []},
+      {"name": "Tauret", "level": 99, "item_level": 119, "jobs": ["RDM", "THF", "BST", "BRD", "RNG", "NIN", "COR", "PUP", "DNC"], "used_in": ["Kalali_Dnc_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Telopanos Saber", "level": 99, "item_level": 119, "jobs": ["RDM", "BLU", "COR"], "used_in": ["Kalali_Blu_Gear", "Kalali_Cor_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Telopanos Staff", "level": 99, "item_level": 119, "jobs": ["BLM", "SMN", "SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Tengu War Fan", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Ternion Dagger", "level": 99, "item_level": 119, "jobs": ["WAR", "BLM", "RDM", "THF", "PLD", "DRK", "BST", "BRD", "RNG", "SAM", "NIN", "DRG", "SMN", "DNC", "SCH", "GEO"], "used_in": []},
+      {"name": "Ternion Dagger +1", "level": 99, "item_level": 119, "jobs": ["WAR", "BLM", "RDM", "THF", "PLD", "DRK", "BST", "BRD", "RNG", "SAM", "NIN", "DRG", "SMN", "DNC", "SCH", "GEO"], "used_in": []},
+      {"name": "Thunder Hammer", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Tizona", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["BLU"], "used_in": ["Kalali_Blu_Gear"]},
+      {"name": "Tokkosho", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Twilight Knife", "level": 90, "jobs": ["WAR", "RDM", "THF", "BST", "BRD", "RNG", "NIN", "COR", "DNC"], "used_in": []},
+      {"name": "Twinned Blade", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Tzee Xicu's Blade", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Uchigatana", "level": 12, "jobs": ["SAM", "NIN"], "used_in": []},
+      {"name": "Voluspa Knife", "level": 99, "item_level": 119, "jobs": ["WAR", "THF", "PLD", "DRK", "BRD", "RNG", "SAM", "NIN", "DRG", "COR", "PUP", "DNC"], "used_in": []},
+      {"name": "Wind Knife", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Zantetsuken", "level": 99, "item_level": 119, "jobs": ["WAR", "DRK", "BLU"], "used_in": []}
     ],
     "sub": [
-      {
-        "name": "Aegis",
-        "sources": [
-          "data/Kalali-PLD.lua:sub",
-          "data/Kalali/Kalali_Pld_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Ammurapi Shield",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:sub",
-          "data/Kalali/Kalali_Geo_Gear.lua:sub",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.filler_shield",
-          "data/Kalali/Kalali_Rdm_Gear.lua:sub",
-          "data/Kalali/Kalali_Sch_Gear.lua:sub",
-          "data/Kalali/Kalali_Smn_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Archduke's Shield",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:sub",
-          "data/Kalali/Kalali_Brd_Gear.lua:sub",
-          "data/Kalali/Kalali_Rdm_Gear.lua:sub",
-          "data/Kalali/Kalali_Sch_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Blurred Shield +1",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Bunzi's Rod",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:sub",
-          "data/Kalali/Kalali_Rdm_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Culminus",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:sub",
-          "data/Kalali/Kalali_Sch_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Daybreak",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:sub",
-          "data/Kalali/Kalali_Rdm_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Duban",
-        "sources": [
-          "data/Kalali-PLD.lua:sub",
-          "data/Kalali/Kalali_Pld_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Egeking",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Genmei Shield",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:sub",
-          "data/Kalali/Kalali_Brd_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Elan Strap +1",
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.bloodrain_strap",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.umbra_strap",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.vox_grip",
-          "data/Kalali/Kalali_Smn_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Ethereal Dagger",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Flametongue",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Regis",
-        "sources": [
-          "data/Kalali/Kalali_Drg_Gear.lua:sub",
-          "data/Kalali/Kalali_Drk_Gear.lua:sub",
-          "user-confirmed:regis-starter-shield"
-        ]
-      },
-      {
-        "name": "Telopanos Saber",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:sub",
-          "data/Kalali/Kalali_Cor_Gear.lua:sub",
-          "data/Kalali/Kalali_Rdm_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Forfend +1",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Fusetto +2",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Gleti's Knife",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:sub",
-          "data/Kalali/Kalali_Cor_Gear.lua:sub",
-          "data/Kalali/Kalali_Rdm_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Kali",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Khonsu",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:sub",
-          "data/Kalali/Kalali_Sch_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Machaera +2",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:sub",
-          "data/Kalali/Kalali_Rdm_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Maxentius",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:sub",
-          "data/Kalali/Kalali_Rdm_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Nusku Shield",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Priwen",
-        "sources": [
-          "data/Kalali-PLD.lua:sub",
-          "data/Kalali/Kalali_Pld_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Sacro Bulwark",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Sakpata's Sword",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Srivatsa",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:sub",
-          "data/Kalali-PLD.lua:sets.shields.Srivatsa"
-        ]
-      },
-      {
-        "name": "Tauret",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Umbra Strap",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:sub",
-          "data/Kalali/Kalali_Rdm_Gear.lua:sub"
-        ]
-      },
-      {
-        "name": "Utu Grip",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:sub"
-        ]
-      }
+      {"name": "Adamas", "level": 99, "jobs": ["PLD"], "used_in": []},
+      {"name": "Aegis", "level": 99, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Ammurapi Shield", "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "SCH", "GEO"], "used_in": ["Kalali_Brd_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Archduke's Shield", "level": 99, "item_level": 119, "jobs": ["WAR", "WHM", "RDM", "THF", "PLD", "BST", "SAM"], "used_in": ["Kalali_Blu_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Blurred Shield +1", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK"], "used_in": ["Kalali_Drk_Gear", "Kalali_War_Gear"]},
+      {"name": "Culminus", "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "BLU", "SCH", "GEO"], "used_in": ["Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Duban", "level": 99, "item_level": 119, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Elan Strap +1", "level": 99, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "SCH", "GEO"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Elder's Grip +1", "level": 99, "jobs": "ALL", "used_in": []},
+      {"name": "Enki Strap", "level": 99, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "SCH", "GEO"], "used_in": []},
+      {"name": "Forfend +1", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["WAR", "RDM", "PLD", "BST", "SAM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Genmei Shield", "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "BLU", "SCH", "GEO"], "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear"]},
+      {"name": "Khonsu", "level": 99, "jobs": ["WAR", "BLM", "DRK", "SAM", "DRG", "SMN", "SCH", "GEO", "RUN"], "used_in": ["Kalali_Geo_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Nusku Shield", "level": 99, "item_level": 119, "jobs": ["RNG", "COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Pallas's Shield", "level": 72, "jobs": ["BST"], "used_in": []},
+      {"name": "Pole Grip", "level": 60, "jobs": "ALL", "used_in": []},
+      {"name": "Priwen", "augments": ["HP+50", "Mag. Evasion+50", "Damage Taken -3%"], "level": 99, "item_level": 119, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Regis", "level": 1, "jobs": "ALL", "used_in": ["Kalali_Drg_Gear"]},
+      {"name": "Sacro Bulwark", "level": 99, "item_level": 119, "jobs": ["WAR", "RDM", "PLD", "BST"], "used_in": ["Kalali_Pld_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Srivatsa", "level": 99, "item_level": 119, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Twinned Shield", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Umbra Strap", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Mnk_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Utu Grip", "level": 99, "jobs": ["WAR", "DRK", "SAM", "DRG", "RUN"], "used_in": ["Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_War_Gear"]}
     ],
     "range": [
-      {
-        "name": "Anarchy +2",
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:gear.tp_bonus_gun",
-          "data/Kalali/Kalali_Cor_Gear.lua:range"
-        ]
-      },
-      {
-        "name": "Animator P +1",
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:range"
-        ]
-      },
-      {
-        "name": "Animator P II +1",
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:range"
-        ]
-      },
-      {
-        "name": "Compensator",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:range"
-        ]
-      },
-      {
-        "name": "Daurdabla",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.linos_fc",
-          "data/Kalali/Kalali_Brd_Gear.lua:range"
-        ]
-      },
-      {
-        "name": "Death Penalty",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:range"
-        ]
-      },
-      {
-        "name": "Dunna",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.geo_range",
-          "data/Kalali/Kalali_Geo_Gear.lua:range"
-        ]
-      },
-      {
-        "name": "Fomalhaut",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:range"
-        ]
-      },
-      {
-        "name": "Gjallarhorn",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:range"
-        ]
-      },
-      {
-        "name": "Linos",
-        "augments": [
-          "Accuracy+19",
-          "\"Store TP\"+4",
-          "Quadruple Attack +3%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.linos_tp",
-          "data/Kalali/Kalali_Brd_Gear.lua:range"
-        ]
-      },
-      {
-        "name": "Linos",
-        "augments": [
-          "CHR+8",
-          "Attack+20",
-          "Weapon skill damage +3%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.linos_chr_wsd",
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.linos_fc",
-          "data/Kalali/Kalali_Brd_Gear.lua:range"
-        ]
-      },
-      {
-        "name": "Linos",
-        "augments": [
-          "STR+8",
-          "Attack+15",
-          "Weapon skill damage +2%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.linos_str_wsd",
-          "data/Kalali/Kalali_Brd_Gear.lua:range"
-        ]
-      },
-      {
-        "name": "Marsyas",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:range"
-        ]
-      },
-      {
-        "name": "Ullr",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:range"
-        ]
-      }
+      {"name": "Anarchy +2", "augments": ["Delay:+60", "TP Bonus +1000"], "level": 90, "jobs": ["RNG", "COR"], "used_in": ["Kalali-Items"]},
+      {"name": "Animator P +1", "level": 99, "item_level": 119, "jobs": ["PUP"], "used_in": ["Kalali_Pup_Gear"]},
+      {"name": "Animator P II +1", "level": 99, "item_level": 119, "jobs": ["PUP"], "used_in": ["Kalali_Pup_Gear"]},
+      {"name": "Compensator", "augments": ["DMG:+15", "AGI+15", "Rng.Acc.+15"], "level": 99, "item_level": 119, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Daurdabla", "level": 99, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Death Penalty", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Dunna", "augments": ["MP+20", "Mag. Acc.+10", "\"Fast Cast\"+3"], "level": 99, "jobs": ["GEO"], "used_in": ["Kalali_Geo_Gear"]},
+      {"name": "Fomalhaut", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["RNG", "COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Gjallarhorn", "level": 99, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Linos", "augments": ["Accuracy+19", "\"Store TP\"+4", "Quadruple Attack +3"], "level": 99, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Linos", "augments": ["Attack+15", "Weapon skill damage +2%", "STR+8"], "level": 99, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Linos", "augments": ["Attack+20", "Weapon skill damage +3%", "CHR+8"], "level": 99, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Linos", "augments": ["Crit.hit rate+2"], "level": 99, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Loughnashade", "level": 99, "jobs": ["BRD"], "used_in": []},
+      {"name": "Lu Shang's F. Rod", "level": 1, "jobs": "ALL", "used_in": ["Kalali_Crafting"]},
+      {"name": "Marsyas", "level": 99, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Mollfrith", "level": 99, "jobs": ["RNG", "COR"], "used_in": []},
+      {"name": "Raider's Bmrng.", "level": 84, "jobs": ["THF"], "used_in": []},
+      {"name": "Ullr", "level": 99, "item_level": 119, "jobs": ["WAR", "RDM", "THF", "PLD", "DRK", "BST", "RNG", "SAM", "NIN"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "War Bow", "level": 50, "jobs": ["WAR", "PLD", "DRK", "RNG", "SAM"], "used_in": []}
     ],
     "ammo": [
-      {
-        "name": "Aurgelmir Orb +1",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ammo",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ammo"
-        ]
-      },
-      {
-        "name": "Automat. Oil +3",
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:ammo"
-        ]
-      },
-      {
-        "name": "Chrono Bullet",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:ammo",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.RAbullet",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.WSbullet"
-        ]
-      },
-      {
-        "name": "Coiste Bodhar",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:ammo",
-          "data/Kalali/Kalali_War_Gear.lua:ammo",
-          "data/Kalali/Kalali_War_Gear.lua:gear.tp_ammo"
-        ]
-      },
-      {
-        "name": "Crepuscular Pebble",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ammo",
-          "data/Kalali/Kalali_Geo_Gear.lua:ammo",
-          "data/Kalali/Kalali_Sch_Gear.lua:ammo",
-          "data/Kalali/Kalali_Smn_Gear.lua:ammo"
-        ]
-      },
-      {
-        "name": "Ghastly Tathlum +1",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ammo",
-          "data/Kalali/Kalali_Geo_Gear.lua:ammo",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ammo",
-          "data/Kalali/Kalali_Sch_Gear.lua:ammo"
-        ]
-      },
-      {
-        "name": "Impatiens",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ammo",
-          "data/Kalali/Kalali_Brd_Gear.lua:ammo",
-          "data/Kalali/Kalali_Geo_Gear.lua:ammo",
-          "data/Kalali/Kalali_Pup_Gear.lua:ammo",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ammo",
-          "data/Kalali/Kalali_Sch_Gear.lua:ammo",
-          "data/Kalali/Kalali_Smn_Gear.lua:ammo"
-        ]
-      },
-      {
-        "name": "Knobkierrie",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:ammo",
-          "data/Kalali/Kalali_War_Gear.lua:gear.ws_ammo"
-        ]
-      },
-      {
-        "name": "Living Bullet",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:ammo",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.MAbullet",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.QDbullet"
-        ]
-      },
-      {
-        "name": "Oshasha's Treatise",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ammo",
-          "data/Kalali/Kalali_Geo_Gear.lua:ammo",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ammo",
-          "data/Kalali/Kalali_Sch_Gear.lua:ammo",
-          "data/Kalali/Kalali_Smn_Gear.lua:ammo"
-        ]
-      },
-      {
-        "name": "Pemphredo Tathlum",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ammo",
-          "data/Kalali/Kalali_Brd_Gear.lua:ammo",
-          "data/Kalali/Kalali_Cor_Gear.lua:ammo",
-          "data/Kalali/Kalali_Geo_Gear.lua:ammo",
-          "data/Kalali/Kalali_Pup_Gear.lua:ammo",
-          "data/Kalali/Kalali_Sch_Gear.lua:ammo",
-          "data/Kalali/Kalali_War_Gear.lua:ammo"
-        ]
-      },
-      {
-        "name": "Perfect Lucky Egg",
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:ammo"
-        ]
-      },
-      {
-        "name": "Regal Gem",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:ammo"
-        ]
-      },
-      {
-        "name": "Sancus Sachet +1",
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:ammo",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.esper_stone"
-        ]
-      },
-      {
-        "name": "Sroda Tathlum",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:ammo"
-        ]
-      },
-      {
-        "name": "Staunch Tathlum +1",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ammo",
-          "data/Kalali/Kalali_Brd_Gear.lua:ammo",
-          "data/Kalali/Kalali_Geo_Gear.lua:ammo",
-          "data/Kalali/Kalali_Pup_Gear.lua:ammo",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ammo",
-          "data/Kalali/Kalali_Sch_Gear.lua:ammo",
-          "data/Kalali/Kalali_Smn_Gear.lua:ammo",
-          "data/Kalali/Kalali_War_Gear.lua:ammo"
-        ]
-      }
+      {"name": "Aurgelmir Orb +1", "level": 99, "jobs": ["WAR", "MNK", "RDM", "THF", "PLD", "DRK", "BST", "BRD", "RNG", "SAM", "NIN", "DRG", "BLU", "COR", "DNC", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Automat. Oil +3", "level": 80, "jobs": ["PUP"], "used_in": ["Kalali_Pup_Gear"]},
+      {"name": "Chapuli Arrow", "level": 99, "item_level": 100, "jobs": ["WAR", "RDM", "THF", "PLD", "DRK", "BST", "RNG", "SAM", "NIN"], "used_in": []},
+      {"name": "Charis Feather", "level": 84, "jobs": ["DNC"], "used_in": []},
+      {"name": "Chrono Bullet", "level": 99, "item_level": 119, "jobs": ["RNG", "COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Coiste Bodhar", "augments": ["Path: A"], "level": 99, "jobs": ["WAR", "MNK", "RDM", "THF", "PLD", "DRK", "BST", "BRD", "RNG", "SAM", "NIN", "DRG", "BLU", "COR", "DNC", "RUN"], "used_in": ["Kalali_Drk_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_War_Gear"]},
+      {"name": "Crepuscular Pebble", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Dwarf Pugil", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Ghastly Tathlum +1", "augments": ["Path: A"], "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Geo_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Hoxne Ampulla", "level": 99, "jobs": "ALL", "used_in": ["User-Globals"]},
+      {"name": "Hydrocera", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Mnk_Gear"]},
+      {"name": "Impatiens", "level": 86, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Insect Ball", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Knobkierrie", "level": 99, "jobs": ["WAR", "MNK", "DRK", "SAM", "DRG", "RUN"], "used_in": ["Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Mnk_Gear", "Kalali_War_Gear"]},
+      {"name": "Living Bullet", "level": 99, "item_level": 119, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Oshasha's Treatise", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Dnc_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Pemphredo Tathlum", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pup_Gear", "Kalali_Sch_Gear", "Kalali_War_Gear"]},
+      {"name": "Per. Lucky Egg", "level": 99, "jobs": "ALL", "used_in": ["Kalali-Items"]},
+      {"name": "Regal Gem", "level": 99, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Sabiki Rig", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Sancus Sachet +1", "level": 99, "item_level": 119, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Seething Bomblet", "level": 99, "jobs": ["WAR", "THF", "DRK", "NIN", "RUN"], "used_in": []},
+      {"name": "Sroda Tathlum", "level": 99, "jobs": ["BLM", "RDM", "SCH", "GEO"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Staunch Tathlum +1", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Togakushi Shuriken", "level": 99, "item_level": 119, "jobs": ["NIN"], "used_in": []},
+      {"name": "Virtue Stone", "level": 73, "jobs": "ALL", "used_in": []}
     ],
     "head": [
-      {
-        "name": "Acad. Mortar. +3",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.af1_head",
-          "data/Kalali/Kalali_Sch_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Adhemar Bonnet +1",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Agoge Mask +3",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:gear.af2_head",
-          "data/Kalali/Kalali_War_Gear.lua:gear.ws_wsd_head",
-          "data/Kalali/Kalali_War_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Agoge Mask +4",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:gear.af2_head",
-          "data/Kalali/Kalali_War_Gear.lua:gear.ws_wsd_head",
-          "data/Kalali/Kalali_War_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Amalric Coif +1",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:head",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.merlinic_nuke_head",
-          "data/Kalali/Kalali_Geo_Gear.lua:head",
-          "data/Kalali/Kalali_Rdm_Gear.lua:head",
-          "data/Kalali/Kalali_Sch_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Apogee Crown +1",
-        "augments": [
-          "MP+80",
-          "Pet: \"Mag.Atk.Bns.\"+35",
-          "Blood Pact Dmg.+8"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.apogee_head_a",
-          "data/Kalali/Kalali_Smn_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Apogee Crown +1",
-        "augments": [
-          "MP+80",
-          "Pet: Attack+35",
-          "Blood Pact Dmg.+8"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.apogee_head_b",
-          "data/Kalali/Kalali_Smn_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Arbatel Bonnet +3",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.af3_head",
-          "data/Kalali/Kalali_Sch_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Atro. Chapeau +4",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.af1_head",
-          "data/Kalali/Kalali_Rdm_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Aya. Zucchetto +2",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Azimuth Hood +2",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.af3_head",
-          "data/Kalali/Kalali_Geo_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Beckoner's Horn +2",
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.af3_head",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.telchine_head",
-          "data/Kalali/Kalali_Smn_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Befouled Crown",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Boii Mask +2",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:gear.af3_head",
-          "data/Kalali/Kalali_War_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Brioso Roundlet +3",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.af1_head",
-          "data/Kalali/Kalali_Brd_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Brioso Roundlet +4",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.af1_head",
-          "data/Kalali/Kalali_Brd_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Bunzi's Hat",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:head",
-          "data/Kalali/Kalali_Geo_Gear.lua:head",
-          "data/Kalali/Kalali_Rdm_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Carmine Mask +1",
-        "augments": [
-          "Path:D"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:gear.carmine_mask_d",
-          "data/Kalali/Kalali_Blu_Gear.lua:head",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.carmine_mask_d",
-          "data/Kalali/Kalali_Cor_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Cab. Coronet +3",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.af2_head",
-          "data/Kalali/Kalali_Pld_Gear.lua:head",
-          "user-confirmed:pld-new-gear"
-        ]
-      },
-      {
-        "name": "Chev. Armet +3",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.af3_head",
-          "user-confirmed:pld-chev-armet-3"
-        ]
-      },
-      {
-        "name": "Fili Calot +2",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.af3_head",
-          "data/Kalali/Kalali_Brd_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Flam. Zucchetto +2",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:gear.flamma_head",
-          "data/Kalali/Kalali_War_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Hashishin Kavuk +3",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:gear.af3_head",
-          "data/Kalali/Kalali_Blu_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Hjarrandi Helm",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:gear.hjarrandi_head",
-          "data/Kalali/Kalali_War_Gear.lua:gear.sakpatas_head",
-          "data/Kalali/Kalali_War_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Inyanga Tiara +2",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Karagoz Cappello +2",
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.af3_head",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.mpaca_head",
-          "data/Kalali/Kalali_Pup_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Kaykaus Mitra +1",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:head",
-          "data/Kalali/Kalali_Rdm_Gear.lua:head",
-          "data/Kalali/Kalali_Sch_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Lanun Tricorne +4",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.af2_head",
-          "data/Kalali/Kalali_Cor_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Leth. Chappel +3",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.af3_head",
-          "data/Kalali/Kalali_Rdm_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Maculele Tiara +3",
-        "sources": [
-          "data/Kalali/Kalali_Dnc_Gear.lua:gear.af3_head",
-          "user-confirmed:dnc-maculele-plus3"
-        ]
-      },
-      {
-        "name": "Malignance Chapeau",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:head",
-          "data/Kalali/Kalali_Cor_Gear.lua:head",
-          "data/Kalali/Kalali_Rdm_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Loess Barbuta +1",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:head",
-          "user-confirmed:pld-new-gear"
-        ]
-      },
-      {
-        "name": "Mall. Chapeau +2",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Merlinic Hood",
-        "augments": [
-          "\"Mag.Atk.Bns.\"+24",
-          "\"Occult Acumen\"+11",
-          "CHR+2"
-        ],
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:gear.merlinic_oa_head",
-          "data/Kalali/Kalali_Rdm_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Nyame Helm",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:head",
-          "data/Kalali/Kalali_Brd_Gear.lua:head",
-          "data/Kalali/Kalali_Cor_Gear.lua:head",
-          "data/Kalali/Kalali_Geo_Gear.lua:head",
-          "data/Kalali/Kalali_Pup_Gear.lua:head",
-          "data/Kalali/Kalali_Rdm_Gear.lua:head",
-          "data/Kalali/Kalali_Sch_Gear.lua:head",
-          "data/Kalali/Kalali_Smn_Gear.lua:head",
-          "data/Kalali/Kalali_War_Gear.lua:gear.nyame_head",
-          "data/Kalali/Kalali_War_Gear.lua:head",
-          "user-confirmed:nyame-path-b-r20"
-        ],
-        "augment_path": "B",
-        "augment_rank": 20,
-        "augment_rank_note": "User-confirmed Path B, rank 20."
-      },
-      {
-        "name": "Pedagogy Mortar. +3",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.af2_head"
-        ]
-      },
-      {
-        "name": "Pixie Hairpin +1",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:head",
-          "data/Kalali/Kalali_Cor_Gear.lua:head",
-          "data/Kalali/Kalali_Geo_Gear.lua:head",
-          "data/Kalali/Kalali_Rdm_Gear.lua:head",
-          "data/Kalali/Kalali_Sch_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Sakpata's Helm",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Souv. Schaller +1",
-        "augments": [
-          "HP+105",
-          "Enmity+9",
-          "Potency of \"Cure\" effect received +15%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.souv_head"
-        ]
-      },
-      {
-        "name": "Sworn Crown",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Telchine Cap",
-        "augments": [
-          "Enhancing magic effect duration +10%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:gear.telchine_enhancing_duration_head",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.telchine_cap",
-          "data/Kalali/Kalali_Rdm_Gear.lua:head",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.enhancing_duration_head",
-          "data/Kalali/Kalali_Sch_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Viti. Chapeau +4",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.af2_head",
-          "data/Kalali/Kalali_Rdm_Gear.lua:head"
-        ]
-      },
-      {
-        "name": "Wh. Rarab Cap +1",
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:head"
-        ]
-      }
+      {"name": "Abyssal Mask", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Acad. Mortar. +3", "level": 99, "item_level": 119, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Adhara Turban", "level": 99, "jobs": ["WHM", "BLM", "RDM", "SMN", "BLU"], "used_in": []},
+      {"name": "Adhemar Bonnet +1", "augments": ["DEX+12", "AGI+12", "Accuracy+20"], "level": 99, "item_level": 119, "jobs": ["MNK", "THF", "RNG", "NIN", "BLU", "COR", "DNC", "RUN"], "used_in": ["Kalali_Dnc_Gear", "Kalali_Mnk_Gear"]},
+      {"name": "Agoge Mask +4", "augments": ["Enhances \"Savagery\" effect"], "level": 99, "item_level": 119, "jobs": ["WAR"], "used_in": ["Kalali_War_Gear"]},
+      {"name": "Agwu's Cap", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["BLM", "SCH", "GEO", "RUN"], "used_in": [], "note": "No RP yet (2026-12-13), so not for nuke or other damage sets. Its Fast Cast is a base stat and works now."},
+      {"name": "Amalric Coif +1", "augments": ["MP+80", "Mag. Acc.+20", "\"Mag.Atk.Bns.\"+20"], "level": 99, "item_level": 119, "jobs": ["BLM", "RDM", "SMN", "BLU", "SCH", "GEO"], "used_in": ["Kalali_Blu_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Apogee Crown +1", "augments": ["MP+80", "Pet: \"Mag.Atk.Bns.\"+35", "Blood Pact Dmg.+8"], "level": 99, "item_level": 119, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Apogee Crown +1", "augments": ["MP+80", "Pet: Attack+35", "Blood Pact Dmg.+8"], "level": 99, "item_level": 119, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Arbatel Bonnet +3", "level": 99, "item_level": 119, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Atro. Chapeau +4", "level": 99, "item_level": 119, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Aya. Zucchetto +2", "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "BRD", "BLU", "RUN"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Azimuth Hood +2", "level": 99, "item_level": 119, "jobs": ["GEO"], "used_in": ["Kalali_Geo_Gear"]},
+      {"name": "Beckoner's Horn +2", "level": 99, "item_level": 119, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Befouled Crown", "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "DRK", "SMN", "SCH", "GEO"], "used_in": ["Kalali_Drk_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Boii Mask +2", "level": 99, "item_level": 119, "jobs": ["WAR"], "used_in": ["Kalali_War_Gear"]},
+      {"name": "Bridal Corsage", "level": 20, "jobs": "ALL", "used_in": []},
+      {"name": "Brioso Roundlet +4", "level": 99, "item_level": 119, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Bunzi's Hat", "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "BRD", "SMN"], "used_in": ["Kalali_Brd_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Cab. Coronet +3", "augments": ["Enhances \"Iron Will\" effect"], "level": 99, "item_level": 119, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Carmine Mask +1", "augments": ["Accuracy+20", "Mag. Acc.+12", "\"Fast Cast\"+4"], "level": 99, "item_level": 119, "jobs": ["RDM", "PLD", "DRK", "RNG", "DRG", "BLU", "COR", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Cor_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Chev. Armet +3", "level": 99, "item_level": 119, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Egg Helm", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Esthete's Masque", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Fili Calot +2", "level": 99, "item_level": 119, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Flam. Zucchetto +2", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK", "SAM", "DRG"], "used_in": ["Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Pld_Gear", "Kalali_War_Gear"]},
+      {"name": "Gleti's Mask", "level": 99, "item_level": 119, "jobs": ["THF", "BST", "DRG", "BLU", "DNC"], "used_in": []},
+      {"name": "Glory Crown", "level": 75, "jobs": "ALL", "used_in": []},
+      {"name": "Hashishin Kavuk +3", "level": 99, "item_level": 119, "jobs": ["BLU"], "used_in": ["Kalali_Blu_Gear"]},
+      {"name": "Herculean Helm", "level": 99, "item_level": 119, "jobs": ["MNK", "THF", "RNG", "NIN", "BLU", "COR", "PUP", "DNC", "RUN"], "used_in": ["Kalali_Mnk_Gear"]},
+      {"name": "Hjarrandi Helm", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK", "DRG"], "used_in": ["Kalali_Pld_Gear", "Kalali_War_Gear"]},
+      {"name": "Horos Tiara +2", "augments": ["Enhances \"Trance\" effect"], "level": 99, "item_level": 119, "jobs": ["DNC"], "used_in": ["Kalali_Dnc_Gear"]},
+      {"name": "Ikenga's Hat", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["RNG", "COR"], "used_in": []},
+      {"name": "Ilm Tiara", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Inyanga Tiara +2", "level": 99, "item_level": 119, "jobs": ["WHM", "BRD", "SMN"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Jhakri Coronal +2", "level": 99, "item_level": 119, "jobs": ["BLM", "RDM", "BLU", "SCH", "GEO"], "used_in": []},
+      {"name": "Jumalik Helm", "augments": ["MND+10", "\"Mag.Atk.Bns.\"+15", "Magic burst dmg.+10%", "\"Refresh\"+1"], "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK", "BST", "DRG"], "used_in": []},
+      {"name": "Jumalik Helm", "augments": ["MND+7", "\"Mag.Atk.Bns.\"+9", "Magic burst dmg.+4%"], "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK", "BST", "DRG"], "used_in": []},
+      {"name": "Kara. Cappello +2", "level": 99, "item_level": 119, "jobs": ["PUP"], "used_in": ["Kalali_Pup_Gear"]},
+      {"name": "Kaykaus Mitra +1", "augments": ["MP+80", "\"Cure\" spellcasting time -7%", "Enmity-6"], "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "BRD", "SCH"], "used_in": ["Kalali_Brd_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Lanun Tricorne +4", "augments": ["Enhances \"Winning Streak\" effect"], "level": 99, "item_level": 119, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Leth. Chappel +3", "level": 99, "item_level": 119, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Loess Barbuta +1", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["PLD", "DRK", "SAM", "DRG"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Maculele Tiara +3", "level": 99, "item_level": 119, "jobs": ["DNC"], "used_in": ["Kalali_Dnc_Gear"]},
+      {"name": "Malignance Chapeau", "level": 99, "item_level": 119, "jobs": ["MNK", "RDM", "THF", "BST", "RNG", "NIN", "BLU", "COR", "PUP", "DNC"], "used_in": ["Kalali_Blu_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Mnk_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Mall. Chapeau +2", "level": 99, "item_level": 119, "jobs": ["BLM", "SCH", "GEO"], "used_in": ["Kalali_Geo_Gear"]},
+      {"name": "Meghanada Visor +1", "level": 99, "item_level": 119, "jobs": ["THF", "BST", "RNG", "COR", "DNC", "RUN"], "used_in": []},
+      {"name": "Merlinic Hood", "augments": ["\"Mag.Atk.Bns.\"+24", "\"Occult Acumen\"+11", "CHR+2"], "level": 99, "item_level": 119, "jobs": ["BLM", "RDM", "SMN", "SCH", "GEO"], "used_in": ["Kalali-Items"]},
+      {"name": "Mummu Bonnet +2", "level": 99, "item_level": 119, "jobs": ["MNK", "THF", "RNG", "NIN", "COR", "DNC"], "used_in": []},
+      {"name": "Nyame Helm", "augments": ["Path: B"], "level": 99, "item_level": 119, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Pantin Taj", "level": 75, "jobs": ["PUP"], "used_in": []},
+      {"name": "Peda. Mortar. +4", "augments": ["Enh. \"Altruism\" and \"Focalization\""], "level": 99, "item_level": 119, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Pixie Hairpin +1", "level": 99, "item_level": 118, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Cor_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Redeyes", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Sakpata's Helm", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK"], "used_in": ["Kalali_Drk_Gear", "Kalali_Pld_Gear"]},
+      {"name": "Souv. Schaller +1", "augments": ["HP+105", "Enmity+9", "Potency of \"Cure\" effect received +15%"], "level": 99, "item_level": 119, "jobs": ["WAR", "PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Starlet Flower", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Sworn Crown", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "PLD", "DRK", "BLU", "RUN"], "used_in": ["Kalali_Drk_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Telchine Cap", "augments": ["Enh. Mag. eff. dur. +10"], "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "BLU", "SCH", "GEO"], "used_in": ["Kalali-Items"]},
+      {"name": "Twilight Helm", "level": 90, "jobs": ["WAR", "PLD", "DRK", "BST", "SAM", "DRG"], "used_in": []},
+      {"name": "Viti. Chapeau +4", "augments": ["Enfeebling Magic duration", "Magic Accuracy"], "level": 99, "item_level": 119, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Wh. Rarab Cap +1", "level": 1, "jobs": "ALL", "used_in": ["Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear"]},
+      {"name": "Yorium Barbuta", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK"], "used_in": []},
+      {"name": "Ziamet Khud", "level": 1, "jobs": "ALL", "used_in": []}
     ],
     "body": [
-      {
-        "name": "Acad. Gown +3",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:body",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.af1_body"
-        ]
-      },
-      {
-        "name": "Adhemar Jacket +1",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:body"
-        ]
-      },
-      {
-        "name": "Agoge Lorica +3",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:body",
-          "data/Kalali/Kalali_War_Gear.lua:gear.af2_body",
-          "data/Kalali/Kalali_War_Gear.lua:gear.sakpatas_body",
-          "data/Kalali/Kalali_War_Gear.lua:gear.tp_body"
-        ]
-      },
-      {
-        "name": "Amalric Doublet +1",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:body"
-        ]
-      },
-      {
-        "name": "Arbatel Gown +3",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:body",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.af3_body"
-        ]
-      },
-      {
-        "name": "Assim. Jubbah +4",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:body",
-          "data/Kalali/Kalali_Blu_Gear.lua:gear.af1_body"
-        ]
-      },
-      {
-        "name": "Atrophy Tabard +4",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:body",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.af1_body"
-        ]
-      },
-      {
-        "name": "Ayanmo Corazza +2",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:body"
-        ]
-      },
-      {
-        "name": "Azimuth Coat +2",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:body",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.merlinic_nuke_body"
-        ]
-      },
-      {
-        "name": "Beckoner's Doublet +1",
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.af3_body",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.baayami_body",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.telchine_body"
-        ]
-      },
-      {
-        "name": "Bihu Just. +4",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:body",
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.af2_body"
-        ]
-      },
-      {
-        "name": "Boii Lorica +2",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:body",
-          "data/Kalali/Kalali_War_Gear.lua:gear.af3_body",
-          "data/Kalali/Kalali_War_Gear.lua:gear.great_axe_tp_body"
-        ]
-      },
-      {
-        "name": "Bunzi's Robe",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:body"
-        ]
-      },
-      {
-        "name": "Passion Jacket",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:body",
-          "data/Kalali/Kalali_Cor_Gear.lua:body",
-          "data/Kalali/Kalali_Pup_Gear.lua:body"
-        ]
-      },
-      {
-        "name": "Chasseur's Frac +2",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:body",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.af3_body"
-        ]
-      },
-      {
-        "name": "Convoker's Doublet +3",
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:body",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.af1_body"
-        ]
-      },
-      {
-        "name": "Crepuscular Cloak",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:body",
-          "data/Kalali/Kalali_Sch_Gear.lua:body"
-        ]
-      },
-      {
-        "name": "Fili Hongreline +2",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:body",
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.af3_body"
-        ]
-      },
-      {
-        "name": "Flamma Korazin +2",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:body",
-          "data/Kalali/Kalali_War_Gear.lua:gear.flamma_body"
-        ]
-      },
-      {
-        "name": "Geomancy Tunic +2",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:body",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.af1_body"
-        ]
-      },
-      {
-        "name": "Gleti's Cuirass",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:body"
-        ]
-      },
-      {
-        "name": "Glyphic Doublet +3",
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:body",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.af2_body"
-        ]
-      },
-      {
-        "name": "Hashishin Mintan +2",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:body",
-          "data/Kalali/Kalali_Blu_Gear.lua:gear.af3_body"
-        ]
-      },
-      {
-        "name": "Ikenga's Vest",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:body"
-        ]
-      },
-      {
-        "name": "Adamantite Armor",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:body",
-          "data/Kalali/Kalali_Cor_Gear.lua:body",
-          "data/Kalali/Kalali_Geo_Gear.lua:body",
-          "data/Kalali/Kalali_Pld_Gear.lua:body",
-          "data/Kalali/Kalali_Pup_Gear.lua:body",
-          "data/Kalali/Kalali_Rdm_Gear.lua:body",
-          "data/Kalali/Kalali_Sch_Gear.lua:body",
-          "data/Kalali/Kalali_Smn_Gear.lua:body"
-        ]
-      },
-      {
-        "name": "Inyanga Jubbah +2",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:body"
-        ]
-      },
-      {
-        "name": "Rev. Surcoat +4",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.af1_body"
-        ]
-      },
-      {
-        "name": "Brioso Justau. +3",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.af1_body",
-          "user-confirmed:brd-new-gear"
-        ]
-      },
-      {
-        "name": "Cab. Surcoat +1",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.af2_body",
-          "data/Kalali/Kalali_Pld_Gear.lua:body",
-          "user-confirmed:pld-new-gear"
-        ]
-      },
-      {
-        "name": "Chev. Cuirass +3",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.af3_body",
-          "user-confirmed:pld-chev-armor-1"
-        ]
-      },
-      {
-        "name": "Karagoz Farsetto +2",
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:body",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.af3_body",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.taeon_pet_body"
-        ]
-      },
-      {
-        "name": "Jumalik Mail",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:body"
-        ]
-      },
-      {
-        "name": "Kaykaus Bliaut +1",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:body",
-          "data/Kalali/Kalali_Rdm_Gear.lua:body",
-          "data/Kalali/Kalali_Sch_Gear.lua:body"
-        ]
-      },
-      {
-        "name": "Laksa. Frac +4",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:body",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.af1_body"
-        ]
-      },
-      {
-        "name": "Lanun Frac +3",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:body",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.af2_body"
-        ]
-      },
-      {
-        "name": "Lanun Frac +4",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:body",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.af2_body"
-        ]
-      },
-      {
-        "name": "Lethargy Sayon +3",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:body",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.af3_body"
-        ]
-      },
-      {
-        "name": "Malignance Tabard",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:body",
-          "data/Kalali/Kalali_Cor_Gear.lua:body",
-          "data/Kalali/Kalali_Geo_Gear.lua:body",
-          "data/Kalali/Kalali_Rdm_Gear.lua:body"
-        ]
-      },
-      {
-        "name": "Merlinic Jubbah",
-        "augments": [
-          "Mag. Acc.+24",
-          "\"Occult Acumen\"+11"
-        ],
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:gear.merlinic_oa_body",
-          "data/Kalali/Kalali_Rdm_Gear.lua:body",
-          "data/Kalali/Kalali_Smn_Gear.lua:body"
-        ]
-      },
-      {
-        "name": "Mou. Manteel +1",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:body"
-        ]
-      },
-      {
-        "name": "Nyame Mail",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:body",
-          "data/Kalali/Kalali_Geo_Gear.lua:body",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.merlinic_nuke_body",
-          "data/Kalali/Kalali_Pup_Gear.lua:body",
-          "data/Kalali/Kalali_Rdm_Gear.lua:body",
-          "data/Kalali/Kalali_Sch_Gear.lua:body",
-          "data/Kalali/Kalali_Smn_Gear.lua:body",
-          "data/Kalali/Kalali_War_Gear.lua:body",
-          "data/Kalali/Kalali_War_Gear.lua:gear.nyame_body",
-          "user-confirmed:nyame-path-b-r20"
-        ],
-        "augment_path": "B",
-        "augment_rank": 20,
-        "augment_rank_note": "User-confirmed Path B, rank 20."
-      },
-      {
-        "name": "Pedagogy Gown +3",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:body",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.af2_body"
-        ]
-      },
-      {
-        "name": "Pumm. Lorica +3",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:body",
-          "data/Kalali/Kalali_War_Gear.lua:gear.af1_body",
-          "data/Kalali/Kalali_War_Gear.lua:gear.ws_wsd_body"
-        ]
-      },
-      {
-        "name": "Pumm. Lorica +4",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:body",
-          "data/Kalali/Kalali_War_Gear.lua:gear.ws_wsd_body"
-        ]
-      },
-      {
-        "name": "Sakpata's Plate",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:body"
-        ]
-      },
-      {
-        "name": "Shomonjijoe +1",
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:body"
-        ]
-      },
-      {
-        "name": "Souv. Cuirass +1",
-        "augments": [
-          "HP+105",
-          "Enmity+9",
-          "Potency of \"Cure\" effect received +15%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.souv_body"
-        ]
-      },
-      {
-        "name": "Sworn Platemail",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:body",
-          "data/Kalali/Kalali_Pld_Gear.lua:body",
-          "data/Kalali/Kalali_Rdm_Gear.lua:body"
-        ],
-        "augment_rank": 24,
-        "augment_rank_note": "User-confirmed rank 24. Accuracy+24, Mag. Acc.+24, Triple Attack+5%, Phalanx received +3."
-      },
-      {
-        "name": "Viti. Tabard +3",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:body",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.af2_body"
-        ]
-      },
-      {
-        "name": "Viti. Tabard +4",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:body",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.af2_body"
-        ]
-      },
-      {
-        "name": "Vrikodara Jupon",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:body",
-          "data/Kalali/Kalali_Geo_Gear.lua:body",
-          "data/Kalali/Kalali_Sch_Gear.lua:body",
-          "data/Kalali/Kalali_Smn_Gear.lua:body"
-        ]
-      }
+      {"name": "Acad. Gown +3", "level": 99, "item_level": 119, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Adamantite Armor", "level": 99, "item_level": 119, "jobs": "ALL", "used_in": ["Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Adhara Manteel", "level": 99, "jobs": ["WHM", "BLM", "RDM", "SMN", "BLU"], "used_in": []},
+      {"name": "Adhemar Jacket +1", "augments": ["DEX+12", "AGI+12", "Accuracy+20"], "level": 99, "item_level": 119, "jobs": ["MNK", "THF", "RNG", "NIN", "BLU", "COR", "DNC", "RUN"], "used_in": ["Kalali_Dnc_Gear"]},
+      {"name": "Agoge Lorica +3", "augments": ["Enhances \"Aggressive Aim\" effect"], "level": 99, "item_level": 119, "jobs": ["WAR"], "used_in": ["Kalali_War_Gear"]},
+      {"name": "Agwu's Robe", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["BLM", "SCH", "GEO", "RUN"], "used_in": ["Kalali_Geo_Gear"], "note": "No RP yet (2026-12-13), so not for nuke or other damage sets. Its Fast Cast is a base stat and works now."},
+      {"name": "Akitu Shirt", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Alliance Shirt +1", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Amalric Doublet +1", "augments": ["MP+80", "Mag. Acc.+20", "\"Mag.Atk.Bns.\"+20"], "level": 99, "item_level": 119, "jobs": ["BLM", "RDM", "SMN", "BLU", "SCH", "GEO"], "used_in": ["Kalali_Blu_Gear"]},
+      {"name": "Angler's Tunica", "level": 15, "jobs": "ALL", "used_in": ["Kalali_Crafting"]},
+      {"name": "Arbatel Gown +3", "level": 99, "item_level": 119, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Assim. Jubbah +4", "level": 99, "item_level": 119, "jobs": ["BLU"], "used_in": ["Kalali_Blu_Gear"]},
+      {"name": "Atrophy Tabard +4", "level": 99, "item_level": 119, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Ayanmo Corazza +2", "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "BRD", "BLU", "RUN"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Azimuth Coat +2", "level": 99, "item_level": 119, "jobs": ["GEO"], "used_in": ["Kalali_Geo_Gear"]},
+      {"name": "Beck. Doublet +1", "level": 99, "item_level": 119, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Bihu Just. +4", "augments": ["Enhances \"Troubadour\" effect"], "level": 99, "item_level": 119, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Boii Lorica +2", "level": 99, "item_level": 119, "jobs": ["WAR"], "used_in": ["Kalali_War_Gear"]},
+      {"name": "Brioso Justau. +3", "level": 99, "item_level": 119, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Bunzi's Robe", "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "BRD", "SMN"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Cab. Surcoat +1", "augments": ["Enhances \"Fealty\" effect"], "level": 99, "item_level": 119, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Chasseur's Frac +2", "level": 99, "item_level": 119, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Chev. Cuirass +3", "level": 99, "item_level": 119, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Con. Doublet +3", "level": 99, "item_level": 119, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Cossie Top +1", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Councilor's Garb", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Crustacean Shirt", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Enforcer's Harness", "level": 99, "item_level": 119, "jobs": ["MNK", "THF", "BST", "RNG", "NIN", "BLU", "COR", "PUP", "DNC", "RUN"], "used_in": []},
+      {"name": "Esthete's Coat", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Federation Aketon", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Fili Hongreline +2", "level": 99, "item_level": 119, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Flamma Korazin +2", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK", "SAM", "DRG"], "used_in": ["Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Pld_Gear", "Kalali_War_Gear"]},
+      {"name": "G. Spriggan Coat", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Geomancy Tunic +2", "level": 99, "item_level": 119, "jobs": ["GEO"], "used_in": ["Kalali_Geo_Gear"]},
+      {"name": "Gleti's Cuirass", "level": 99, "item_level": 119, "jobs": ["THF", "BST", "DRG", "BLU", "DNC"], "used_in": ["Kalali_Blu_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear"]},
+      {"name": "Glyphic Doublet +3", "augments": ["Reduces Sp. \"Blood Pact\" MP cost"], "level": 99, "item_level": 119, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Hashishin Mintan +2", "level": 99, "item_level": 119, "jobs": ["BLU"], "used_in": ["Kalali_Blu_Gear"]},
+      {"name": "Himegami Yukata", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Horos Casaque +1", "augments": ["Enhances \"No Foot Rise\" effect"], "level": 99, "item_level": 119, "jobs": ["DNC"], "used_in": ["Kalali_Dnc_Gear"]},
+      {"name": "Ikenga's Vest", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["RNG", "COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Inyanga Jubbah +2", "level": 99, "item_level": 119, "jobs": ["WHM", "BRD", "SMN"], "used_in": ["Kalali_Brd_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Jhakri Robe +2", "level": 99, "item_level": 119, "jobs": ["BLM", "RDM", "BLU", "SCH", "GEO"], "used_in": []},
+      {"name": "Jumalik Mail", "augments": ["HP+50", "Attack+13", "Enmity+7", "\"Refresh\"+1"], "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK", "BST", "DRG"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Kara. Farsetto +2", "level": 99, "item_level": 119, "jobs": ["PUP"], "used_in": ["Kalali_Pup_Gear"]},
+      {"name": "Kaykaus Bliaut +1", "augments": ["MP+80", "\"Cure\" potency +6%", "\"Conserve MP\"+7"], "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "BRD", "SCH"], "used_in": ["Kalali_Brd_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Lady's Yukata", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Laksa. Frac +4", "level": 99, "item_level": 119, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Lanun Frac +4", "augments": ["Enhances \"Loaded Deck\" effect"], "level": 99, "item_level": 119, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Lethargy Sayon +3", "level": 99, "item_level": 119, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "MG Bodice +1", "level": 99, "item_level": 119, "jobs": "ALL", "used_in": []},
+      {"name": "Macu. Casaque +1", "level": 99, "item_level": 119, "jobs": ["DNC"], "used_in": ["Kalali_Dnc_Gear"]},
+      {"name": "Malignance Tabard", "level": 99, "item_level": 119, "jobs": ["MNK", "RDM", "THF", "BST", "RNG", "NIN", "BLU", "COR", "PUP", "DNC"], "used_in": ["Kalali_Blu_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Mnk_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Marine Top +1", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Merlinic Jubbah", "augments": ["Mag. Acc.+24", "\"Occult Acumen\"+11"], "level": 99, "item_level": 119, "jobs": ["BLM", "RDM", "SMN", "SCH", "GEO"], "used_in": ["Kalali-Items"]},
+      {"name": "Mou. Manteel +1", "level": 99, "item_level": 119, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Mummu Jacket +2", "level": 99, "item_level": 119, "jobs": ["MNK", "THF", "RNG", "NIN", "COR", "DNC"], "used_in": []},
+      {"name": "Nyame Mail", "augments": ["Path: B"], "level": 99, "item_level": 119, "jobs": "ALL", "used_in": ["Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Odyss. Chestplate", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK"], "used_in": []},
+      {"name": "Pantin Tobe", "level": 74, "jobs": ["PUP"], "used_in": []},
+      {"name": "Passion Jacket", "level": 99, "item_level": 119, "jobs": ["MNK", "THF", "RNG", "NIN", "BLU", "COR", "PUP", "DNC", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Mnk_Gear", "Kalali_Pup_Gear"]},
+      {"name": "Peda. Gown +3", "augments": ["Enhances \"Enlightenment\" effect"], "level": 99, "item_level": 119, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Pumm. Lorica +4", "level": 99, "item_level": 119, "jobs": ["WAR"], "used_in": ["Kalali_War_Gear"]},
+      {"name": "Reiki Osode", "level": 99, "item_level": 119, "jobs": ["WAR", "MNK", "BST", "BRD", "RNG", "SAM", "NIN"], "used_in": []},
+      {"name": "Republic Aketon", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Rev. Surcoat +4", "level": 99, "item_level": 119, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Royal Redingote", "augments": ["\"Mag.Atk.Bns.\"+4", "\"Fast Cast\"+5"], "level": 75, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "SCH", "GEO"], "used_in": []},
+      {"name": "Sakpata's Plate", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK"], "used_in": ["Kalali_Drk_Gear", "Kalali_Pld_Gear"]},
+      {"name": "Samnuha Coat", "augments": ["Mag. Acc.+13", "\"Mag.Atk.Bns.\"+14", "\"Fast Cast\"+3", "\"Dual Wield\"+4"], "level": 99, "item_level": 119, "jobs": ["MNK", "THF", "RNG", "NIN", "BLU", "COR", "PUP", "DNC", "RUN"], "used_in": []},
+      {"name": "Sha'ir Manteel", "level": 72, "jobs": ["BRD"], "used_in": []},
+      {"name": "Shadow Lord Shirt", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Shoal Maillot +1", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Shokujo Happi", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Shomonjijoe +1", "level": 99, "item_level": 119, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Souv. Cuirass +1", "augments": ["HP+105", "Enmity+9", "Potency of \"Cure\" effect received +15%"], "level": 99, "item_level": 119, "jobs": ["WAR", "PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Starlet Jabot", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Sworn Platemail", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "PLD", "DRK", "BLU", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Drk_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Telchine Chas.", "augments": ["Enh. Mag. eff. dur. +7"], "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "BLU", "SCH", "GEO"], "used_in": []},
+      {"name": "Twilight Mail", "level": 90, "jobs": ["WAR", "PLD", "DRK", "BST", "SAM", "DRG"], "used_in": []},
+      {"name": "Vedic Coat", "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "SMN", "BLU", "SCH", "GEO"], "used_in": []},
+      {"name": "Viti. Tabard +4", "augments": ["Enhances \"Chainspell\" effect"], "level": 99, "item_level": 119, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Vrikodara Jupon", "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "BLU", "PUP", "SCH", "GEO", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Geo_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Wedding Dress", "level": 20, "jobs": "ALL", "used_in": []},
+      {"name": "Wyrm Mail", "level": 74, "jobs": ["DRG"], "used_in": []},
+      {"name": "Wyrmking Suit +1", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Yorium Cuirass", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK"], "used_in": []},
+      {"name": "Ziamet Peti", "level": 1, "jobs": "ALL", "used_in": []}
     ],
     "hands": [
-      {
-        "name": "Acad. Bracers +3",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.af1_hands",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.hieros_mittens",
-          "data/Kalali/Kalali_Sch_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Adhemar Wrist. +1",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Agoge Mufflers +1",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:gear.af2_hands",
-          "data/Kalali/Kalali_War_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Arbatel Bracers +3",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.af3_hands",
-          "data/Kalali/Kalali_Sch_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Asteria Mitts +1",
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Atro. Gloves +4",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.af1_hands",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.hieros_mittens",
-          "data/Kalali/Kalali_Rdm_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Aya. Manopolas +2",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Azimuth Gloves +2",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.af3_hands",
-          "data/Kalali/Kalali_Geo_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Boii Mufflers +2",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:gear.af3_hands",
-          "data/Kalali/Kalali_War_Gear.lua:gear.ws_wsd_hands",
-          "data/Kalali/Kalali_War_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Boii Mufflers +3",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:gear.af3_hands",
-          "data/Kalali/Kalali_War_Gear.lua:gear.ws_wsd_hands",
-          "data/Kalali/Kalali_War_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Bunzi's Gloves",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:hands",
-          "data/Kalali/Kalali_Rdm_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Chasseur's Gants +3",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.af3_hands",
-          "data/Kalali/Kalali_Cor_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Cab. Gauntlets +4",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.af2_hands",
-          "data/Kalali/Kalali_Pld_Gear.lua:hands",
-          "user-confirmed:pld-new-gear"
-        ]
-      },
-      {
-        "name": "Brioso Cuffs +3",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.af1_hands",
-          "user-confirmed:brd-new-gear"
-        ]
-      },
-      {
-        "name": "Chev. Gauntlets +3",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.af3_hands",
-          "user-confirmed:pld-chev-armor-1"
-        ]
-      },
-      {
-        "name": "Fili Manchettes +2",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.af3_hands",
-          "data/Kalali/Kalali_Brd_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Flam. Manopolas +2",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:gear.flamma_hands",
-          "data/Kalali/Kalali_War_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Geo. Mitaines +2",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.af1_hands",
-          "data/Kalali/Kalali_Geo_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Gleti's Gauntlets",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Hashi. Bazu. +2",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:gear.af3_hands",
-          "data/Kalali/Kalali_Blu_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Inyan. Dastanas +2",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.hieros_mittens",
-          "data/Kalali/Kalali_Brd_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Jhakri Cuffs +2",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:hands",
-          "data/Kalali/Kalali_Geo_Gear.lua:hands",
-          "data/Kalali/Kalali_Rdm_Gear.lua:hands",
-          "data/Kalali/Kalali_Sch_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Karagoz Guanti +2",
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.af3_hands",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.mpaca_hands",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.regimen_mittens",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.taeon_pet_hands",
-          "data/Kalali/Kalali_Pup_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Kaykaus Cuffs +1",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:hands",
-          "data/Kalali/Kalali_Rdm_Gear.lua:hands",
-          "data/Kalali/Kalali_Sch_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Lamassu Mitts +1",
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.baayami_hands",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.telchine_hands",
-          "data/Kalali/Kalali_Smn_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Lanun Gants +4",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.af2_hands",
-          "data/Kalali/Kalali_Cor_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Leth. Ganth. +3",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.af3_hands",
-          "data/Kalali/Kalali_Rdm_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Leyline Gloves",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Maculele Bangles +3",
-        "sources": [
-          "data/Kalali/Kalali_Dnc_Gear.lua:gear.af3_hands",
-          "user-confirmed:dnc-maculele-plus3"
-        ]
-      },
-      {
-        "name": "Magus Bazubands",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:gear.af1_hands",
-          "data/Kalali/Kalali_Blu_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Malignance Gloves",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:hands",
-          "data/Kalali/Kalali_Cor_Gear.lua:hands",
-          "data/Kalali/Kalali_Geo_Gear.lua:hands",
-          "data/Kalali/Kalali_Rdm_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Mousai Gages +1",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Merlinic Dastanas",
-        "augments": [
-          "\"Occult Acumen\"+11",
-          "INT+8",
-          "\"Mag.Atk.Bns.\"+14"
-        ],
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:gear.merlinic_oa_hands",
-          "data/Kalali/Kalali_Rdm_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Merlinic Dastanas",
-        "augments": [
-          "Blood Pact Dmg.+10",
-          "Pet: STR+2",
-          "Pet: \"Mag.Atk.Bns.\"+3"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.merlinic_bp_hands",
-          "data/Kalali/Kalali_Smn_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Nyame Gauntlets",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:hands",
-          "data/Kalali/Kalali_Brd_Gear.lua:hands",
-          "data/Kalali/Kalali_Cor_Gear.lua:hands",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.chironic_refresh_hands",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.merlinic_refresh_hands",
-          "data/Kalali/Kalali_Geo_Gear.lua:hands",
-          "data/Kalali/Kalali_Pup_Gear.lua:hands",
-          "data/Kalali/Kalali_Rdm_Gear.lua:hands",
-          "data/Kalali/Kalali_Sch_Gear.lua:hands",
-          "data/Kalali/Kalali_Smn_Gear.lua:hands",
-          "data/Kalali/Kalali_War_Gear.lua:gear.nyame_hands",
-          "data/Kalali/Kalali_War_Gear.lua:hands",
-          "user-confirmed:nyame-path-b-r20"
-        ],
-        "augment_path": "B",
-        "augment_rank": 20,
-        "augment_rank_note": "User-confirmed Path B, rank 20."
-      },
-      {
-        "name": "Pedagogy Bracers +3",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.af2_hands"
-        ]
-      },
-      {
-        "name": "Regal Cuffs",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:hands",
-          "data/Kalali/Kalali_Geo_Gear.lua:hands",
-          "data/Kalali/Kalali_Rdm_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Sakpata's Gauntlets",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:gear.sakpatas_hands",
-          "data/Kalali/Kalali_War_Gear.lua:hands"
-        ]
-      },
-      {
-        "name": "Souv. Handsch. +1",
-        "augments": [
-          "HP+105",
-          "Enmity+9",
-          "Potency of \"Cure\" effect received +15%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.souv_hands_c"
-        ]
-      },
-      {
-        "name": "Souv. Handsch. +1",
-        "augments": [
-          "HP+65",
-          "Shield skill +15",
-          "Phys. dmg. taken -4"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.souv_hands_d"
-        ]
-      },
-      {
-        "name": "Viti. Gloves +4",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.af2_hands",
-          "data/Kalali/Kalali_Rdm_Gear.lua:hands"
-        ]
-      }
+      {"name": "Acad. Bracers +3", "level": 99, "item_level": 119, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Adhara Gages", "level": 99, "jobs": ["WHM", "BLM", "RDM", "SMN", "BLU"], "used_in": []},
+      {"name": "Adhemar Wrist. +1", "augments": ["DEX+12", "AGI+12", "Accuracy+20"], "level": 99, "item_level": 119, "jobs": ["MNK", "THF", "RNG", "NIN", "BLU", "COR", "DNC", "RUN"], "used_in": ["Kalali_Dnc_Gear"]},
+      {"name": "Agoge Mufflers +1", "augments": ["Enhances \"Mighty Strikes\" effect"], "level": 99, "item_level": 119, "jobs": ["WAR"], "used_in": ["Kalali_War_Gear"]},
+      {"name": "Agwu's Gages", "level": 99, "item_level": 119, "jobs": ["BLM", "SCH", "GEO", "RUN"], "used_in": ["Kalali_Geo_Gear"], "note": "No RP yet (2026-12-13), so not for nuke or other damage sets. Its Fast Cast is a base stat and works now."},
+      {"name": "Angler's Gloves", "level": 15, "jobs": "ALL", "used_in": ["Kalali_Crafting"]},
+      {"name": "Arbatel Bracers +3", "level": 99, "item_level": 119, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Asteria Mitts +1", "level": 99, "item_level": 119, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Atro. Gloves +4", "level": 99, "item_level": 119, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Aya. Manopolas +2", "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "BRD", "BLU", "RUN"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Azimuth Gloves +2", "level": 99, "item_level": 119, "jobs": ["GEO"], "used_in": ["Kalali_Geo_Gear"]},
+      {"name": "Boii Mufflers +3", "level": 99, "item_level": 119, "jobs": ["WAR"], "used_in": ["Kalali_War_Gear"]},
+      {"name": "Brioso Cuffs +3", "level": 99, "item_level": 119, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Bunzi's Gloves", "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "BRD", "SMN"], "used_in": ["Kalali_Brd_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Cab. Gauntlets +4", "augments": ["Enhances \"Chivalry\" effect"], "level": 99, "item_level": 119, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Carbuncle Mitts", "level": 20, "jobs": ["SMN"], "used_in": []},
+      {"name": "Carpenter's Cuffs", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Chasseur's Gants +3", "level": 99, "item_level": 119, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Chev. Gauntlets +3", "level": 99, "item_level": 119, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Councilor's Cuffs", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Fanatic Gloves", "augments": ["MP+50", "Healing magic skill +10", "\"Conserve MP\"+7", "\"Fast Cast\"+7"], "level": 99, "item_level": 119, "jobs": ["WHM"], "used_in": []},
+      {"name": "Ferine Manoplas", "level": 87, "jobs": ["BST"], "used_in": []},
+      {"name": "Fili Manchettes +2", "level": 99, "item_level": 119, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Flam. Manopolas +2", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK", "SAM", "DRG"], "used_in": ["Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Pld_Gear", "Kalali_War_Gear"]},
+      {"name": "Foire Dastanas +2", "level": 99, "item_level": 119, "jobs": ["PUP"], "used_in": []},
+      {"name": "Geo. Mitaines +2", "level": 99, "item_level": 119, "jobs": ["GEO"], "used_in": ["Kalali_Geo_Gear"]},
+      {"name": "Gleti's Gauntlets", "level": 99, "item_level": 119, "jobs": ["THF", "BST", "DRG", "BLU", "DNC"], "used_in": ["Kalali_Blu_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear"]},
+      {"name": "Goetia Gloves", "level": 87, "jobs": ["BLM"], "used_in": []},
+      {"name": "Hashi. Bazu. +2", "level": 99, "item_level": 119, "jobs": ["BLU"], "used_in": ["Kalali_Blu_Gear"]},
+      {"name": "Ikenga's Gloves", "level": 99, "item_level": 119, "jobs": ["RNG", "COR"], "used_in": []},
+      {"name": "Inyan. Dastanas +2", "level": 99, "item_level": 119, "jobs": ["WHM", "BRD", "SMN"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Jhakri Cuffs +2", "level": 99, "item_level": 119, "jobs": ["BLM", "RDM", "BLU", "SCH", "GEO"], "used_in": ["Kalali_Blu_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Karagoz Guanti +2", "level": 99, "item_level": 119, "jobs": ["PUP"], "used_in": ["Kalali_Pup_Gear"]},
+      {"name": "Kaykaus Cuffs +1", "augments": ["MP+80", "\"Conserve MP\"+7", "\"Fast Cast\"+4"], "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "BRD", "SCH"], "used_in": ["Kalali_Brd_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Lamassu Mitts +1", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Lanun Gants +4", "augments": ["Enhances \"Fold\" effect"], "level": 99, "item_level": 119, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Leth. Ganth. +3", "level": 99, "item_level": 119, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Leyline Gloves", "augments": ["Accuracy+1", "Mag. Acc.+5", "\"Mag.Atk.Bns.\"+5", "\"Fast Cast\"+1"], "level": 99, "item_level": 119, "jobs": ["WAR", "MNK", "RDM", "THF", "PLD", "DRK", "BST", "BRD", "RNG", "SAM", "NIN", "DRG", "BLU", "COR", "DNC", "RUN"], "used_in": ["Kalali_Mnk_Gear", "Kalali_Pld_Gear"]},
+      {"name": "MG Gloves +1", "level": 99, "item_level": 119, "jobs": "ALL", "used_in": []},
+      {"name": "Macu. Bangles +3", "level": 99, "item_level": 119, "jobs": ["DNC"], "used_in": ["Kalali_Dnc_Gear"]},
+      {"name": "Magus Bazubands", "level": 56, "jobs": ["BLU"], "used_in": ["Kalali_Blu_Gear"]},
+      {"name": "Malignance Gloves", "level": 99, "item_level": 119, "jobs": ["MNK", "RDM", "THF", "BST", "RNG", "NIN", "BLU", "COR", "PUP", "DNC"], "used_in": ["Kalali_Blu_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Mnk_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Meg. Gloves +2", "level": 99, "item_level": 119, "jobs": ["THF", "BST", "RNG", "COR", "DNC", "RUN"], "used_in": []},
+      {"name": "Merlinic Dastanas", "augments": ["\"Occult Acumen\"+11", "INT+8", "\"Mag.Atk.Bns.\"+14"], "level": 99, "item_level": 119, "jobs": ["BLM", "RDM", "SMN", "SCH", "GEO"], "used_in": ["Kalali-Items", "Kalali_Smn_Gear"]},
+      {"name": "Merlinic Dastanas", "augments": ["Blood Pact Dmg.+10", "Pet: STR+2", "Pet: \"Mag.Atk.Bns.\"+3"], "level": 99, "item_level": 119, "jobs": ["BLM", "RDM", "SMN", "SCH", "GEO"], "used_in": ["Kalali-Items", "Kalali_Smn_Gear"]},
+      {"name": "Mousai Gages +1", "level": 99, "item_level": 119, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Mummu Wrists +2", "level": 99, "item_level": 119, "jobs": ["MNK", "THF", "RNG", "NIN", "COR", "DNC"], "used_in": ["Kalali_Mnk_Gear"]},
+      {"name": "Nyame Gauntlets", "augments": ["Path: B"], "level": 99, "item_level": 119, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Peda. Bracers +3", "augments": ["Enh. \"Tranquility\" and \"Equanimity\""], "level": 99, "item_level": 119, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Plun. Armlets +1", "augments": ["Enhances \"Perfect Dodge\" effect"], "level": 99, "item_level": 119, "jobs": ["THF"], "used_in": []},
+      {"name": "Regal Cuffs", "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "SMN", "BLU", "SCH", "GEO"], "used_in": ["Kalali_Blu_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Sakpata's Gauntlets", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK"], "used_in": ["Kalali_Drk_Gear", "Kalali_Pld_Gear", "Kalali_War_Gear"]},
+      {"name": "Souv. Handsch. +1", "augments": ["HP+105", "Enmity+9", "Potency of \"Cure\" effect received +15%"], "level": 99, "item_level": 119, "jobs": ["WAR", "PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Souv. Handsch. +1", "augments": ["HP+65", "Shield skill +15", "Phys. dmg. taken -4"], "level": 99, "item_level": 119, "jobs": ["WAR", "PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Starlet Gloves", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Sworn Gauntlets", "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "PLD", "DRK", "BLU", "RUN"], "used_in": []},
+      {"name": "Viti. Gloves +4", "augments": ["Enhancing Magic duration"], "level": 99, "item_level": 119, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Ziamet Bazubands", "level": 1, "jobs": "ALL", "used_in": []}
     ],
     "legs": [
-      {
-        "name": "Acad. Pants +3",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.af1_legs",
-          "data/Kalali/Kalali_Sch_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Adhemar Kecks +1",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Apogee Slacks +1",
-        "augments": [
-          "MP+80",
-          "Pet: \"Mag.Atk.Bns.\"+35",
-          "Blood Pact Dmg.+8"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.apogee_legs_a",
-          "data/Kalali/Kalali_Smn_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Apogee Slacks +1",
-        "augments": [
-          "Pet: STR+20",
-          "Blood Pact Dmg.+14",
-          "Pet: \"Dbl. Atk.\"+4"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.apogee_legs_d",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.baayami_legs",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.telchine_legs",
-          "data/Kalali/Kalali_Smn_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Arbatel Pants +3",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.af3_legs",
-          "data/Kalali/Kalali_Sch_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Atro. Tights +4",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.af1_legs",
-          "data/Kalali/Kalali_Rdm_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Aya. Cosciales +2",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Azimuth Tights +2",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.af3_legs",
-          "data/Kalali/Kalali_Geo_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Bagua Pants +3",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.af2_legs",
-          "data/Kalali/Kalali_Geo_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Cab. Breeches +1",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.af2_legs",
-          "data/Kalali/Kalali_Pld_Gear.lua:legs",
-          "user-confirmed:pld-new-gear"
-        ]
-      },
-      {
-        "name": "Brioso Cannions +3",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.af1_legs",
-          "user-confirmed:brd-new-gear"
-        ]
-      },
-      {
-        "name": "Chev. Cuisses +3",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.af3_legs",
-          "user-confirmed:pld-chev-armor-1"
-        ]
-      },
-      {
-        "name": "Boii Cuisses +2",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:gear.af3_legs",
-          "data/Kalali/Kalali_War_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Boii Cuisses +3",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:gear.af3_legs",
-          "data/Kalali/Kalali_War_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Bunzi's Pants",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Chironic Hose",
-        "augments": [
-          "CHR+6",
-          "Mag. Acc.+40",
-          "Haste+1%",
-          "\"Mag. Atk. Bns.\"+25"
-        ],
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:gear.chironic_macc_legs",
-          "data/Kalali/Kalali_Rdm_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Dashing Subligar",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:legs",
-          "data/Kalali/Kalali_Brd_Gear.lua:legs",
-          "data/Kalali/Kalali_Cor_Gear.lua:legs",
-          "data/Kalali/Kalali_Pld_Gear.lua:legs",
-          "data/Kalali/Kalali_Rdm_Gear.lua:legs",
-          "data/Kalali/Kalali_War_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Desultor Tassets",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Founder's Hose",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Fili Rhingrave +2",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.af3_legs",
-          "data/Kalali/Kalali_Brd_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Flamma Dirs +2",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:gear.flamma_legs",
-          "data/Kalali/Kalali_War_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Gleti's Breeches",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Hashishin Tayt +2",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:gear.af3_legs",
-          "data/Kalali/Kalali_Blu_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Horos Tights +4",
-        "sources": [
-          "data/Kalali/Kalali_Dnc_Gear.lua:gear.af2_legs",
-          "user-confirmed:dnc-horos-tights-plus4"
-        ]
-      },
-      {
-        "name": "Inyanga Shalwar +2",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Karagoz Pantaloni +2",
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.af3_legs",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.taliah_pet_legs",
-          "data/Kalali/Kalali_Pup_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Kaykaus Tights +1",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:legs",
-          "data/Kalali/Kalali_Geo_Gear.lua:legs",
-          "data/Kalali/Kalali_Rdm_Gear.lua:legs",
-          "data/Kalali/Kalali_Sch_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Kaykaus tights +1",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Leth. Fuseau +3",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.af3_legs",
-          "data/Kalali/Kalali_Rdm_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Luh. Shalwar +4",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:gear.af2_legs",
-          "data/Kalali/Kalali_Blu_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Malignance Tights",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:legs",
-          "data/Kalali/Kalali_Cor_Gear.lua:legs",
-          "data/Kalali/Kalali_Geo_Gear.lua:legs",
-          "data/Kalali/Kalali_Rdm_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Nyame Flanchard",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:legs",
-          "data/Kalali/Kalali_Brd_Gear.lua:legs",
-          "data/Kalali/Kalali_Cor_Gear.lua:legs",
-          "data/Kalali/Kalali_Geo_Gear.lua:legs",
-          "data/Kalali/Kalali_Pup_Gear.lua:legs",
-          "data/Kalali/Kalali_Rdm_Gear.lua:legs",
-          "data/Kalali/Kalali_Sch_Gear.lua:legs",
-          "data/Kalali/Kalali_Smn_Gear.lua:legs",
-          "data/Kalali/Kalali_War_Gear.lua:gear.nyame_legs",
-          "data/Kalali/Kalali_War_Gear.lua:gear.sakpatas_legs",
-          "data/Kalali/Kalali_War_Gear.lua:legs",
-          "user-confirmed:nyame-path-b-r20"
-        ],
-        "augment_path": "B",
-        "augment_rank": 20,
-        "augment_rank_note": "User-confirmed Path B, rank 20."
-      },
-      {
-        "name": "Pedagogy Pants +3",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.af2_legs",
-          "data/Kalali/Kalali_Sch_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Perdition Slops",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:legs",
-          "data/Kalali/Kalali_Smn_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Pumm. Cuisses +4",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:gear.af1_legs",
-          "data/Kalali/Kalali_War_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Sakpata's Cuisses",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Souv. Diechlings +1",
-        "augments": [
-          "HP+105",
-          "Enmity+9",
-          "Potency of \"Cure\" effect received +15%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.souv_legs",
-          "data/Kalali/Kalali_Pld_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Shedir Seraweels",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:legs",
-          "data/Kalali/Kalali_Geo_Gear.lua:legs",
-          "data/Kalali/Kalali_Rdm_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Sworn Brais",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:legs",
-          "data/Kalali/Kalali_Rdm_Gear.lua:legs"
-        ]
-      },
-      {
-        "name": "Volte Tights",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:legs"
-        ]
-      }
+      {"name": "Acad. Pants +3", "level": 99, "item_level": 119, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Adhara Seraweels", "level": 99, "jobs": ["WHM", "BLM", "RDM", "SMN", "BLU"], "used_in": []},
+      {"name": "Adhemar Kecks +1", "augments": ["AGI+12", "\"Rapid Shot\"+13", "Enmity-6"], "level": 99, "item_level": 119, "jobs": ["MNK", "THF", "RNG", "NIN", "BLU", "COR", "DNC", "RUN"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Agwu's Slops", "level": 99, "item_level": 119, "jobs": ["BLM", "SCH", "GEO", "RUN"], "used_in": ["Kalali_Geo_Gear"], "note": "No RP yet (2026-12-13), so not for nuke or other damage sets. Its Fast Cast is a base stat and works now."},
+      {"name": "Amalric Slops +1", "augments": ["MP+80", "Mag. Acc.+20", "\"Mag.Atk.Bns.\"+20"], "level": 99, "item_level": 119, "jobs": ["BLM", "RDM", "SMN", "BLU", "SCH", "GEO"], "used_in": []},
+      {"name": "Angler's Hose", "level": 15, "jobs": "ALL", "used_in": ["Kalali_Crafting"]},
+      {"name": "Apogee Slacks +1", "augments": ["MP+80", "Pet: \"Mag.Atk.Bns.\"+35", "Blood Pact Dmg.+8"], "level": 99, "item_level": 119, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Apogee Slacks +1", "augments": ["Pet: STR+20", "Blood Pact Dmg.+14", "Pet: \"Dbl. Atk.\"+4"], "level": 99, "item_level": 119, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Arbatel Pants +3", "level": 99, "item_level": 119, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Atro. Tights +4", "level": 99, "item_level": 119, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Aya. Cosciales +2", "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "BRD", "BLU", "RUN"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Azimuth Tights +2", "level": 99, "item_level": 119, "jobs": ["GEO"], "used_in": ["Kalali_Geo_Gear"]},
+      {"name": "Bagua Pants +3", "augments": ["Enhances \"Mending Halation\" effect"], "level": 99, "item_level": 119, "jobs": ["GEO"], "used_in": ["Kalali_Geo_Gear"]},
+      {"name": "Boii Cuisses +3", "level": 99, "item_level": 119, "jobs": ["WAR"], "used_in": ["Kalali_War_Gear"]},
+      {"name": "Brioso Cannions +3", "level": 99, "item_level": 119, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Bunzi's Pants", "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "BRD", "SMN"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Cab. Breeches +1", "augments": ["Enhances \"Invincible\" effect"], "level": 99, "item_level": 119, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Carmine Cuisses +1", "augments": ["Accuracy+20", "Attack+12", "\"Dual Wield\"+6"], "level": 99, "item_level": 119, "jobs": ["RDM", "PLD", "DRK", "RNG", "DRG", "BLU", "COR", "RUN"], "used_in": []},
+      {"name": "Chev. Cuisses +3", "level": 99, "item_level": 119, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Chironic Hose", "augments": ["Mag. Acc.+25 \"Mag.Atk.Bns.\"+25", "Haste+1", "CHR+6", "Mag. Acc.+15"], "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "BRD", "SCH"], "used_in": ["Kalali-Items"]},
+      {"name": "Cossie Bottom +1", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Custom Shorts +1", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Dashing Subligar", "level": 99, "item_level": 119, "jobs": ["WAR", "MNK", "RDM", "THF", "PLD", "DRK", "BST", "BRD", "SAM", "NIN", "DRG", "BLU", "COR", "DNC", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_War_Gear"]},
+      {"name": "Dinner Hose", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Enticer's Pants", "augments": ["MP+15"], "level": 99, "item_level": 119, "jobs": ["SMN"], "used_in": []},
+      {"name": "Esthete's Hose", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Femina Subligar", "level": 51, "jobs": "ALL", "used_in": []},
+      {"name": "Fili Rhingrave +2", "level": 99, "item_level": 119, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Flamma Dirs +2", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK", "SAM", "DRG"], "used_in": ["Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Pld_Gear", "Kalali_War_Gear"]},
+      {"name": "Founder's Hose", "augments": ["MND+2", "Mag. Acc.+7"], "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK", "SAM", "DRG"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Gleti's Breeches", "level": 99, "item_level": 119, "jobs": ["THF", "BST", "DRG", "BLU", "DNC"], "used_in": ["Kalali_Blu_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear"]},
+      {"name": "Hashishin Tayt +2", "level": 99, "item_level": 119, "jobs": ["BLU"], "used_in": ["Kalali_Blu_Gear"]},
+      {"name": "Hatred Guards", "level": 99, "jobs": [], "used_in": []},
+      {"name": "Hebenus Shorts", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Herculean Trousers", "augments": ["Accuracy+29", "\"Triple Atk.\"+4", "AGI+5", "Attack+11"], "level": 99, "item_level": 119, "jobs": ["MNK", "THF", "RNG", "NIN", "BLU", "COR", "PUP", "DNC", "RUN"], "used_in": []},
+      {"name": "Horos Tights +4", "augments": ["Enhances \"Saber Dance\" effect"], "level": 99, "item_level": 119, "jobs": ["DNC"], "used_in": ["Kalali_Dnc_Gear"]},
+      {"name": "Hume Shorts +1", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Ikenga's Trousers", "level": 99, "item_level": 119, "jobs": ["RNG", "COR"], "used_in": []},
+      {"name": "Inyanga Shalwar +2", "level": 99, "item_level": 119, "jobs": ["WHM", "BRD", "SMN"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Jhakri Slops +2", "level": 99, "item_level": 119, "jobs": ["BLM", "RDM", "BLU", "SCH", "GEO"], "used_in": []},
+      {"name": "Kara. Pantaloni +2", "level": 99, "item_level": 119, "jobs": ["PUP"], "used_in": ["Kalali_Pup_Gear"]},
+      {"name": "Kaykaus Tights +1", "augments": ["MP+80", "\"Cure\" spellcasting time -7%", "Enmity-6"], "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "BRD", "SCH"], "used_in": ["Kalali_Brd_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Leth. Fuseau +3", "level": 99, "item_level": 119, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Luh. Shalwar +4", "augments": ["Enhances \"Assimilation\" effect"], "level": 99, "item_level": 119, "jobs": ["BLU"], "used_in": ["Kalali_Blu_Gear"]},
+      {"name": "MGF Chausses +1", "level": 99, "item_level": 119, "jobs": "ALL", "used_in": []},
+      {"name": "Maculele Tights +1", "level": 99, "item_level": 119, "jobs": ["DNC"], "used_in": ["Kalali_Dnc_Gear"]},
+      {"name": "Malignance Tights", "level": 99, "item_level": 119, "jobs": ["MNK", "RDM", "THF", "BST", "RNG", "NIN", "BLU", "COR", "PUP", "DNC"], "used_in": ["Kalali_Blu_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Mnk_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Marine Shorts +1", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Mummu Kecks +2", "level": 99, "item_level": 119, "jobs": ["MNK", "THF", "RNG", "NIN", "COR", "DNC"], "used_in": []},
+      {"name": "Nyame Flanchard", "augments": ["Path: B"], "level": 99, "item_level": 119, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Odyssean Cuisses", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK"], "used_in": []},
+      {"name": "Pantin Churidars", "level": 71, "jobs": ["PUP"], "used_in": []},
+      {"name": "Peda. Pants +3", "augments": ["Enhances \"Tabula Rasa\" effect"], "level": 99, "item_level": 119, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Perdition Slops", "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "BLU", "PUP", "SCH", "GEO", "RUN"], "used_in": ["Kalali_Rdm_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Pumm. Cuisses +4", "level": 99, "item_level": 119, "jobs": ["WAR"], "used_in": ["Kalali_War_Gear"]},
+      {"name": "Sakpata's Cuisses", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK"], "used_in": ["Kalali_Drk_Gear", "Kalali_Pld_Gear"]},
+      {"name": "Samnuha Tights", "augments": ["STR+10", "DEX+10", "\"Dbl.Atk.\"+3", "\"Triple Atk.\"+3"], "level": 99, "item_level": 119, "jobs": ["MNK", "THF", "RNG", "NIN", "BLU", "COR", "PUP", "DNC", "RUN"], "used_in": ["Kalali_Mnk_Gear"]},
+      {"name": "Shedir Seraweels", "level": 99, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "BLU", "SCH", "GEO"], "used_in": ["Kalali_Blu_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Shm. Haidate", "level": 50, "jobs": ["SAM"], "used_in": []},
+      {"name": "Sho. Hanmomohiki", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Shoal Trunks +1", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Souv. Diechlings +1", "augments": ["HP+105", "Enmity+9", "Potency of \"Cure\" effect received +15%"], "level": 99, "item_level": 119, "jobs": ["WAR", "PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Starlet Skirt", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Sworn Brais", "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "PLD", "DRK", "BLU", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Drk_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Telchine Braconi", "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "BLU", "SCH", "GEO"], "used_in": []},
+      {"name": "Volte Tights", "level": 99, "item_level": 119, "jobs": ["WAR", "MNK", "RDM", "THF", "PLD", "DRK", "BST", "BRD", "RNG", "SAM", "NIN", "DRG", "BLU", "COR", "PUP", "DNC", "RUN"], "used_in": ["Kalali_Brd_Gear", "Kalali_Mnk_Gear"]},
+      {"name": "Wedding Hose", "level": 20, "jobs": "ALL", "used_in": []},
+      {"name": "Ziamet Salvars", "level": 1, "jobs": "ALL", "used_in": []}
     ],
     "feet": [
-      {
-        "name": "Acad. Loafers +3",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:feet",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.af1_feet"
-        ]
-      },
-      {
-        "name": "Agoge Calligae +3",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:feet",
-          "data/Kalali/Kalali_War_Gear.lua:gear.af2_feet"
-        ]
-      },
-      {
-        "name": "Amalric Nails +1",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:feet",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.merlinic_aspir_feet",
-          "data/Kalali/Kalali_Sch_Gear.lua:feet"
-        ]
-      },
-      {
-        "name": "Apogee Pumps +1",
-        "augments": [
-          "MP+80",
-          "Pet: \"Mag.Atk.Bns.\"+35",
-          "Blood Pact Dmg.+8"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:feet",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.apogee_feet_a"
-        ]
-      },
-      {
-        "name": "Apogee Pumps +1",
-        "augments": [
-          "MP+80",
-          "Pet: Attack+35",
-          "Blood Pact Dmg.+8"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:feet",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.apogee_feet_b",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.baayami_feet",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.telchine_feet"
-        ]
-      },
-      {
-        "name": "Arbatel Loafers +3",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:feet",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.af3_feet"
-        ]
-      },
-      {
-        "name": "Atro. Boots +4",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:feet",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.af1_feet"
-        ]
-      },
-      {
-        "name": "Azimuth Gaiters +2",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:feet",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.af3_feet"
-        ]
-      },
-      {
-        "name": "Bagua Sandals +3",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:feet",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.af2_feet"
-        ]
-      },
-      {
-        "name": "Bihu Slippers +1",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:feet",
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.af2_feet"
-        ]
-      },
-      {
-        "name": "Cab. Leggings +3",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.af2_feet",
-          "data/Kalali/Kalali_Pld_Gear.lua:feet",
-          "user-confirmed:pld-new-gear"
-        ]
-      },
-      {
-        "name": "Chev. Sabatons +3",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.af3_feet",
-          "user-confirmed:pld-chev-armor-1"
-        ]
-      },
-      {
-        "name": "Brioso Slippers +3",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:feet",
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.af1_feet"
-        ]
-      },
-      {
-        "name": "Brioso Slippers +4",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:feet",
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.af1_feet"
-        ]
-      },
-      {
-        "name": "Bunzi's Sabots",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:feet"
-        ]
-      },
-      {
-        "name": "Fili Cothurnes +2",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:feet",
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.af3_feet"
-        ]
-      },
-      {
-        "name": "Flam. Gambieras +2",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:feet",
-          "data/Kalali/Kalali_War_Gear.lua:gear.flamma_feet"
-        ]
-      },
-      {
-        "name": "Hashi. Basmak +2",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:feet",
-          "data/Kalali/Kalali_Blu_Gear.lua:gear.af3_feet"
-        ]
-      },
-      {
-        "name": "Karagoz Scarpe +2",
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:feet",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.af3_feet",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.mpaca_feet",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.taeon_pet_feet"
-        ]
-      },
-      {
-        "name": "Kaykaus Boots +1",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:feet",
-          "data/Kalali/Kalali_Geo_Gear.lua:feet",
-          "data/Kalali/Kalali_Rdm_Gear.lua:feet",
-          "data/Kalali/Kalali_Sch_Gear.lua:feet"
-        ]
-      },
-      {
-        "name": "Lanun Bottes +4",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:feet",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.af2_feet"
-        ]
-      },
-      {
-        "name": "Leth. Houseaux +3",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:feet",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.af3_feet"
-        ]
-      },
-      {
-        "name": "Maculele Toe Shoes +3",
-        "sources": [
-          "data/Kalali/Kalali_Dnc_Gear.lua:gear.af3_feet",
-          "user-confirmed:dnc-maculele-plus3"
-        ]
-      },
-      {
-        "name": "Malignance Boots",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:feet",
-          "data/Kalali/Kalali_Cor_Gear.lua:feet",
-          "data/Kalali/Kalali_Geo_Gear.lua:feet",
-          "data/Kalali/Kalali_Rdm_Gear.lua:feet"
-        ]
-      },
-      {
-        "name": "Meg. Jam. +2",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:feet"
-        ]
-      },
-      {
-        "name": "Merlinic Crackows",
-        "augments": [
-          "INT+1",
-          "Mag. Acc.+8",
-          "\"Mag.Atk.Bns.\"+12",
-          "\"Occult Acumen\"+11"
-        ],
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:gear.merlinic_oa_feet",
-          "data/Kalali/Kalali_Rdm_Gear.lua:feet",
-          "data/Kalali/Kalali_Smn_Gear.lua:feet"
-        ]
-      },
-      {
-        "name": "Nyame Sollerets",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:feet",
-          "data/Kalali/Kalali_Brd_Gear.lua:feet",
-          "data/Kalali/Kalali_Cor_Gear.lua:feet",
-          "data/Kalali/Kalali_Geo_Gear.lua:feet",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.chironic_refresh_feet",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.merlinic_refresh_feet",
-          "data/Kalali/Kalali_Pup_Gear.lua:feet",
-          "data/Kalali/Kalali_Rdm_Gear.lua:feet",
-          "data/Kalali/Kalali_Sch_Gear.lua:feet",
-          "data/Kalali/Kalali_Smn_Gear.lua:feet",
-          "data/Kalali/Kalali_Pld_Gear.lua:feet",
-          "data/Kalali/Kalali_War_Gear.lua:feet",
-          "data/Kalali/Kalali_War_Gear.lua:gear.nyame_feet",
-          "data/Kalali/Kalali_War_Gear.lua:gear.sakpatas_feet",
-          "user-confirmed:nyame-path-b-r20"
-        ],
-        "augment_path": "B",
-        "augment_rank": 20,
-        "augment_rank_note": "User-confirmed Path B, rank 20."
-      },
-      {
-        "name": "Odyssean Greaves",
-        "augments": [
-          "MND+8",
-          "Mag. Acc.+6",
-          "\"Cure\" potency +5%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.odyssean_greaves_cure",
-          "data/Kalali/Kalali_Pld_Gear.lua:feet",
-          "user-confirmed:pld-new-gear"
-        ]
-      },
-      {
-        "name": "Odyssean Greaves",
-        "augments": [
-          "MND+7",
-          "Mag. Acc.+24",
-          "\"Mag. Atk. Bns.\"+9",
-          "Enmity+8"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.odyssean_greaves_enmity",
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.odyssean_greaves_phalanx",
-          "data/Kalali/Kalali_Pld_Gear.lua:feet",
-          "user-confirmed:pld-new-gear"
-        ]
-      },
-      {
-        "name": "Pumm. Calligae +4",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:feet",
-          "data/Kalali/Kalali_War_Gear.lua:gear.af1_feet"
-        ]
-      },
-      {
-        "name": "Rev. Leggings +4",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.af1_feet",
-          "data/Kalali/Kalali_Pld_Gear.lua:feet",
-          "user-confirmed:pld-new-gear"
-        ]
-      },
-      {
-        "name": "Sakpata's Leggings",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:feet"
-        ]
-      },
-      {
-        "name": "Souveran Schuhs +1",
-        "augments": [
-          "HP+105",
-          "Enmity+9",
-          "Potency of \"Cure\" effect received +15%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.souv_feet",
-          "data/Kalali/Kalali_Pld_Gear.lua:feet"
-        ]
-      },
-      {
-        "name": "Sworn Sabatons",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:feet",
-          "data/Kalali/Kalali_Rdm_Gear.lua:feet"
-        ]
-      },
-      {
-        "name": "Vanya Clogs",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:feet",
-          "data/Kalali/Kalali_Geo_Gear.lua:feet",
-          "data/Kalali/Kalali_Rdm_Gear.lua:feet",
-          "data/Kalali/Kalali_Sch_Gear.lua:feet",
-          "data/Kalali/Kalali_Smn_Gear.lua:feet"
-        ]
-      },
-      {
-        "name": "Vitiation Boots +4",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:feet",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.af2_feet"
-        ]
-      }
+      {"name": "Acad. Loafers +3", "level": 99, "item_level": 119, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Adhara Crackows", "level": 99, "jobs": ["WHM", "BLM", "RDM", "SMN", "BLU"], "used_in": []},
+      {"name": "Agoge Calligae +3", "augments": ["Enhances \"Tomahawk\" effect"], "level": 99, "item_level": 119, "jobs": ["WAR"], "used_in": ["Kalali_War_Gear"]},
+      {"name": "Agwu's Pigaches", "level": 99, "item_level": 119, "jobs": ["BLM", "SCH", "GEO", "RUN"], "used_in": [], "note": "No RP yet (2026-12-13), so not for nuke or other damage sets. Its Fast Cast is a base stat and works now."},
+      {"name": "Amalric Nails +1", "augments": ["MP+80", "Mag. Acc.+20", "\"Mag.Atk.Bns.\"+20"], "level": 99, "item_level": 119, "jobs": ["BLM", "RDM", "SMN", "BLU", "SCH", "GEO"], "used_in": ["Kalali_Geo_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Angler's Boots", "level": 15, "jobs": "ALL", "used_in": ["Kalali_Crafting"]},
+      {"name": "Apogee Pumps +1", "augments": ["MP+80", "Pet: \"Mag.Atk.Bns.\"+35", "Blood Pact Dmg.+8"], "level": 99, "item_level": 119, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Apogee Pumps +1", "augments": ["MP+80", "Pet: Attack+35", "Blood Pact Dmg.+8"], "level": 99, "item_level": 119, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Arbatel Loafers +3", "level": 99, "item_level": 119, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Atro. Boots +4", "level": 99, "item_level": 119, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Aya. Gambieras +2", "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "BRD", "BLU", "RUN"], "used_in": []},
+      {"name": "Azimuth Gaiters +2", "level": 99, "item_level": 119, "jobs": ["GEO"], "used_in": ["Kalali_Geo_Gear"]},
+      {"name": "Bagua Sandals +4", "augments": ["Enhances \"Radial Arcana\" effect"], "level": 99, "item_level": 119, "jobs": ["GEO"], "used_in": ["Kalali_Geo_Gear"]},
+      {"name": "Bihu Slippers +1", "augments": ["Enhances \"Nightingale\" effect"], "level": 99, "item_level": 119, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Brioso Slippers +4", "level": 99, "item_level": 119, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Bunzi's Sabots", "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "BRD", "SMN"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Cab. Leggings +3", "augments": ["Enhances \"Guardian\" effect"], "level": 99, "item_level": 119, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Carmine Greaves +1", "augments": ["Accuracy+12", "DEX+12", "MND+20"], "level": 99, "item_level": 119, "jobs": ["RDM", "PLD", "DRK", "RNG", "DRG", "BLU", "COR", "RUN"], "used_in": []},
+      {"name": "Chev. Sabatons +3", "level": 99, "item_level": 119, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Fili Cothurnes +2", "level": 99, "item_level": 119, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Flam. Gambieras +2", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK", "SAM", "DRG"], "used_in": ["Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Pld_Gear", "Kalali_War_Gear"]},
+      {"name": "Geomancy Sandals", "level": 99, "item_level": 109, "jobs": ["GEO"], "used_in": []},
+      {"name": "Gleti's Boots", "level": 99, "item_level": 119, "jobs": ["THF", "BST", "DRG", "BLU", "DNC"], "used_in": []},
+      {"name": "Hashi. Basmak +2", "level": 99, "item_level": 119, "jobs": ["BLU"], "used_in": ["Kalali_Blu_Gear"]},
+      {"name": "Herculean Boots", "augments": ["Attack+27", "\"Triple Atk.\"+4", "AGI+6", "Accuracy+12"], "level": 99, "item_level": 119, "jobs": ["MNK", "THF", "RNG", "NIN", "BLU", "COR", "PUP", "DNC", "RUN"], "used_in": []},
+      {"name": "Horos T. Shoes +2", "augments": ["Enhances \"Closed Position\" effect"], "level": 99, "item_level": 119, "jobs": ["DNC"], "used_in": ["Kalali_Dnc_Gear"]},
+      {"name": "Ikenga's Clogs", "augments": ["Path: A"], "level": 99, "item_level": 119, "jobs": ["RNG", "COR"], "used_in": []},
+      {"name": "Ilm Huaraches", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Jhakri Pigaches +2", "level": 99, "item_level": 119, "jobs": ["BLM", "RDM", "BLU", "SCH", "GEO"], "used_in": []},
+      {"name": "Karagoz Scarpe +2", "level": 99, "item_level": 119, "jobs": ["PUP"], "used_in": ["Kalali_Pup_Gear"]},
+      {"name": "Kaykaus Boots +1", "augments": ["MP+80", "\"Cure\" spellcasting time -7%", "Enmity-6"], "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "BRD", "SCH"], "used_in": ["Kalali_Brd_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Lanun Bottes +4", "augments": ["Enhances \"Wild Card\" effect"], "level": 99, "item_level": 119, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Leth. Houseaux +3", "level": 99, "item_level": 119, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Loyalist Sabatons", "augments": ["STR+10", "Attack+15", "Phys. dmg. taken -3%", "Haste+3"], "copies": 2, "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK", "BST", "SAM", "NIN"], "used_in": []},
+      {"name": "MGF Ledelsens +1", "level": 99, "item_level": 119, "jobs": "ALL", "used_in": []},
+      {"name": "Macu. Toe Sh. +3", "level": 99, "item_level": 119, "jobs": ["DNC"], "used_in": ["Kalali_Dnc_Gear"]},
+      {"name": "Malignance Boots", "level": 99, "item_level": 119, "jobs": ["MNK", "RDM", "THF", "BST", "RNG", "NIN", "BLU", "COR", "PUP", "DNC"], "used_in": ["Kalali_Blu_Gear", "Kalali_Cor_Gear", "Kalali_Mnk_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Meg. Jam. +2", "level": 99, "item_level": 119, "jobs": ["THF", "BST", "RNG", "COR", "DNC", "RUN"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Merlinic Crackows", "augments": ["Mag. Acc.+8", "\"Occult Acumen\"+11", "INT+1", "\"Mag.Atk.Bns.\"+12"], "level": 99, "item_level": 119, "jobs": ["BLM", "RDM", "SMN", "SCH", "GEO"], "used_in": ["Kalali-Items"]},
+      {"name": "Mummu Gamash. +2", "level": 99, "item_level": 119, "jobs": ["MNK", "THF", "RNG", "NIN", "COR", "DNC"], "used_in": []},
+      {"name": "Nyame Sollerets", "augments": ["Path: B"], "level": 99, "item_level": 119, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Odyssean Greaves", "augments": ["\"Cure\" potency +5%", "MND+8", "Mag. Acc.+6"], "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK"], "used_in": ["Kalali_Drk_Gear", "Kalali_Pld_Gear"]},
+      {"name": "Odyssean Greaves", "augments": ["INT+5", "\"Store TP\"+1", "Phalanx +2", "Accuracy+16 Attack+16"], "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK"], "used_in": ["Kalali_Drk_Gear", "Kalali_Pld_Gear"]},
+      {"name": "Odyssean Greaves", "augments": ["Mag. Acc.+24", "Enmity+8", "MND+7", "\"Mag.Atk.Bns.\"+9"], "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK"], "used_in": ["Kalali_Drk_Gear", "Kalali_Pld_Gear"]},
+      {"name": "Ostro Greaves", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK", "BST", "DRG"], "used_in": []},
+      {"name": "Pumm. Calligae +4", "level": 99, "item_level": 119, "jobs": ["WAR"], "used_in": ["Kalali_War_Gear"]},
+      {"name": "Rev. Leggings +4", "level": 99, "item_level": 119, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Sakpata's Leggings", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK"], "used_in": ["Kalali_Drk_Gear", "Kalali_Pld_Gear"]},
+      {"name": "Shukuyu Sune-Ate", "level": 99, "item_level": 119, "jobs": ["WAR", "MNK", "BST", "BRD", "RNG", "SAM", "NIN"], "used_in": ["Kalali_Mnk_Gear"]},
+      {"name": "Skulk. Poulaines +2", "level": 99, "item_level": 119, "jobs": ["THF"], "used_in": []},
+      {"name": "Souveran Schuhs +1", "augments": ["HP+105", "Enmity+9", "Potency of \"Cure\" effect received +15%"], "level": 99, "item_level": 119, "jobs": ["WAR", "PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Starlet Boots", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Strider Boots", "level": 20, "jobs": ["THF", "RNG"], "used_in": []},
+      {"name": "Sworn Sabatons", "level": 99, "item_level": 119, "jobs": ["WHM", "RDM", "PLD", "DRK", "BLU", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Drk_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Tatena. Sune. +1", "level": 99, "item_level": 119, "jobs": ["WAR", "MNK", "RNG", "SAM", "NIN"], "used_in": []},
+      {"name": "Telchine Pigaches", "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "BLU", "SCH", "GEO"], "used_in": []},
+      {"name": "Vanya Clogs", "level": 99, "item_level": 119, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "SCH", "GEO"], "used_in": ["Kalali_Brd_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Viti. Boots +4", "augments": ["Immunobreak Chance"], "level": 99, "item_level": 119, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Wedding Boots", "level": 20, "jobs": "ALL", "used_in": []},
+      {"name": "Ziamet Nails", "level": 1, "jobs": "ALL", "used_in": []}
     ],
     "neck": [
-      {
-        "name": "Etoile Gorget +2",
-        "copies": 1,
-        "rank": 25,
-        "sources": [
-          "data/Kalali/Kalali_Dnc_Gear.lua:gear.jse_neck",
-          "data/Kalali/Kalali_Dnc_Gear.lua:neck",
-          "user-confirmed:dnc-new-gear",
-          "user-confirmed:dnc-gorget-capped-augments"
-        ]
-      },
-      {
-        "name": "Adad Amulet",
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:neck",
-          "data/Kalali/Kalali_Smn_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Argute Stole +2",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.jse_neck",
-          "data/Kalali/Kalali_Sch_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Bagua Charm +2",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.geo_neck",
-          "data/Kalali/Kalali_Geo_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Bard's Charm +2",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.baetyl_pendant",
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.jse_neck",
-          "data/Kalali/Kalali_Brd_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Bathy Choker",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Caller's Pendant",
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Comm. Charm +2",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.jse_neck",
-          "data/Kalali/Kalali_Cor_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Debilis Medallion",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:neck",
-          "data/Kalali/Kalali_Rdm_Gear.lua:neck",
-          "data/Kalali/Kalali_Sch_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Dls. Torque +2",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.baetyl_pendant",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.jse_neck",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.ournmilas_torque",
-          "data/Kalali/Kalali_Rdm_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Elite Royal Collar",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.elite_royal_collar",
-          "data/Kalali/Kalali_Pld_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Unmoving Collar +1",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Erra Pendant",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:neck",
-          "data/Kalali/Kalali_Rdm_Gear.lua:neck",
-          "data/Kalali/Kalali_Sch_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Fotia Gorget",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:neck",
-          "data/Kalali/Kalali_Cor_Gear.lua:neck",
-          "data/Kalali/Kalali_Pup_Gear.lua:neck",
-          "data/Kalali/Kalali_Rdm_Gear.lua:neck",
-          "data/Kalali/Kalali_Smn_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Hoxne Torque",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:neck",
-          "data/Kalali/Kalali_Brd_Gear.lua:neck",
-          "data/Kalali/Kalali_Geo_Gear.lua:neck",
-          "data/Kalali/Kalali_Rdm_Gear.lua:neck",
-          "data/Kalali/Kalali_Sch_Gear.lua:neck",
-          "data/Kalali/Kalali_Smn_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Incanter's Torque",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:neck",
-          "data/Kalali/Kalali_Cor_Gear.lua:neck",
-          "data/Kalali/Kalali_Pup_Gear.lua:neck",
-          "data/Kalali/Kalali_War_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Kgt. Beads +2",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Loricate Torque +1",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:neck",
-          "data/Kalali/Kalali_Brd_Gear.lua:neck",
-          "data/Kalali/Kalali_Cor_Gear.lua:neck",
-          "data/Kalali/Kalali_Geo_Gear.lua:neck",
-          "data/Kalali/Kalali_Pup_Gear.lua:neck",
-          "data/Kalali/Kalali_Rdm_Gear.lua:neck",
-          "data/Kalali/Kalali_Sch_Gear.lua:neck",
-          "data/Kalali/Kalali_Smn_Gear.lua:neck",
-          "data/Kalali/Kalali_War_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Moonlight Necklace",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Sacro Gorget",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:neck",
-          "user-confirmed:pld-new-gear"
-        ]
-      },
-      {
-        "name": "Mirage Stole +2",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:gear.jse_neck",
-          "data/Kalali/Kalali_Blu_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Mizu. Kubikazari",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:neck",
-          "data/Kalali/Kalali_Rdm_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Mizukage-no-Kubikazari",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Mnbw. Whistle +1",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Nicander's Necklace",
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:neck"
-        ]
-      },
-      {
-        "name": "Nodens Gorget",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:neck",
-          "data/Kalali/Kalali_Brd_Gear.lua:neck",
-          "data/Kalali/Kalali_Geo_Gear.lua:neck",
-          "data/Kalali/Kalali_Pld_Gear.lua:neck",
-          "data/Kalali/Kalali_Rdm_Gear.lua:neck",
-          "data/Kalali/Kalali_Sch_Gear.lua:neck",
-          "data/Kalali/Kalali_Smn_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Null Loop",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:neck",
-          "data/Kalali/Kalali_Brd_Gear.lua:neck",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.iskur_gorget",
-          "data/Kalali/Kalali_Cor_Gear.lua:neck",
-          "data/Kalali/Kalali_Geo_Gear.lua:neck",
-          "data/Kalali/Kalali_Pup_Gear.lua:neck",
-          "data/Kalali/Kalali_Rdm_Gear.lua:neck",
-          "data/Kalali/Kalali_Sch_Gear.lua:neck",
-          "data/Kalali/Kalali_Smn_Gear.lua:neck",
-          "data/Kalali/Kalali_War_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Puppetmaster's Collar +1",
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.buffoons_collar",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.jse_neck",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.shulmanu_collar",
-          "data/Kalali/Kalali_Pup_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Rep. Plat. Medal",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:neck",
-          "data/Kalali/Kalali_Rdm_Gear.lua:neck",
-          "data/Kalali/Kalali_Sch_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Sibyl Scarf",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:neck",
-          "data/Kalali/Kalali_Cor_Gear.lua:neck",
-          "data/Kalali/Kalali_Geo_Gear.lua:neck",
-          "data/Kalali/Kalali_Rdm_Gear.lua:neck",
-          "data/Kalali/Kalali_Sch_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Sroda Necklace",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Summoner's Collar +1",
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.jse_neck",
-          "data/Kalali/Kalali_Smn_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Voltsurge Torque",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:neck",
-          "data/Kalali/Kalali_Brd_Gear.lua:neck",
-          "data/Kalali/Kalali_Geo_Gear.lua:neck",
-          "data/Kalali/Kalali_Pup_Gear.lua:neck",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.orunmilas_torque",
-          "data/Kalali/Kalali_Sch_Gear.lua:neck",
-          "data/Kalali/Kalali_Smn_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "War. Beads +1",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:gear.jse_neck",
-          "data/Kalali/Kalali_War_Gear.lua:neck"
-        ]
-      },
-      {
-        "name": "Warder's Charm +1",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:neck",
-          "data/Kalali/Kalali_Pup_Gear.lua:neck",
-          "data/Kalali/Kalali_Rdm_Gear.lua:neck",
-          "data/Kalali/Kalali_Sch_Gear.lua:neck",
-          "data/Kalali/Kalali_Smn_Gear.lua:neck",
-          "data/Kalali/Kalali_War_Gear.lua:neck"
-        ]
-      }
+      {"name": "Adad Amulet", "level": 99, "jobs": ["BST", "DRG", "SMN", "PUP"], "used_in": ["Kalali_Drg_Gear", "Kalali_Pup_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Airmid's Gorget", "level": 96, "jobs": "ALL", "used_in": []},
+      {"name": "Anu Torque", "level": 99, "jobs": ["MNK", "RDM", "THF", "BST", "RNG", "DRG", "DNC", "RUN"], "used_in": ["Kalali_Mnk_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Arciela's Grace +1", "level": 99, "jobs": "ALL", "used_in": []},
+      {"name": "Argute Stole +2", "augments": ["Path: A"], "level": 99, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Bagua Charm +2", "augments": ["Path: A"], "level": 99, "jobs": ["GEO"], "used_in": ["Kalali_Geo_Gear"]},
+      {"name": "Bard's Charm +2", "augments": ["Path: A"], "level": 99, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Bathy Choker", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Mnk_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Caller's Pendant", "level": 84, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Chocobo Torque", "level": 81, "jobs": "ALL", "used_in": []},
+      {"name": "Comm. Charm +2", "augments": ["Path: A"], "level": 99, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Debilis Medallion", "level": 96, "jobs": "ALL", "used_in": ["Kalali_Brd_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Dls. Torque +2", "augments": ["Path: A"], "level": 99, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Elite Royal Collar", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Mnk_Gear"]},
+      {"name": "Erra Pendant", "level": 99, "jobs": ["WHM", "BLM", "RDM", "PLD", "DRK", "SMN", "BLU", "SCH", "GEO", "RUN"], "used_in": ["Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Etoile Gorget +2", "augments": ["Path: A"], "level": 99, "jobs": ["DNC"], "used_in": ["Kalali_Dnc_Gear"]},
+      {"name": "Fotia Gorget", "level": 72, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Hoxne Torque", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Geo_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Kgt. Beads +2", "augments": ["Path: A"], "level": 99, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Loricate Torque +1", "augments": ["Path: A"], "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Mirage Stole +2", "augments": ["Path: A"], "level": 99, "jobs": ["BLU"], "used_in": ["Kalali_Blu_Gear"]},
+      {"name": "Mizu. Kubikazari", "level": 99, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "SCH", "GEO"], "used_in": ["Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Mnbw. Whistle +1", "level": 99, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Mnk. Nodowa +2", "level": 99, "jobs": ["MNK"], "used_in": ["Kalali_Mnk_Gear"]},
+      {"name": "Moonlight Necklace", "level": 99, "jobs": ["WAR", "MNK", "PLD", "NIN", "RUN"], "used_in": ["Kalali_Mnk_Gear", "Kalali_Pld_Gear"]},
+      {"name": "Nicander's Necklace", "level": 99, "jobs": "ALL", "used_in": ["Kalali-Items", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Pld_Gear"]},
+      {"name": "Nodens Gorget", "level": 99, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "SCH", "GEO"], "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Geo_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Null Loop", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Pup. Collar +1", "augments": ["Path: A"], "level": 99, "jobs": ["PUP"], "used_in": ["Kalali_Pup_Gear"]},
+      {"name": "Rep. Plat. Medal", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Cor_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Rep. Silver Medal", "level": 40, "jobs": "ALL", "used_in": []},
+      {"name": "Sacro Gorget", "level": 99, "jobs": ["PLD", "RUN"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Sibyl Scarf", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Smn. Collar +1", "augments": ["Path: A"], "level": 99, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Sroda Necklace", "level": 99, "jobs": ["WHM", "RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Unmoving Collar +1", "augments": ["Path: A"], "level": 99, "jobs": "ALL", "used_in": ["Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Pld_Gear"]},
+      {"name": "Vim Torque +1", "augments": ["Path: A"], "level": 99, "jobs": ["WAR", "PLD", "DRK", "SAM", "DRG"], "used_in": []},
+      {"name": "Voltsurge Torque", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "War. Beads +1", "augments": ["Path: A"], "level": 99, "jobs": ["WAR"], "used_in": ["Kalali_War_Gear"]},
+      {"name": "Warder's Charm +1", "augments": ["Path: A"], "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]}
     ],
     "waist": [
-      {
-        "name": "Acuity Belt +1",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:waist",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.obi_high_nuke_waist",
-          "data/Kalali/Kalali_Geo_Gear.lua:waist",
-          "data/Kalali/Kalali_Rdm_Gear.lua:waist",
-          "data/Kalali/Kalali_Sch_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Audumbla Sash",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Carrier's Sash",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Creed Baudrier",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:waist",
-          "user-confirmed:pld-new-gear"
-        ]
-      },
-      {
-        "name": "Chaac Belt",
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:waist"
-        ]
-      },
-      {
-        "name": "Embla Sash",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.luminary_sash",
-          "data/Kalali/Kalali_Brd_Gear.lua:waist",
-          "data/Kalali/Kalali_Geo_Gear.lua:waist",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.bishops_sash",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.luminary_sash",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.obstinate_sash",
-          "data/Kalali/Kalali_Rdm_Gear.lua:waist",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.bishops_sash",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.luminary_sash",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.obstinate_sash",
-          "data/Kalali/Kalali_Sch_Gear.lua:waist",
-          "data/Kalali/Kalali_Smn_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Emphatikos Rope",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:waist",
-          "data/Kalali/Kalali_Geo_Gear.lua:waist",
-          "data/Kalali/Kalali_Rdm_Gear.lua:waist",
-          "data/Kalali/Kalali_Sch_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Eschan Stone",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.fuchonoobi",
-          "data/Kalali/Kalali_Cor_Gear.lua:waist",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.fuchonoobi",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.sacro_cord",
-          "data/Kalali/Kalali_Rdm_Gear.lua:waist",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.fuchonoobi",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.sacro_cord",
-          "data/Kalali/Kalali_Sch_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Flume Belt +1",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:waist",
-          "data/Kalali/Kalali_Brd_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Fotia Belt",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:waist",
-          "data/Kalali/Kalali_Cor_Gear.lua:waist",
-          "data/Kalali/Kalali_Geo_Gear.lua:waist",
-          "data/Kalali/Kalali_Pup_Gear.lua:waist",
-          "data/Kalali/Kalali_Rdm_Gear.lua:waist",
-          "data/Kalali/Kalali_Smn_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Fucho-no-obi",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Gishdubar Sash",
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:waist",
-          "data/Kalali/Kalali_Blu_Gear.lua:waist",
-          "data/Kalali/Kalali_Brd_Gear.lua:waist",
-          "data/Kalali/Kalali_Cor_Gear.lua:waist",
-          "data/Kalali/Kalali_Geo_Gear.lua:waist",
-          "data/Kalali/Kalali_Rdm_Gear.lua:waist",
-          "data/Kalali/Kalali_Sch_Gear.lua:waist",
-          "data/Kalali/Kalali_Smn_Gear.lua:waist",
-          "data/Kalali/Kalali_War_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Hachirin-no-Obi",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.ElementalObi",
-          "data/Kalali/Kalali_Geo_Gear.lua:waist",
-          "data/Kalali/Kalali_Rdm_Gear.lua:waist",
-          "data/Kalali/Kalali_Sch_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Incarnation Sash",
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.incarnation_sash",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.klouskap_sash",
-          "data/Kalali/Kalali_Pup_Gear.lua:waist",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.incarnation_sash",
-          "data/Kalali/Kalali_Smn_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Ioskeha Belt +1",
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Null Belt",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:gear.luminary_sash",
-          "data/Kalali/Kalali_Blu_Gear.lua:waist",
-          "data/Kalali/Kalali_Brd_Gear.lua:waist",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.yemaya_belt",
-          "data/Kalali/Kalali_Cor_Gear.lua:waist",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.obi_low_nuke_waist",
-          "data/Kalali/Kalali_Geo_Gear.lua:waist",
-          "data/Kalali/Kalali_Pup_Gear.lua:waist",
-          "data/Kalali/Kalali_Rdm_Gear.lua:waist",
-          "data/Kalali/Kalali_Sch_Gear.lua:waist",
-          "data/Kalali/Kalali_Smn_Gear.lua:waist",
-          "data/Kalali/Kalali_War_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Olympus Sash",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Oneiros Rope",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:waist",
-          "data/Kalali/Kalali_Smn_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Orpheus's Sash",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:waist",
-          "data/Kalali/Kalali_Brd_Gear.lua:waist",
-          "data/Kalali/Kalali_Cor_Gear.lua:waist",
-          "data/Kalali/Kalali_Geo_Gear.lua:waist",
-          "data/Kalali/Kalali_Rdm_Gear.lua:waist",
-          "data/Kalali/Kalali_Sch_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Plat. Mog. Belt",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:waist",
-          "data/Kalali/Kalali_Sch_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Regal Belt",
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.kobo_obi",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.lucidity_sash",
-          "data/Kalali/Kalali_Smn_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Reiki Yotai",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:waist",
-          "data/Kalali/Kalali_Blu_Gear.lua:waist",
-          "data/Kalali/Kalali_Brd_Gear.lua:waist",
-          "data/Kalali/Kalali_Cor_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Sacro Cord",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:waist",
-          "data/Kalali/Kalali_Sch_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Sailfi Belt +1",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:waist",
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.kentarch_belt",
-          "data/Kalali/Kalali_Brd_Gear.lua:waist",
-          "data/Kalali/Kalali_Cor_Gear.lua:waist",
-          "data/Kalali/Kalali_Pup_Gear.lua:waist",
-          "data/Kalali/Kalali_Rdm_Gear.lua:waist",
-          "data/Kalali/Kalali_Sch_Gear.lua:waist",
-          "data/Kalali/Kalali_War_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Windbuffet Belt +1",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:waist",
-          "data/Kalali/Kalali_Rdm_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Witful Belt",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:waist",
-          "data/Kalali/Kalali_Brd_Gear.lua:waist",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.obi_cure_waist",
-          "data/Kalali/Kalali_Geo_Gear.lua:waist",
-          "data/Kalali/Kalali_Pup_Gear.lua:waist",
-          "data/Kalali/Kalali_Rdm_Gear.lua:waist",
-          "data/Kalali/Kalali_Sch_Gear.lua:waist",
-          "data/Kalali/Kalali_Smn_Gear.lua:waist"
-        ]
-      },
-      {
-        "name": "Yemaya Belt",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:waist"
-        ]
-      }
+      {"name": "Acuity Belt +1", "augments": ["Path: A"], "level": 99, "jobs": ["MNK", "WHM", "BLM", "RDM", "PLD", "BRD", "RNG", "SMN", "BLU", "PUP", "SCH", "GEO", "RUN"], "used_in": ["Kalali_Brd_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Asklepian Belt", "level": 99, "jobs": ["WAR", "PLD", "DRK", "BST", "DRG"], "used_in": []},
+      {"name": "Audumbla Sash", "level": 99, "jobs": ["WAR", "MNK", "PLD", "NIN", "RUN"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Carrier's Sash", "level": 96, "jobs": "ALL", "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Chaac Belt", "level": 99, "jobs": "ALL", "used_in": ["Kalali-Items", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear"]},
+      {"name": "Chr. Bul. Pouch", "level": 99, "jobs": ["RNG", "COR"], "used_in": []},
+      {"name": "Cornelia's Belt", "level": 99, "jobs": "ALL", "used_in": []},
+      {"name": "Creed Baudrier", "level": 84, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Embla Sash", "level": 99, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "SCH", "GEO"], "used_in": ["Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Geo_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Emphatikos Rope", "level": 83, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "BLU", "SCH", "GEO"], "used_in": ["Kalali_Blu_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Eschan Stone", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Pld_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Fisher's Rope", "level": 85, "jobs": "ALL", "used_in": ["Kalali_Crafting"]},
+      {"name": "Flume Belt +1", "level": 99, "jobs": ["WAR", "RDM", "THF", "PLD", "DRK", "BST", "BRD", "RNG", "SAM", "NIN", "DRG", "BLU", "COR", "DNC", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Pld_Gear"]},
+      {"name": "Fotia Belt", "level": 87, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Fucho-no-Obi", "level": 99, "jobs": ["MNK", "WHM", "BLM", "RDM", "PLD", "BRD", "RNG", "SMN", "BLU", "PUP", "SCH", "GEO", "RUN"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Gishdubar Sash", "level": 99, "jobs": "ALL", "used_in": ["Kalali-Items", "Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Goblin Belt", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Hachirin-no-Obi", "level": 71, "jobs": "ALL", "used_in": ["Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Incarnation Sash", "level": 99, "jobs": ["BST", "DRG", "SMN", "PUP"], "used_in": ["Kalali_Drg_Gear", "Kalali_Pup_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Ioskeha Belt +1", "level": 99, "jobs": ["WAR", "DRK", "SAM", "DRG", "RUN"], "used_in": ["Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_War_Gear"]},
+      {"name": "Kobo Obi", "level": 99, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "BLU", "SCH", "GEO"], "used_in": []},
+      {"name": "Liv. Bul. Pouch", "level": 99, "jobs": ["COR"], "used_in": []},
+      {"name": "Moonbow Belt +1", "level": 99, "jobs": ["MNK", "PUP"], "used_in": ["Kalali_Mnk_Gear"]},
+      {"name": "Null Belt", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Olympus Sash", "level": 93, "jobs": "ALL", "used_in": ["Kalali_Pld_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Oneiros Rope", "level": 88, "jobs": "ALL", "used_in": ["Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Orpheus's Sash", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Plat. Mog. Belt", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Ponente Sash", "level": 99, "jobs": ["RNG", "COR"], "used_in": []},
+      {"name": "Regal Belt", "level": 99, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Reiki Yotai", "level": 99, "jobs": ["WAR", "MNK", "RDM", "THF", "PLD", "DRK", "BST", "BRD", "SAM", "NIN", "DRG", "BLU", "COR", "DNC", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Rumination Sash", "level": 99, "jobs": ["MNK", "WHM", "BLM", "RDM", "PLD", "BRD", "RNG", "SMN", "BLU", "PUP", "SCH", "GEO", "RUN"], "used_in": ["Kalali_Mnk_Gear"]},
+      {"name": "Sacro Cord", "level": 99, "jobs": ["WHM", "BLM", "RDM", "BLU", "SCH", "GEO"], "used_in": ["Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Sailfi Belt +1", "augments": ["Path: A"], "level": 99, "jobs": ["WAR", "RDM", "THF", "PLD", "DRK", "BST", "BRD", "RNG", "SAM", "NIN", "DRG", "BLU", "COR", "DNC", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_War_Gear"]},
+      {"name": "Siegel Sash", "level": 90, "jobs": ["MNK", "WHM", "BLM", "RDM", "PLD", "BRD", "RNG", "SMN", "BLU", "PUP", "SCH", "GEO", "RUN"], "used_in": []},
+      {"name": "Ukko Sash", "level": 99, "jobs": ["PUP"], "used_in": []},
+      {"name": "Volant Belt", "level": 50, "jobs": "ALL", "used_in": []},
+      {"name": "Windbuffet Belt +1", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Brd_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Witful Belt", "level": 96, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "BLU", "SCH", "GEO"], "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Geo_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Yemaya Belt", "level": 99, "jobs": ["MNK", "WHM", "RDM", "THF", "BST", "BRD", "RNG", "SAM", "NIN", "BLU", "COR", "DNC", "RUN"], "used_in": ["Kalali_Cor_Gear"]}
     ],
     "back": [
-      {
-        "name": "Bookworm's Cape",
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:back"
-        ]
-      },
-      {
-        "name": "Campestres's Cape",
-        "augments": [
-          "Pet: Damage taken -5%",
-          "Pet: M.Acc.+10 Pet: M.Dmg.+10"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:back",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.conveyance_cape",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.idle_jse_back",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.magic_jse_back",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.skillchain_jse_back"
-        ]
-      },
-      {
-        "name": "Camulus's Mantle",
-        "augments": [
-          "\"Snapshot\"+10"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:back",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.snapshot_jse_back",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.tp_snapshot_jse_back"
-        ]
-      },
-      {
-        "name": "Camulus's Mantle",
-        "augments": [
-          "AGI+19",
-          "Rng.Acc.+20 Rng.Atk.+20",
-          "\"Store TP\"+10",
-          "Phys. dmg. taken -10%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:back",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.tp_ranger_jse_back"
-        ]
-      },
-      {
-        "name": "Camulus's Mantle",
-        "augments": [
-          "AGI+20",
-          "Mag. Acc+20 /Mag. Dmg.+20",
-          "AGI+10",
-          "Weapon skill damage +10%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:back",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.magic_wsd_jse_back",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.ranger_wsd_jse_back"
-        ]
-      },
-      {
-        "name": "Camulus's Mantle",
-        "augments": [
-          "DEX+20",
-          "Accuracy+20 Attack+20",
-          "DEX+1",
-          "\"Double Attack\"+10%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.tp_jse_back"
-        ]
-      },
-      {
-        "name": "Camulus's Mantle",
-        "augments": [
-          "STR+20",
-          "Accuracy+20 Attack+20",
-          "STR+10",
-          "Weapon skill damage +10%",
-          "Phys. dmg. taken -10%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:back",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.str_wsd_jse_back"
-        ]
-      },
-      {
-        "name": "Cichol's Mantle",
-        "augments": [
-          "DEX+20",
-          "Accuracy+20 Attack+20",
-          "Accuracy+10",
-          "\"Dbl.Atk.\"+10",
-          "Damage taken-5%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:back",
-          "data/Kalali/Kalali_War_Gear.lua:gear.da_jse_back"
-        ]
-      },
-      {
-        "name": "Cichol's Mantle",
-        "augments": [
-          "STR+20",
-          "Accuracy+20 Attack+20",
-          "STR+10",
-          "Weapon skill damage +10%",
-          "Phys. dmg. taken-10%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:back",
-          "data/Kalali/Kalali_War_Gear.lua:gear.str_wsd_jse_back"
-        ]
-      },
-      {
-        "name": "Cichol's Mantle",
-        "augments": [
-          "VIT+20",
-          "Accuracy+20 Attack+20",
-          "VIT+10",
-          "Weapon skill damage +10%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:back",
-          "data/Kalali/Kalali_War_Gear.lua:gear.vit_wsd_jse_back"
-        ]
-      },
-      {
-        "name": "Cornflower Cape",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:back",
-          "data/Kalali/Kalali_Blu_Gear.lua:gear.nuke_jse_back"
-        ]
-      },
-      {
-        "name": "Dispersal Mantle",
-        "augments": [
-          "STR+3",
-          "DEX+1",
-          "Pet: TP Bonus +480"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:back",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.pet_tp_bonus_back",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.visucius_pet_ws_back"
-        ]
-      },
-      {
-        "name": "Ghostfyre Cape",
-        "augments": [
-          "Mag. Acc.+9",
-          "Enfb. mag. skill +6",
-          "Enha. mag. skill +10",
-          "Enhancing magic effect duration +11%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:gear.ghostfyre_enhancing_skill_cape",
-          "data/Kalali/Kalali_Rdm_Gear.lua:back",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.ghostfyre_cape",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.ghostfyre_enhancing_skill_cape"
-        ]
-      },
-      {
-        "name": "Ghostfyre Cape",
-        "augments": [
-          "Mag. Acc.+4",
-          "Enfb. mag. skill +1",
-          "Enha. mag. skill +7",
-          "Enhancing magic effect duration +20%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:gear.ghostfyre_enhancing_duration_cape",
-          "data/Kalali/Kalali_Rdm_Gear.lua:back",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.enhancing_duration_jse_back",
-          "data/Kalali/Kalali_Sch_Gear.lua:back",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.enhancing_duration_back"
-        ]
-      },
-      {
-        "name": "Gunslinger's Cape",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:back"
-        ]
-      },
-      {
-        "name": "Intarabus's Cape",
-        "augments": [
-          "CHR+20",
-          "Mag. Acc.+10",
-          "\"Fast Cast\"+10%",
-          "Mag. Acc.+20/Mag. Dmg.+20"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:back",
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.magic_jse_back"
-        ]
-      },
-      {
-        "name": "Intarabus's Cape",
-        "augments": [
-          "STR+20",
-          "Accuracy+20 Attack+20",
-          "STR+10",
-          "Weapon skill damage +10%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:back",
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.melee_chr_wsd_back",
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.melee_dex_wsd_back",
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.melee_int_wsd_back",
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.melee_str_wsd_back"
-        ]
-      },
-      {
-        "name": "Lifestream Cape",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:back",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.geo_back",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.idle_jse_back",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.perimede_cape"
-        ]
-      },
-      {
-        "name": "Moonlight Cape",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:back"
-        ]
-      },
-      {
-        "name": "Lugh's Cape",
-        "augments": [
-          "INT+20",
-          "Mag. Acc+20 /Mag. Dmg.+20",
-          "INT+10",
-          "\"Mag.Atk.Bns.\"+10"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:back",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.nuke_jse_back"
-        ]
-      },
-      {
-        "name": "Lugh's Cape",
-        "augments": [
-          "INT+20",
-          "Mag. Acc+20 /Mag. Dmg.+20",
-          "INT+10",
-          "Weapon skill damage +10%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:back",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.black_halo_jse_back",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.magic_wsd_jse_back"
-        ]
-      },
-      {
-        "name": "Mecisto. Mantle",
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:back"
-        ]
-      },
-      {
-        "name": "Null Shawl",
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:back",
-          "data/Kalali/Kalali_Brd_Gear.lua:back",
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.engulfer_cape",
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.shadow_mantle",
-          "data/Kalali/Kalali_Cor_Gear.lua:back",
-          "data/Kalali/Kalali_Geo_Gear.lua:back",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.nuke_jse_back",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.obi_cure_back",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.obi_high_nuke_back",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.obi_low_nuke_back",
-          "data/Kalali/Kalali_Pup_Gear.lua:back",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.visucius_master_tp_back",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.visucius_pet_tank_back",
-          "data/Kalali/Kalali_Rdm_Gear.lua:back",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.engulfer_cape",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.shadow_mantle",
-          "data/Kalali/Kalali_Sch_Gear.lua:back",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.perimede_cape",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.shadow_mantle",
-          "data/Kalali/Kalali_Smn_Gear.lua:back",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.black_halo_jse_back",
-          "data/Kalali/Kalali_War_Gear.lua:back"
-        ]
-      },
-      {
-        "name": "Oretan. Cape +1",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:back",
-          "data/Kalali/Kalali_Rdm_Gear.lua:back",
-          "data/Kalali/Kalali_Sch_Gear.lua:back"
-        ]
-      },
-      {
-        "name": "Perimede Cape",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:back",
-          "data/Kalali/Kalali_Cor_Gear.lua:back",
-          "data/Kalali/Kalali_Pup_Gear.lua:back",
-          "data/Kalali/Kalali_War_Gear.lua:back"
-        ]
-      },
-      {
-        "name": "Rosmerta's Cape",
-        "augments": [
-          "DEX+20",
-          "Accuracy+20 Attack+20",
-          "DEX+10",
-          "\"Store TP\"+10",
-          "Phys. dmg. taken-10%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:back",
-          "data/Kalali/Kalali_Blu_Gear.lua:gear.stp_jse_back"
-        ]
-      },
-      {
-        "name": "Rosmerta's Cape",
-        "augments": [
-          "STR+20",
-          "Accuracy+20 Attack+20",
-          "STR+10",
-          "Weapon skill damage +10%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:back",
-          "data/Kalali/Kalali_Blu_Gear.lua:gear.int_wsd_jse_back",
-          "data/Kalali/Kalali_Blu_Gear.lua:gear.str_wsd_jse_back"
-        ]
-      },
-      {
-        "name": "Rudianos's Mantle",
-        "augments": [
-          "VIT+20",
-          "Eva.+20 /Mag. Eva.+20",
-          "Mag. Evasion+10",
-          "Enmity+10",
-          "Phys. dmg. taken-10%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.rudianos_enmity_back",
-          "data/Kalali/Kalali_Pld_Gear.lua:back"
-        ]
-      },
-      {
-        "name": "Rudianos's Mantle",
-        "augments": [
-          "HP+60",
-          "Eva.+20 /Mag. Eva.+20",
-          "HP+20",
-          "\"Fast Cast\"+10"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.rudianos_fc_back",
-          "data/Kalali/Kalali_Pld_Gear.lua:back"
-        ]
-      },
-      {
-        "name": "Rudianos's Mantle",
-        "augments": [
-          "MND+20",
-          "Eva.+20 /Mag. Eva.+20",
-          "Mag. Evasion+10",
-          "\"Cure\" potency +10%",
-          "Spell interruption rate down-10%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.rudianos_cure_back",
-          "data/Kalali/Kalali_Pld_Gear.lua:back"
-        ]
-      },
-      {
-        "name": "Rudianos's Mantle",
-        "augments": [
-          "STR+20",
-          "Accuracy+20 Attack+20",
-          "STR+10",
-          "Weapon skill damage +10%",
-          "Damage taken-5%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.rudianos_str_wsd_back",
-          "data/Kalali/Kalali_Pld_Gear.lua:back"
-        ]
-      },
-      {
-        "name": "Weard Mantle",
-        "augments": [
-          "VIT+4",
-          "DEX+2",
-          "Phalanx +5"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:back",
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.phalanx_jse_back",
-          "data/Kalali/Kalali_Pld_Gear.lua:gear.weard_phalanx_received_back"
-        ]
-      },
-      {
-        "name": "Scintillating Cape",
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:back",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.phys_jse_back"
-        ]
-      },
-      {
-        "name": "Sucellos's Cape",
-        "augments": [
-          "DEX+20",
-          "Accuracy+20 Attack+20",
-          "Accuracy+9",
-          "\"Store TP\"+10",
-          "Phys. dmg. taken-10%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:back",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.tp_jse_back"
-        ]
-      },
-      {
-        "name": "Sucellos's Cape",
-        "augments": [
-          "INT+20",
-          "Mag. Acc+20/Mag. Dmg.+20",
-          "INT+10",
-          "\"Mag. Atk. Bns.\"+10",
-          "Phys. dmg. taken-10%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:back",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.int_enfeebling_jse_back",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.int_wsd_jse_back",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.nuke_jse_back"
-        ]
-      },
-      {
-        "name": "Sucellos's Cape",
-        "augments": [
-          "MND+20",
-          "Mag. Acc+20/Mag. Dmg.+20",
-          "MND+10",
-          "Weapon skill damage +10%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:back",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.magical_mnd_wsd_jse_back",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.mnd_enfeebling_jse_back",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.physical_mnd_wsd_jse_back"
-        ]
-      },
-      {
-        "name": "Sucellos's Cape",
-        "augments": [
-          "STR+20",
-          "Accuracy+20 Attack+20",
-          "STR+10",
-          "Weapon skill damage +10%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:back",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.str_wsd_jse_back"
-        ]
-      },
-      {
-        "name": "Sucellos's Cape",
-        "augments": [
-          "MND+20",
-          "Mag. Acc+20/Mag. Dmg.+20",
-          "MND+10",
-          "\"Fast Cast\"+10%",
-          "Phys. dmg. taken-10%"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:back",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.cure_jse_back",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.perimede_cape"
-        ]
-      },
-      {
-        "name": "Twilight Cape",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:back",
-          "data/Kalali/Kalali_Sch_Gear.lua:back"
-        ]
-      }
+      {"name": "Anchoret's Mantle", "augments": ["STR+4", "DEX+2", "\"Subtle Blow\"+2"], "level": 99, "jobs": ["MNK"], "used_in": []},
+      {"name": "Bookworm's Cape", "augments": ["INT+1", "MND+1", "\"Regen\" potency+10"], "level": 99, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Campestres's Cape", "augments": ["Pet: M.Acc.+10 Pet: M.Dmg.+10", "Pet: Damage taken -5%"], "level": 99, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Camulus's Mantle", "augments": ["\"Snapshot\"+10"], "level": 99, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Camulus's Mantle", "augments": ["AGI+19", "Rng.Acc.+20 Rng.Atk.+20", "\"Store TP\"+10", "Phys. dmg. taken-10%"], "level": 99, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Camulus's Mantle", "augments": ["AGI+20", "Mag. Acc+20 /Mag. Dmg.+20", "AGI+10", "Weapon skill damage +10%"], "level": 99, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Camulus's Mantle", "augments": ["DEX+20", "Accuracy+20 Attack+20", "DEX+1", "\"Dbl.Atk.\"+10", "Phys. dmg. taken-10%"], "level": 99, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Camulus's Mantle", "augments": ["STR+20", "Accuracy+20 Attack+20", "STR+10", "Weapon skill damage +10%", "Phys. dmg. taken-10%"], "level": 99, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Cichol's Mantle", "augments": ["DEX+20", "Accuracy+20 Attack+20", "Accuracy+10", "\"Dbl.Atk.\"+10", "Damage taken-5%"], "level": 99, "jobs": ["WAR"], "used_in": ["Kalali_War_Gear"]},
+      {"name": "Cichol's Mantle", "augments": ["STR+20", "Accuracy+20 Attack+20", "STR+10", "Weapon skill damage +10%", "Phys. dmg. taken-10%"], "level": 99, "jobs": ["WAR"], "used_in": ["Kalali_War_Gear"]},
+      {"name": "Cichol's Mantle", "augments": ["VIT+20", "Accuracy+20 Attack+20", "VIT+10", "Weapon skill damage +10%"], "level": 99, "jobs": ["WAR"], "used_in": ["Kalali_War_Gear"]},
+      {"name": "Cornflower Cape", "augments": ["MP+21", "DEX+3", "Accuracy+4"], "level": 99, "jobs": ["BLU"], "used_in": ["Kalali_Blu_Gear"]},
+      {"name": "Dispersal Mantle", "augments": ["STR+3", "DEX+1", "Pet: TP Bonus+480"], "level": 99, "jobs": ["PUP"], "used_in": ["Kalali_Pup_Gear"]},
+      {"name": "Evasionist's Cape", "augments": ["Enmity+3", "\"Embolden\"+12", "\"Dbl.Atk.\"+2"], "level": 99, "jobs": ["RUN"], "used_in": []},
+      {"name": "Ghostfyre Cape", "augments": ["Enfb.mag. skill +1", "Enha.mag. skill +7", "Mag. Acc.+4", "Enh. Mag. eff. dur. +20"], "level": 99, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Ghostfyre Cape", "augments": ["Enfb.mag. skill +6", "Enha.mag. skill +10", "Mag. Acc.+9", "Enh. Mag. eff. dur. +11"], "level": 99, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Gunslinger's Cape", "level": 99, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Gunslinger's Cape", "augments": ["Enmity-3", "\"Mag.Atk.Bns.\"+3", "\"Phantom Roll\" ability delay -5", "Weapon skill damage +2%"], "level": 99, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Intarabus's Cape", "augments": ["CHR+20", "Mag. Acc+20 /Mag. Dmg.+20", "Mag. Acc.+10", "\"Fast Cast\"+10"], "level": 99, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Intarabus's Cape", "augments": ["STR+20", "Accuracy+20 Attack+20", "STR+10", "Weapon skill damage +10%"], "level": 99, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Lifestream Cape", "augments": ["Geomancy Skill +7", "Indi. eff. dur. +11", "Pet: Damage taken -5%"], "level": 99, "jobs": ["GEO"], "used_in": ["Kalali_Geo_Gear"]},
+      {"name": "Lugh's Cape", "augments": ["INT+20", "Mag. Acc+20 /Mag. Dmg.+20", "INT+10", "\"Mag.Atk.Bns.\"+10", "Phys. dmg. taken-10%"], "level": 99, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Lutian Cape", "level": 99, "jobs": ["RNG"], "used_in": []},
+      {"name": "Mecisto. Mantle", "augments": ["Cap. Point+50%", "HP+23", "Attack+2", "DEF+10"], "level": 99, "jobs": "ALL", "used_in": ["Kalali-Items"]},
+      {"name": "Mending Cape", "augments": ["Healing magic skill +9", "Enha.mag. skill +8", "Mag. Acc.+7"], "level": 99, "jobs": ["WHM"], "used_in": []},
+      {"name": "Moonlight Cape", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear"]},
+      {"name": "Nantosuelta's Cape", "augments": ["INT+20", "Mag. Acc+20 /Mag. Dmg.+20", "INT+10", "\"Mag.Atk.Bns.\"+10"], "level": 99, "jobs": ["GEO"], "used_in": []},
+      {"name": "Nexus Cape", "level": 30, "jobs": "ALL", "used_in": []},
+      {"name": "Null Shawl", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Oretan. Cape +1", "level": 99, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "BLU", "PUP", "SCH", "GEO"], "used_in": ["Kalali_Brd_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Rep. Army Mantle", "level": 55, "jobs": "ALL", "used_in": []},
+      {"name": "Rhapsode's Cape", "augments": ["HP+17", "Mag. Acc.+5", "Damage taken-3%"], "level": 99, "jobs": ["BRD"], "used_in": []},
+      {"name": "Rosmerta's Cape", "augments": ["DEX+20", "Accuracy+20 Attack+20", "DEX+10", "\"Store TP\"+10", "Phys. dmg. taken-10%"], "level": 99, "jobs": ["BLU"], "used_in": ["Kalali_Blu_Gear"]},
+      {"name": "Rosmerta's Cape", "augments": ["STR+20", "Accuracy+20 Attack+20", "STR+10", "Weapon skill damage +10%"], "level": 99, "jobs": ["BLU"], "used_in": ["Kalali_Blu_Gear"]},
+      {"name": "Rudianos's Mantle", "augments": ["HP+60", "Eva.+20 /Mag. Eva.+20", "HP+20", "\"Fast Cast\"+10"], "level": 99, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Rudianos's Mantle", "augments": ["MND+20", "Eva.+20 /Mag. Eva.+20", "Mag. Evasion+10", "\"Cure\" potency +10%", "Spell interruption rate down-10%"], "level": 99, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Rudianos's Mantle", "augments": ["STR+20", "Accuracy+20 Attack+20", "STR+10", "Weapon skill damage +10%", "Damage taken-5%"], "level": 99, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Rudianos's Mantle", "augments": ["VIT+20", "Eva.+20 /Mag. Eva.+20", "Mag. Evasion+10", "Enmity+10", "Phys. dmg. taken-10%"], "level": 99, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Scintillating Cape", "level": 99, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Senuna's Mantle", "augments": ["DEX+20", "Accuracy+20 Attack+20", "Weapon skill damage +10%"], "level": 99, "jobs": ["DNC"], "used_in": ["Kalali_Dnc_Gear"]},
+      {"name": "Sucellos's Cape", "augments": ["DEX+20", "Accuracy+20 Attack+20", "Accuracy+9", "\"Store TP\"+10", "Phys. dmg. taken-10%"], "level": 99, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Sucellos's Cape", "augments": ["INT+20", "Mag. Acc+20 /Mag. Dmg.+20", "INT+10", "\"Mag.Atk.Bns.\"+10", "Phys. dmg. taken-10%"], "level": 99, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Sucellos's Cape", "augments": ["MND+20", "Mag. Acc+20 /Mag. Dmg.+20", "MND+10", "\"Fast Cast\"+10", "Phys. dmg. taken-10%"], "level": 99, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Sucellos's Cape", "augments": ["MND+20", "Mag. Acc+20 /Mag. Dmg.+20", "MND+10", "Weapon skill damage +10%"], "level": 99, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Sucellos's Cape", "augments": ["STR+20", "Accuracy+20 Attack+20", "STR+10", "Weapon skill damage +10%"], "level": 99, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Takaha Mantle", "augments": ["STR+1", "\"Zanshin\"+3", "\"Store TP\"+1"], "level": 99, "jobs": ["SAM"], "used_in": []},
+      {"name": "Tengu Shawl", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Toetapper Mantle", "augments": ["\"Store TP\"+4", "\"Rev. Flourish\"+30"], "level": 99, "jobs": ["DNC"], "used_in": ["Kalali_Dnc_Gear"]},
+      {"name": "Twilight Cape", "level": 90, "jobs": ["WHM", "BLM", "RDM", "BRD", "SMN", "BLU", "PUP", "SCH", "GEO"], "used_in": ["Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Weard Mantle", "augments": ["VIT+4", "DEX+2", "Phalanx +5"], "level": 99, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]}
     ],
     "ear": [
-      {
-        "name": "Alabaster Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ear2",
-          "data/Kalali/Kalali_Brd_Gear.lua:ear2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.andoaa_earring",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.meili_earring",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.zennaroi_ear",
-          "data/Kalali/Kalali_Sch_Gear.lua:ear1",
-          "data/Kalali/Kalali_Sch_Gear.lua:ear2",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.andoaa_earring",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.meili_earring"
-        ]
-      },
-      {
-        "name": "Andoaa Earring",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:ear1",
-          "data/Kalali/Kalali_Cor_Gear.lua:ear1",
-          "data/Kalali/Kalali_Pup_Gear.lua:ear1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear1",
-          "data/Kalali/Kalali_War_Gear.lua:ear1"
-        ]
-      },
-      {
-        "name": "Arbatel Earring +1",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Sch_Gear.lua:ear2",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.jse_ear2"
-        ]
-      },
-      {
-        "name": "Beck. Earring +1",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:ear2",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.gelos_earring",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.jse_ear2"
-        ]
-      },
-      {
-        "name": "Boii Earring +1",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:ear2",
-          "data/Kalali/Kalali_War_Gear.lua:gear.jse_ear2"
-        ]
-      },
-      {
-        "name": "Brutal Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ear1",
-          "data/Kalali/Kalali_Blu_Gear.lua:ear2",
-          "data/Kalali/Kalali_Geo_Gear.lua:ear2",
-          "data/Kalali/Kalali_Pup_Gear.lua:ear2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ear1"
-        ]
-      },
-      {
-        "name": "Cessance Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ear1",
-          "data/Kalali/Kalali_Brd_Gear.lua:ear1"
-        ]
-      },
-      {
-        "name": "Chas. Earring +2",
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:ear2",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.jse_ear2"
-        ]
-      },
-      {
-        "name": "Chev. Earring +2",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:ear1",
-          "data/Kalali/Kalali_Pld_Gear.lua:ear2"
-        ]
-      },
-      {
-        "name": "Crep. Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:ear1",
-          "data/Kalali/Kalali_Geo_Gear.lua:ear1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ear1",
-          "data/Kalali/Kalali_Sch_Gear.lua:ear2",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.jse_ear2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ear1"
-        ]
-      },
-      {
-        "name": "Crepuscular Earring",
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear2"
-        ]
-      },
-      {
-        "name": "Cryptic Earring",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:ear2",
-          "user-confirmed:pld-new-gear"
-        ]
-      },
-      {
-        "name": "Dedition Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ear1",
-          "data/Kalali/Kalali_Cor_Gear.lua:ear1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ear2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ear1"
-        ]
-      },
-      {
-        "name": "Eabani Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear1",
-          "data/Kalali/Kalali_Blu_Gear.lua:ear2",
-          "data/Kalali/Kalali_Brd_Gear.lua:ear1",
-          "data/Kalali/Kalali_Cor_Gear.lua:ear2"
-        ]
-      },
-      {
-        "name": "Ethereal Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:ear2",
-          "data/Kalali/Kalali_Geo_Gear.lua:ear2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ear2"
-        ]
-      },
-      {
-        "name": "Etiolation Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ear1",
-          "data/Kalali/Kalali_Brd_Gear.lua:ear1",
-          "data/Kalali/Kalali_Geo_Gear.lua:ear1",
-          "data/Kalali/Kalali_Pup_Gear.lua:ear1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear1",
-          "data/Kalali/Kalali_Sch_Gear.lua:ear1",
-          "data/Kalali/Kalali_Smn_Gear.lua:ear1",
-          "data/Kalali/Kalali_War_Gear.lua:ear1"
-        ]
-      },
-      {
-        "name": "Enchntr. Earring +1",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ear1",
-          "data/Kalali/Kalali_Brd_Gear.lua:ear1",
-          "data/Kalali/Kalali_Cor_Gear.lua:ear1",
-          "data/Kalali/Kalali_Pld_Gear.lua:ear1",
-          "data/Kalali/Kalali_Pup_Gear.lua:ear1",
-          "data/Kalali/Kalali_Smn_Gear.lua:ear1",
-          "data/Kalali/Kalali_War_Gear.lua:ear1"
-        ]
-      },
-      {
-        "name": "Evans Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:ear2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ear1",
-          "data/Kalali/Kalali_Smn_Gear.lua:ear2",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.andoaa_earring",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.c_palug_earring",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.lodurr_earring"
-        ]
-      },
-      {
-        "name": "Fili Earring +1",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:ear2",
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.jse_ear2"
-        ]
-      },
-      {
-        "name": "Friomisi Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ear2",
-          "data/Kalali/Kalali_Brd_Gear.lua:ear2",
-          "data/Kalali/Kalali_Cor_Gear.lua:ear1",
-          "data/Kalali/Kalali_Geo_Gear.lua:ear2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ear2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ear1"
-        ]
-      },
-      {
-        "name": "Halasz Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear1"
-        ]
-      },
-      {
-        "name": "Ishvara Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ear2",
-          "data/Kalali/Kalali_Brd_Gear.lua:ear1",
-          "data/Kalali/Kalali_Brd_Gear.lua:ear2",
-          "data/Kalali/Kalali_Cor_Gear.lua:ear1",
-          "data/Kalali/Kalali_Pup_Gear.lua:ear2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ear2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ear1",
-          "data/Kalali/Kalali_Smn_Gear.lua:ear2"
-        ]
-      },
-      {
-        "name": "Karagoz Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:ear2",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.crepuscular_earring",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.jse_ear2"
-        ]
-      },
-      {
-        "name": "Knightly Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:ear1"
-        ]
-      },
-      {
-        "name": "Kyrene's Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:ear1"
-        ]
-      },
-      {
-        "name": "Leth. Earring +2",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:gear.jse_ear2"
-        ]
-      },
-      {
-        "name": "Loquac. Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ear2",
-          "data/Kalali/Kalali_Brd_Gear.lua:ear1",
-          "data/Kalali/Kalali_Brd_Gear.lua:ear2",
-          "data/Kalali/Kalali_Geo_Gear.lua:ear2",
-          "data/Kalali/Kalali_Pup_Gear.lua:ear2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ear2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ear2"
-        ]
-      },
-      {
-        "name": "Lugalbanda Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Smn_Gear.lua:ear1",
-          "data/Kalali/Kalali_Smn_Gear.lua:ear2"
-        ]
-      },
-      {
-        "name": "Macu. Earring +1",
-        "copies": 1,
-        "augments": [
-          "Accuracy+13",
-          "Mag. Acc.+13",
-          "\"Store TP\"+4"
-        ],
-        "augment_note": "User-confirmed rolls; exact in-game augment strings unverified, so Lua equips it by name.",
-        "sources": [
-          "data/Kalali/Kalali_Dnc_Gear.lua:gear.jse_ear2",
-          "data/Kalali/Kalali_Dnc_Gear.lua:ear2",
-          "user-confirmed:dnc-sortie-earring-1"
-        ]
-      },
-      {
-        "name": "Malignance Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:ear1",
-          "data/Kalali/Kalali_Geo_Gear.lua:ear2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear1",
-          "data/Kalali/Kalali_Sch_Gear.lua:ear1"
-        ]
-      },
-      {
-        "name": "Mendi. Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ear2",
-          "data/Kalali/Kalali_Brd_Gear.lua:ear1",
-          "data/Kalali/Kalali_Cor_Gear.lua:ear2",
-          "data/Kalali/Kalali_Geo_Gear.lua:ear2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ear2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ear2"
-        ]
-      },
-      {
-        "name": "Mimir Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ear2",
-          "data/Kalali/Kalali_Geo_Gear.lua:ear2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear2"
-        ]
-      },
-      {
-        "name": "Moonshade Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ear1",
-          "data/Kalali/Kalali_Brd_Gear.lua:ear1",
-          "data/Kalali/Kalali_Cor_Gear.lua:ear1",
-          "data/Kalali/Kalali_Cor_Gear.lua:ear2",
-          "data/Kalali/Kalali_Geo_Gear.lua:ear2",
-          "data/Kalali/Kalali_Pup_Gear.lua:ear1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ear2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ear2",
-          "data/Kalali/Kalali_War_Gear.lua:ear1"
-        ]
-      },
-      {
-        "name": "Odnowa Earring +1",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:ear1",
-          "data/Kalali/Kalali_Pld_Gear.lua:ear2",
-          "user-confirmed:pld-new-gear"
-        ]
-      },
-      {
-        "name": "Pel. Earring +1",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Drg_Gear.lua:gear.jse_ear2",
-          "data/Kalali/Kalali_Drg_Gear.lua:ear2",
-          "user-confirmed:drg-sortie-earring-1"
-        ]
-      },
-      {
-        "name": "Pratik Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:ear1",
-          "data/Kalali/Kalali_Pup_Gear.lua:ear2",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.enmerkar_earring",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.handlers_earring"
-        ]
-      },
-      {
-        "name": "Regal Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:ear1",
-          "data/Kalali/Kalali_Cor_Gear.lua:ear2",
-          "data/Kalali/Kalali_Cor_Gear.lua:gear.jse_ear2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear1"
-        ]
-      },
-      {
-        "name": "Sanare Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:ear2",
-          "data/Kalali/Kalali_Cor_Gear.lua:ear2",
-          "data/Kalali/Kalali_Geo_Gear.lua:ear2",
-          "data/Kalali/Kalali_Pup_Gear.lua:ear2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ear2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ear2",
-          "data/Kalali/Kalali_War_Gear.lua:ear2"
-        ]
-      },
-      {
-        "name": "Tuisto Earring",
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:ear1",
-          "user-confirmed:pld-new-gear"
-        ]
-      },
-      {
-        "name": "Schere Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:ear1",
-          "data/Kalali/Kalali_War_Gear.lua:ear1"
-        ]
-      },
-      {
-        "name": "Sherida Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear1"
-        ]
-      },
-      {
-        "name": "Snotra Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear2"
-        ]
-      },
-      {
-        "name": "Sroda Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:ear1",
-          "data/Kalali/Kalali_Pup_Gear.lua:ear2"
-        ]
-      },
-      {
-        "name": "Suppanomimi",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ear2",
-          "data/Kalali/Kalali_Cor_Gear.lua:ear1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear1"
-        ]
-      },
-      {
-        "name": "Telos Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ear1",
-          "data/Kalali/Kalali_Blu_Gear.lua:ear2",
-          "data/Kalali/Kalali_Brd_Gear.lua:ear2",
-          "data/Kalali/Kalali_Cor_Gear.lua:ear1",
-          "data/Kalali/Kalali_Cor_Gear.lua:ear2",
-          "data/Kalali/Kalali_Geo_Gear.lua:ear2",
-          "data/Kalali/Kalali_Pup_Gear.lua:ear1",
-          "data/Kalali/Kalali_Pup_Gear.lua:ear2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ear2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ear2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ear2",
-          "data/Kalali/Kalali_War_Gear.lua:ear1"
-        ]
-      },
-      {
-        "name": "Thrud Earring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_War_Gear.lua:ear2"
-        ]
-      }
+      {"name": "Alabaster Earring", "augments": ["Path: A"], "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Andoaa Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_War_Gear"]},
+      {"name": "Arbatel Earring +1", "augments": ["Mag. Acc.+12", "Enmity-2"], "level": 99, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},
+      {"name": "Azimuth Earring +1", "augments": ["Mag. Acc.+15", "Damage taken-5%"], "level": 99, "jobs": ["GEO"], "used_in": []},
+      {"name": "Beck. Earring +2", "augments": ["Pet: Accuracy+18 Pet: Rng. Acc.+18", "Pet: Mag. Acc.+18", "Damage taken-7%", "Pet: \"Store TP\"+8"], "level": 99, "jobs": ["SMN"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Beyla Earring", "level": 99, "jobs": ["RNG", "COR"], "used_in": []},
+      {"name": "Bhikku Earring +2", "augments": ["Accuracy+16", "Mag. Acc.+16", "\"Store TP\"+6", "STR+7 DEX+7"], "level": 99, "jobs": ["MNK"], "used_in": ["Kalali_Mnk_Gear"]},
+      {"name": "Boii Earring +1", "augments": ["Accuracy+12", "Mag. Acc.+12", "Crit.hit rate+4"], "level": 99, "jobs": ["WAR"], "used_in": ["Kalali_War_Gear"]},
+      {"name": "Brutal Earring", "level": 75, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Drk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Cessance Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Pld_Gear"]},
+      {"name": "Chas. Earring +2", "augments": ["Accuracy+17", "Mag. Acc.+17", "Crit.hit rate+6", "STR+9 AGI+9"], "level": 99, "jobs": ["COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Chev. Earring +1", "augments": ["Accuracy+14", "Mag. Acc.+14", "Damage taken-5%"], "level": 99, "jobs": ["PLD"], "used_in": []},
+      {"name": "Chev. Earring +2", "augments": ["Accuracy+16", "Mag. Acc.+16", "Damage taken-6%", "STR+7 VIT+7"], "level": 99, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Crep. Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Cryptic Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Dnc_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear"]},
+      {"name": "Darkside Earring", "level": 99, "jobs": "ALL", "used_in": []},
+      {"name": "Dedition Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Cor_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Digni. Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Mnk_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Eabani Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Ebers Earring +2", "augments": ["Accuracy+16", "Mag. Acc.+16", "Damage taken-6%", "STR+7 MND+7"], "level": 99, "jobs": ["WHM"], "used_in": []},
+      {"name": "Enchntr. Earring +1", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_War_Gear"]},
+      {"name": "Ethereal Earring", "level": 72, "jobs": "ALL", "used_in": ["Kalali_Cor_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Etiolation Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Evans Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Geo_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Ferine Earring", "level": 90, "jobs": ["BST"], "used_in": []},
+      {"name": "Fili Earring +1", "augments": ["Accuracy+14", "Mag. Acc.+14", "Damage taken-5%"], "level": 99, "jobs": ["BRD"], "used_in": ["Kalali_Brd_Gear"]},
+      {"name": "Friomisi Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Halasz Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Ishvara Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Kara. Earring +1", "augments": ["Accuracy+11", "Mag. Acc.+11", "\"Store TP\"+3"], "level": 99, "jobs": ["PUP"], "used_in": ["Kalali_Pup_Gear"]},
+      {"name": "Knightly Earring", "level": 59, "jobs": ["PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Kyrene's Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Pup_Gear"]},
+      {"name": "Leth. Earring +2", "augments": ["Accuracy+16", "Mag. Acc.+16", "\"Dbl.Atk.\"+6", "STR+7 DEX+7"], "level": 99, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Loquac. Earring", "level": 75, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Lugalbanda Earring", "level": 99, "jobs": ["BLM", "SMN", "SCH", "GEO"], "used_in": ["Kalali_Smn_Gear"]},
+      {"name": "Macu. Earring +1", "augments": ["Accuracy+13", "Mag. Acc.+13", "\"Store TP\"+4"], "level": 99, "jobs": ["DNC"], "used_in": ["Kalali_Dnc_Gear"]},
+      {"name": "Malignance Earring", "level": 99, "jobs": ["WHM", "BLM", "RDM", "DRK", "SMN", "SCH", "GEO"], "used_in": ["Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Mendi. Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Mimir Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Geo_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_War_Gear"]},
+      {"name": "Moonshade Earring", "augments": ["\"Mag.Atk.Bns.\"+4", "TP Bonus +250"], "level": 90, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear", "User-SCH"]},
+      {"name": "Odnowa Earring +1", "augments": ["Path: A"], "level": 99, "jobs": "ALL", "used_in": ["Kalali_Mnk_Gear", "Kalali_Pld_Gear"]},
+      {"name": "Pel. Earring +1", "augments": ["Accuracy+14", "Mag. Acc.+14", "Crit.hit rate+5"], "level": 99, "jobs": ["DRG"], "used_in": ["Kalali_Drg_Gear"]},
+      {"name": "Pratik Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Drg_Gear", "Kalali_Pup_Gear"]},
+      {"name": "Regal Earring", "level": 99, "jobs": ["WHM", "BLM", "RDM", "BRD", "BLU", "SCH", "GEO"], "used_in": ["Kalali_Brd_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Sanare Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Schere Earring", "augments": ["Path: A"], "level": 99, "jobs": ["WAR", "MNK", "DRK", "SAM", "PUP"], "used_in": ["Kalali_Mnk_Gear", "Kalali_Pup_Gear", "Kalali_War_Gear"]},
+      {"name": "Sherida Earring", "level": 99, "jobs": ["MNK", "RDM", "THF", "BST", "RNG", "DRG", "DNC", "RUN"], "used_in": ["Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Mnk_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Skulk. Earring +1", "augments": ["Accuracy+11", "Mag. Acc.+11", "\"Store TP\"+3"], "level": 99, "jobs": ["THF"], "used_in": []},
+      {"name": "Snotra Earring", "level": 99, "jobs": ["RDM"], "used_in": ["Kalali_Rdm_Gear"]},
+      {"name": "Sroda Earring", "level": 99, "jobs": ["BST", "DRG", "SMN", "PUP"], "used_in": ["Kalali_Pup_Gear"]},
+      {"name": "Suppanomimi", "level": 72, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Telos Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Thrud Earring", "level": 99, "jobs": ["WAR", "PLD", "DRK", "BST", "SAM", "DRG"], "used_in": ["Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Pld_Gear", "Kalali_War_Gear"]},
+      {"name": "Thureous Earring", "level": 99, "jobs": "ALL", "used_in": []},
+      {"name": "Tuisto Earring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear"]},
+      {"name": "Wicce Earring +2", "augments": ["Mag. Acc.+16", "Enmity-6", "INT+7 MND+7"], "level": 99, "jobs": ["BLM"], "used_in": []}
     ],
     "ring": [
-      {
-        "name": "Apeile Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:ring2",
-          "user-confirmed:pld-new-gear"
-        ]
-      },
-      {
-        "name": "Apeile Ring +1",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:ring1",
-          "user-confirmed:pld-new-gear"
-        ]
-      },
-      {
-        "name": "Archon Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ring2",
-          "data/Kalali/Kalali_Cor_Gear.lua:ring1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring1",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Blenmot's Ring +1",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:ring2",
-          "data/Kalali/Kalali_Pld_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Chirich Ring +1",
-        "copies": 2,
-        "copy_bags": [
-          "Wardrobe",
-          "Wardrobe 2"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ring1",
-          "data/Kalali/Kalali_Blu_Gear.lua:ring2",
-          "data/Kalali/Kalali_Cor_Gear.lua:ring1",
-          "data/Kalali/Kalali_Cor_Gear.lua:ring2",
-          "data/Kalali/Kalali_Geo_Gear.lua:ring1",
-          "data/Kalali/Kalali_Geo_Gear.lua:ring2",
-          "data/Kalali/Kalali_Pup_Gear.lua:ring1",
-          "data/Kalali/Kalali_Pup_Gear.lua:ring2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring1",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring2",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.chirich_ring1",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.chirich_ring2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ring1",
-          "data/Kalali/Kalali_Smn_Gear.lua:ring2",
-          "data/Kalali/Kalali_War_Gear.lua:ring1",
-          "data/Kalali/Kalali_War_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Crepuscular Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:ring1"
-        ]
-      },
-      {
-        "name": "Dingir Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:ring1",
-          "data/Kalali/Kalali_Cor_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Epaminondas's Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ring1",
-          "data/Kalali/Kalali_Brd_Gear.lua:ring1",
-          "data/Kalali/Kalali_Cor_Gear.lua:ring1",
-          "data/Kalali/Kalali_Cor_Gear.lua:ring2",
-          "data/Kalali/Kalali_Geo_Gear.lua:ring1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring1",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring1",
-          "data/Kalali/Kalali_Smn_Gear.lua:ring1"
-        ]
-      },
-      {
-        "name": "Ephramad's Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ring2",
-          "data/Kalali/Kalali_Brd_Gear.lua:ring2",
-          "data/Kalali/Kalali_Cor_Gear.lua:ring2",
-          "data/Kalali/Kalali_Geo_Gear.lua:ring2",
-          "data/Kalali/Kalali_Pup_Gear.lua:ring2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ring2",
-          "data/Kalali/Kalali_War_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Epona's Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ring1",
-          "data/Kalali/Kalali_Blu_Gear.lua:ring2",
-          "data/Kalali/Kalali_Pup_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Evanescence Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:ring2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring1",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring1"
-        ]
-      },
-      {
-        "name": "Freke Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ring2",
-          "data/Kalali/Kalali_Geo_Gear.lua:ring1",
-          "data/Kalali/Kalali_Geo_Gear.lua:ring2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring1",
-          "data/Kalali/Kalali_Smn_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Gelatinous Ring +1",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Pld_Gear.lua:ring1",
-          "data/Kalali/Kalali_Pld_Gear.lua:ring2",
-          "user-confirmed:pld-new-gear"
-        ]
-      },
-      {
-        "name": "Haoma's Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:ring1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring1",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring1"
-        ]
-      },
-      {
-        "name": "Hoxne Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:ring1"
-        ]
-      },
-      {
-        "name": "Ilabrat Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:ring2",
-          "data/Kalali/Kalali_Cor_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Kishar Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ring1",
-          "data/Kalali/Kalali_Brd_Gear.lua:ring1",
-          "data/Kalali/Kalali_Geo_Gear.lua:ring1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring1",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring1",
-          "data/Kalali/Kalali_Smn_Gear.lua:ring1"
-        ]
-      },
-      {
-        "name": "Lebeche Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ring2",
-          "data/Kalali/Kalali_Brd_Gear.lua:ring2",
-          "data/Kalali/Kalali_Geo_Gear.lua:ring2",
-          "data/Kalali/Kalali_Pup_Gear.lua:ring2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Luzaf's Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Cor_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Menelaus's Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ring2",
-          "data/Kalali/Kalali_Brd_Gear.lua:ring2",
-          "data/Kalali/Kalali_Geo_Gear.lua:ring2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Mephitas's Ring +1",
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:ring2",
-          "data/Kalali/Kalali_Pld_Gear.lua:ring2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Metamor. Ring +1",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ring1",
-          "data/Kalali/Kalali_Cor_Gear.lua:ring1",
-          "data/Kalali/Kalali_Geo_Gear.lua:ring1",
-          "data/Kalali/Kalali_Geo_Gear.lua:ring2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ring1",
-          "data/Kalali/Kalali_Smn_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Metamorph Ring +1",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:ring1",
-          "data/Kalali/Kalali_Brd_Gear.lua:ring2",
-          "data/Kalali/Kalali_Pup_Gear.lua:ring1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring2",
-          "data/Kalali/Kalali_War_Gear.lua:ring1"
-        ]
-      },
-      {
-        "name": "Moonlight Ring",
-        "copies": 2,
-        "copy_bags": [
-          "Wardrobe",
-          "Wardrobe 2"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:ring1",
-          "data/Kalali/Kalali_Brd_Gear.lua:ring2",
-          "data/Kalali/Kalali_War_Gear.lua:ring1",
-          "data/Kalali/Kalali_War_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Mujin Band",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Geo_Gear.lua:ring1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring1",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Murky Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ring1",
-          "data/Kalali/Kalali_Brd_Gear.lua:ring1",
-          "data/Kalali/Kalali_Cor_Gear.lua:ring1",
-          "data/Kalali/Kalali_Pld_Gear.lua:ring1",
-          "data/Kalali/Kalali_Pld_Gear.lua:ring2",
-          "data/Kalali/Kalali_Pup_Gear.lua:ring1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring1",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring1",
-          "data/Kalali/Kalali_Smn_Gear.lua:ring1",
-          "data/Kalali/Kalali_War_Gear.lua:ring1"
-        ]
-      },
-      {
-        "name": "Naji's Loop",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ring1",
-          "data/Kalali/Kalali_Brd_Gear.lua:ring1",
-          "data/Kalali/Kalali_Geo_Gear.lua:ring1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring1",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring1",
-          "data/Kalali/Kalali_Smn_Gear.lua:ring1"
-        ]
-      },
-      {
-        "name": "Niqmaddu Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:ring1",
-          "data/Kalali/Kalali_War_Gear.lua:gear.niqmaddu_ring",
-          "data/Kalali/Kalali_War_Gear.lua:ring1"
-        ]
-      },
-      {
-        "name": "Prolix Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ring",
-          "data/Kalali/Kalali_Brd_Gear.lua:ring2",
-          "data/Kalali/Kalali_Geo_Gear.lua:ring2",
-          "data/Kalali/Kalali_Pup_Gear.lua:ring1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Purity Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:ring1"
-        ]
-      },
-      {
-        "name": "Shadow Ring",
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:gear.shadow_ring",
-          "data/Kalali/Kalali_Brd_Gear.lua:ring2",
-          "data/Kalali/Kalali_Pld_Gear.lua:ring2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring2",
-          "data/Kalali/Kalali_Sch_Gear.lua:gear.shadow_ring",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Sheltered Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali-Items.lua:ring2",
-          "data/Kalali/Kalali_Blu_Gear.lua:ring2",
-          "data/Kalali/Kalali_Geo_Gear.lua:ring2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Shiva Ring +1",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Brd_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Shneddick Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ring2",
-          "data/Kalali/Kalali_Cor_Gear.lua:ring2",
-          "data/Kalali/Kalali_Pup_Gear.lua:ring2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ring2",
-          "data/Kalali/Kalali_War_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Sroda Ring",
-        "copies": 1,
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ring2",
-          "data/Kalali/Kalali_Cor_Gear.lua:ring1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring1",
-          "data/Kalali/Kalali_War_Gear.lua:gear.regal_ring",
-          "data/Kalali/Kalali_War_Gear.lua:ring1"
-        ]
-      },
-      {
-        "name": "Stikini Ring +1",
-        "copies": 2,
-        "copy_bags": [
-          "Wardrobe",
-          "Wardrobe 2"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Blu_Gear.lua:ring1",
-          "data/Kalali/Kalali_Blu_Gear.lua:ring2",
-          "data/Kalali/Kalali_Brd_Gear.lua:ring1",
-          "data/Kalali/Kalali_Brd_Gear.lua:ring2",
-          "data/Kalali/Kalali_Cor_Gear.lua:ring1",
-          "data/Kalali/Kalali_Cor_Gear.lua:ring2",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.stikini_ring1",
-          "data/Kalali/Kalali_Geo_Gear.lua:gear.stikini_ring2",
-          "data/Kalali/Kalali_Geo_Gear.lua:ring1",
-          "data/Kalali/Kalali_Geo_Gear.lua:ring2",
-          "data/Kalali/Kalali_Pup_Gear.lua:ring2",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring1",
-          "data/Kalali/Kalali_Rdm_Gear.lua:ring2",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring1",
-          "data/Kalali/Kalali_Sch_Gear.lua:ring2",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.evokers_ring",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.stikini_ring1",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.stikini_ring2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ring1",
-          "data/Kalali/Kalali_Smn_Gear.lua:ring2",
-          "data/Kalali/Kalali_War_Gear.lua:ring2"
-        ]
-      },
-      {
-        "name": "Varar Ring +1",
-        "copies": 2,
-        "copy_bags": [
-          "Wardrobe",
-          "Wardrobe 2"
-        ],
-        "sources": [
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.c_palug_ring",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.varar_ring1",
-          "data/Kalali/Kalali_Pup_Gear.lua:gear.varar_ring2",
-          "data/Kalali/Kalali_Pup_Gear.lua:ring1",
-          "data/Kalali/Kalali_Pup_Gear.lua:ring2",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.c_palug_ring",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.varar_ring1",
-          "data/Kalali/Kalali_Smn_Gear.lua:gear.varar_ring2",
-          "data/Kalali/Kalali_Smn_Gear.lua:ring1",
-          "data/Kalali/Kalali_Smn_Gear.lua:ring2"
-        ]
-      }
+      {"name": "Apate Ring", "level": 99, "jobs": "ALL", "used_in": []},
+      {"name": "Apeile Ring", "level": 99, "jobs": ["WAR", "PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Apeile Ring +1", "level": 99, "jobs": ["WAR", "PLD"], "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Archon Ring", "level": 90, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Cor_Gear", "Kalali_Drk_Gear", "Kalali_Mnk_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Arrapago Ring", "level": 99, "jobs": "ALL", "used_in": []},
+      {"name": "Balrahn's Ring", "level": 50, "jobs": "ALL", "used_in": []},
+      {"name": "Blenmot's Ring +1", "level": 96, "jobs": "ALL", "used_in": ["Kalali-Items", "Kalali_Pld_Gear"]},
+      {"name": "Chirich Ring +1", "copies": 2, "copy_bags": ["Wardrobe", "Wardrobe 2"], "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Crepuscular Ring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Dim. Ring (Dem)", "level": 99, "jobs": "ALL", "used_in": ["User-Globals"]},
+      {"name": "Dim. Ring (Holla)", "level": 99, "jobs": "ALL", "used_in": ["User-Globals"]},
+      {"name": "Dingir Ring", "level": 99, "jobs": ["THF", "RNG", "NIN", "COR"], "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Endorsement Ring", "level": 99, "jobs": "ALL", "used_in": []},
+      {"name": "Epaminondas's Ring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Ephramad's Ring", "level": 99, "jobs": "ALL", "used_in": ["Kalali-Items", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Pup_Gear"]},
+      {"name": "Epona's Ring", "level": 89, "jobs": ["MNK", "THF", "BST", "RNG", "NIN", "BLU", "COR", "PUP", "DNC", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Dnc_Gear", "Kalali_Mnk_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Evanescence Ring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Freke Ring", "level": 99, "jobs": ["WHM", "BLM", "RDM", "SMN", "SCH", "GEO"], "used_in": ["Kalali_Blu_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Gelatinous Ring +1", "augments": ["Path: A"], "level": 99, "jobs": "ALL", "used_in": ["Kalali_Pld_Gear"]},
+      {"name": "Haoma's Ring", "level": 96, "jobs": "ALL", "used_in": ["Kalali_Brd_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Hoxne Ring", "level": 99, "jobs": "ALL", "used_in": ["Kalali-Items", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear"]},
+      {"name": "Ilabrat Ring", "level": 99, "jobs": ["MNK", "WHM", "RDM", "THF", "BST", "BRD", "RNG", "SAM", "NIN", "BLU", "COR", "DNC", "RUN"], "used_in": ["Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Rdm_Gear"]},
+      {"name": "Jubilee Ring", "level": 1, "jobs": "ALL", "used_in": []},
+      {"name": "Kishar Ring", "level": 99, "jobs": ["WHM", "BLM", "RDM", "PLD", "DRK", "BRD", "NIN", "SMN", "BLU", "COR", "SCH", "GEO", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Lebeche Ring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Luzaf's Ring", "level": 40, "jobs": "ALL", "used_in": ["Kalali_Cor_Gear"]},
+      {"name": "Menelaus's Ring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Mephitas's Ring +1", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Geo_Gear", "Kalali_Pld_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Metamor. Ring +1", "augments": ["Path: A"], "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Moonlight Ring", "copies": 2, "copy_bags": ["Wardrobe", "Wardrobe 2"], "level": 99, "jobs": ["WAR", "THF", "PLD", "DRK", "BST", "BRD", "DRG", "DNC", "RUN"], "used_in": ["Kalali_Brd_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Pld_Gear", "Kalali_War_Gear"]},
+      {"name": "Mujin Band", "level": 88, "jobs": "ALL", "used_in": ["Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Murky Ring", "augments": ["Path: A"], "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Naji's Loop", "level": 1, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Geo_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Niqmaddu Ring", "level": 99, "jobs": ["WAR", "MNK", "DRK", "SAM", "DRG", "PUP", "RUN"], "used_in": ["Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Mnk_Gear", "Kalali_Pup_Gear", "Kalali_War_Gear"]},
+      {"name": "Petrov Ring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Mnk_Gear"]},
+      {"name": "Prolix Ring", "level": 92, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Purity Ring", "level": 99, "jobs": "ALL", "used_in": ["Kalali-Items", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Pld_Gear"]},
+      {"name": "Rajas Ring", "level": 30, "jobs": "ALL", "used_in": []},
+      {"name": "Resonance Ring", "level": 99, "jobs": "ALL", "used_in": []},
+      {"name": "Shadow Ring", "level": 75, "jobs": "ALL", "used_in": ["Kalali_Brd_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Sheltered Ring", "level": 96, "jobs": "ALL", "used_in": ["Kalali-Items", "Kalali_Blu_Gear", "Kalali_Geo_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
+      {"name": "Shiva Ring +1", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Brd_Gear", "Kalali_Dnc_Gear", "Kalali_Drk_Gear", "Kalali_Mnk_Gear"]},
+      {"name": "Shneddick Ring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Sroda Ring", "level": 99, "jobs": ["WAR", "MNK", "RDM", "THF", "PLD", "DRK", "BST", "BRD", "RNG", "SAM", "NIN", "DRG", "BLU", "COR", "PUP", "DNC", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Pld_Gear", "Kalali_Rdm_Gear", "Kalali_War_Gear"]},
+      {"name": "Stikini Ring +1", "copies": 2, "copy_bags": ["Wardrobe", "Wardrobe 2"], "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
+      {"name": "Tavnazian Ring", "level": 60, "jobs": "ALL", "used_in": []},
+      {"name": "Trizek Ring", "level": 99, "jobs": "ALL", "used_in": []},
+      {"name": "Varar Ring +1", "copies": 2, "copy_bags": ["Wardrobe", "Wardrobe 2"], "level": 99, "jobs": "ALL", "used_in": ["Kalali_Pup_Gear", "Kalali_Smn_Gear"]},
+      {"name": "Warden's Ring", "level": 99, "jobs": "ALL", "used_in": []},
+      {"name": "Warp Ring", "level": 1, "jobs": "ALL", "used_in": []}
     ]
   }
 }

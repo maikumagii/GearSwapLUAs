@@ -15,7 +15,7 @@ Primary paths:
 - `data/Kalali/Kalali-Items.lua`: character-wide shared gear aliases.
 - `data/Kalali/Kalali_<Job>_Gear.lua`: character/job-specific setup and gear sets.
 - `data/Kalali/UnusedJobs/`: inactive older job files. Do not treat these as current owned gear unless asked.
-- `OWNEDGEAR.md`: machine-oriented index of owned gear parsed from active personalized Lua files.
+- `OWNEDGEAR.md`: machine-oriented index of all owned equipment, with exact augments and eligible jobs, built from the user's `//gs export all` output.
 
 `data/Kalali/Kalali_Rdm_Gear.lua` is the best reference file for style, structure, and how to handle missing or aspirational pieces.
 
@@ -58,7 +58,7 @@ Build gearsets from gear already present in active personalized files when possi
 
 Use these sources before inventing replacements:
 
-- `OWNEDGEAR.md` for a broad owned-gear index.
+- `OWNEDGEAR.md` for everything owned, as of its `generated_at` date. Copy augment strings from it verbatim.
 - Active files under `data/Kalali/`, excluding `UnusedJobs`.
 - Existing aliases in `Kalali-Items.lua`.
 - Existing job files for comparable sets.
