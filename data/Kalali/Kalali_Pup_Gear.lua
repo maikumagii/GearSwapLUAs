@@ -5,7 +5,7 @@ function character_user_job_setup()
     state.WeaponskillMode:options('Match', 'Normal', 'Acc', 'FullAcc', 'Fodder', 'HighBuff', 'HighBuffAcc')
     state.PhysicalDefenseMode:options('PDT')
     state.IdleMode:options('Normal', 'PDT')
-    state.Weapons:options('None', 'Kaja', 'Denouements', 'Midnights', 'Pitre', 'PetWeapons')
+    state.Weapons:options('None', 'Karambit', 'Denouements', 'Midnights', 'Pitre', 'PetWeapons')
     state.PetMode                = M { ['description'] = 'Pet Mode', 'None', 'Melee', 'Ranged', 'HybridRanged', 'Bruiser', 'Tank', 'LightTank', 'Magic', 'Heal', 'Nuke' }
     state.AutoRepairMode         = M(false, 'Auto Repair Mode')
     state.AutoDeployMode         = M(true, 'Auto Deploy Mode')
@@ -14,7 +14,7 @@ function character_user_job_setup()
     state.PetEnmityGear          = M(false, 'Pet Enmity Gear')
 
     gear.jse_neck                = "Puppetmaster's Collar +1"
-    gear.jse_ear2                = "Karagoz Earring"
+    gear.jse_ear2                = "Kara. Earring +1"
 
     gear.dyna_weapon             = "Pitre Fists"
 
@@ -46,7 +46,7 @@ function character_user_job_setup()
     }
 
     -- List of gear I want, could be BiS. When I get the item, can replace it here.
-    gear.godhands                = "Kaja Knuckles"       -- "Godhands"
+    gear.godhands                = "Karambit"            -- "Godhands"
     gear.ohtas                   = "Midnights"           -- "Ohtas"
     gear.buffoons_collar         = gear.jse_neck         -- "Buffoon's Collar +1"
     gear.visucius_pet_ws_back    = gear.pet_tp_bonus_back
@@ -703,7 +703,7 @@ function init_gear_sets()
 
     -- Weapons sets
     sets.weapons.None = { main = empty, range = "Animator P +1" }
-    sets.weapons.Kaja = { main = "Kaja Knuckles", range = "Animator P +1" }
+    sets.weapons.Karambit = { main = "Karambit", range = "Animator P +1" }
     sets.weapons.Denouements = { main = "Denouements", range = "Animator P +1" }
     sets.weapons.Midnights = { main = "Midnights", range = "Animator P +1" }
     sets.weapons.Pitre = { main = gear.dyna_weapon, range = "Animator P +1" }

@@ -17,8 +17,10 @@ function character_user_job_setup()
 
     gear.nuke_jse_back = { name = "Lugh's Cape", augments = { 'INT+20', 'Mag. Acc+20 /Mag. Dmg.+20', 'INT+10', '"Mag.Atk.Bns."+10', } }
     --gear.black_halo_jse_back = { name = "Lugh's Cape", augments = { 'MND+20', 'Accuracy+20 Attack+20', 'MND+10', 'Weapon skill damage +10%', } }
-    gear.magic_wsd_jse_back = { name = "Lugh's Cape", augments = { 'INT+20', 'Mag. Acc+20 /Mag. Dmg.+20', 'INT+10', 'Weapon skill damage +10%', } }
-    gear.black_halo_jse_back = gear.magic_wsd_jse_back
+    -- WSD capes not owned: magical WS use the nuke cape, Black Halo uses Null Shawl.
+    --gear.magic_wsd_jse_back = { name = "Lugh's Cape", augments = { 'INT+20', 'Mag. Acc+20 /Mag. Dmg.+20', 'INT+10', 'Weapon skill damage +10%', } }
+    gear.magic_wsd_jse_back = gear.nuke_jse_back
+    gear.black_halo_jse_back = "Null Shawl"
     gear.jse_neck = "Argute Stole +2"
     gear.jse_ear2 = "Arbatel Earring +1"
 
@@ -30,7 +32,7 @@ function character_user_job_setup()
     gear.af1_feet = "Acad. Loafers +3"
 
     -- Relic Gear
-    gear.af2_head = "Pedagogy Mortar. +4"
+    gear.af2_head = "Peda. Mortar. +4"
     gear.af2_body = "Pedagogy Gown +3"
     gear.af2_hands = "Pedagogy Bracers +3"
     gear.af2_legs = "Pedagogy Pants +3"
