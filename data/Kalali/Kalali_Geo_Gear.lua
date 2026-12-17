@@ -114,30 +114,35 @@ function init_gear_sets()
 
     -- Fast cast sets for spells
 
+    -- Cap is 80%. This is 74%, or 69% when a weapon mode locks the staff out.
+    -- GEO's Elemental Celerity adds 10% for elemental magic; /RDM adds 15% (20% from subjob level 55).
+    -- Agwu's Fast Cast is a base stat, so these pieces work here without RP.
     sets.precast.FC = {
-        main = gear.grioavolr_fc_staff,
+        main = gear.grioavolr_fc_staff, -- 5
         sub = "Khonsu",
-        ammo = "Impatiens",
-        head = "Amalric Coif +1",
-        neck = "Voltsurge Torque",
-        ear1 = "Malignance Earring",
-        ear2 = "Loquac. Earring",
-        body = "Vrikodara Jupon",
-        hands = "Regal Cuffs",
-        ring1 = "Kishar Ring",
-        ring2 = "Prolix Ring",
-        back = gear.perimede_cape,
-        waist = "Witful Belt",
-        legs = "Nyame Flanchard",
-        feet = "Nyame Sollerets"
+        range = gear.geo_range,         -- 3
+        ammo = empty,
+        head = "Amalric Coif +1",       -- 11
+        neck = "Voltsurge Torque",      -- 4
+        ear1 = "Malignance Earring",    -- 4
+        ear2 = "Loquac. Earring",       -- 2
+        body = "Agwu's Robe",           -- 8
+        hands = "Agwu's Gages",         -- 6
+        ring1 = "Kishar Ring",          -- 4
+        ring2 = "Prolix Ring",          -- 2
+        back = gear.geo_back,           -- 7
+        waist = "Embla Sash",           -- 5
+        legs = "Agwu's Slops",          -- 7
+        feet = "Amalric Nails +1"       -- 6
     }
 
-    sets.precast.FC.Geomancy = set_combine(sets.precast.FC, { range = gear.geo_range, ammo = empty })
+    sets.precast.FC.Geomancy = set_combine(sets.precast.FC, {})
     sets.precast.FC.Indi = sets.precast.FC.Geomancy
 
     sets.precast.FC['Elemental Magic'] = set_combine(sets.precast.FC, {})
 
-    sets.precast.FC.Cure = set_combine(sets.precast.FC, { main = "Daybreak", sub = "Ammurapi Shield", ring2 = "Lebeche Ring" })
+    -- Mendicant's: Cure spellcasting time -5%.
+    sets.precast.FC.Cure = set_combine(sets.precast.FC, { ear2 = "Mendi. Earring" })
 
     sets.precast.FC.Curaga = sets.precast.FC.Cure
 

@@ -21,7 +21,7 @@ function character_user_job_setup()
     --   Staff WS options are mostly fallback; Maxentius Black Halo should be the master WS damage set.
 
     gear.jse_neck = "Summoner's Collar +1"
-    gear.jse_ear2 = "Beck. Earring +1"
+    gear.jse_ear2 = "Beck. Earring +2"
 
     -- Artifact gear.
     gear.af1_head = ""  -- "Convoker's Horn +3"
@@ -203,21 +203,29 @@ function init_gear_sets()
 
     sets.precast.BloodPactRage = sets.precast.BloodPactWard
 
+    -- Cap is 80%. This is 57%, or 52% when a weapon mode locks the staff out.
+    -- No owned SMN hands, legs or back have Fast Cast, so those slots stay as worn.
     sets.precast.FC = {
+        main = "Mpaca's Staff",      -- 5
+        sub = "Khonsu",
         ammo = "Impatiens",
-        neck = "Voltsurge Torque",
-        ear1 = "Enchntr. Earring +1",
-        ear2 = "Loquac. Earring",
-        ring1 = "Kishar Ring",
-        ring2 = "Lebeche Ring",
-        waist = "Witful Belt",
+        head = "Amalric Coif +1",    -- 11
+        neck = "Voltsurge Torque",   -- 4
+        ear1 = "Malignance Earring", -- 4
+        ear2 = "Loquac. Earring",    -- 2
+        body = "Inyanga Jubbah +2",  -- 14
+        ring1 = "Kishar Ring",       -- 4
+        ring2 = "Prolix Ring",       -- 2
+        waist = "Embla Sash",        -- 5
+        feet = "Amalric Nails +1"    -- 6
     }
 
-    sets.precast.FC.Cure = set_combine(sets.precast.FC, {})
+    -- Mendicant's: Cure spellcasting time -5%.
+    sets.precast.FC.Cure = set_combine(sets.precast.FC, { ear2 = "Mendi. Earring" })
     sets.precast.FC['Enhancing Magic'] = set_combine(sets.precast.FC, {})
     sets.precast.FC.Stoneskin = set_combine(sets.precast.FC['Enhancing Magic'], {})
     sets.precast.FC.Impact = set_combine(sets.precast.FC, { head = empty })
-    sets.precast.FC.Dispelga = set_combine(sets.precast.FC, { main = gear.espiritus, sub = "Elan Strap +1" })
+    sets.precast.FC.Dispelga = set_combine(sets.precast.FC, { main = "Daybreak", sub = "Ammurapi Shield" })
 
     sets.precast.WS = {
         ammo = "Oshasha's Treatise",
@@ -376,6 +384,7 @@ function init_gear_sets()
     sets.midcast.Stun.Resistant = set_combine(sets.midcast['Dark Magic'], {})
     sets.midcast['Enfeebling Magic'] = set_combine(sets.midcast['Elemental Magic'].Resistant, {})
     sets.midcast['Enfeebling Magic'].Resistant = set_combine(sets.midcast['Enfeebling Magic'], {})
+    sets.midcast.Dispelga = set_combine(sets.midcast['Enfeebling Magic'], { main = "Daybreak", sub = "Ammurapi Shield" })
 
     sets.midcast.Dia = set_combine(sets.midcast['Enfeebling Magic'], sets.TreasureHunter)
     sets.midcast.Diaga = set_combine(sets.midcast['Enfeebling Magic'], sets.TreasureHunter)
