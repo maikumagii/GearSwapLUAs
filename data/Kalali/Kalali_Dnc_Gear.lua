@@ -190,26 +190,18 @@ function init_gear_sets()
     -- DNC's trait gives 35% DW; capped gear and magic haste need 36%, and Haste
     -- Samba's job ability haste covers the gap, so the default carries no DW gear.
     -- Add overlays as haste support falls; DWMax brings back Reiki Yotai.
+    -- No Adhemar Jacket +1: no other job uses it, so it is not kept for one overlay.
     sets.Suppa = { ear1 = "Suppanomimi" }
     sets.DWEarrings = { ear1 = "Suppanomimi", ear2 = "Eabani Earring" }
     sets.DWMax = {
         ear1 = "Suppanomimi",
         ear2 = "Eabani Earring",
-        body = "Adhemar Jacket +1",
         waist = "Reiki Yotai"
     }
     sets.engaged.SomeAcc = set_combine(sets.engaged, {})
     sets.engaged.Acc = set_combine(sets.engaged, {})
     sets.engaged.FullAcc = set_combine(sets.engaged.Acc, { ammo = "Staunch Tathlum +1" })
-    sets.engaged.Fodder = set_combine(sets.engaged, {
-        neck = gear.jse_neck,
-        head = "Adhemar Bonnet +1",
-        body = "Adhemar Jacket +1",
-        hands = "Adhemar Wrist. +1",
-        ring1 = "Ilabrat Ring",
-        ring2 = "Epona's Ring",
-        waist = "Sailfi Belt +1"
-    })
+    sets.engaged.Fodder = set_combine(sets.engaged, {})
 
     -- Ruthless Stroke: favor WSD for the high-fTP first hit, with DEX / AGI stats.
     -- Horos +4 beats R20 Nyame legs here: AGI 30 vs 34 is only -1 WSC at 25% AGI,
@@ -224,23 +216,27 @@ function init_gear_sets()
 
     -- Horos +4 has 12 WSD, 50 accuracy and 74 attack versus R20 Nyame's
     -- 9 WSD, 40 accuracy and 55 attack.
-    sets.precast.WS["Rudra's Storm"] = set_combine(sets.precast.WS, { legs = gear.af2_legs })
+    -- BG Wiki Community Dancer Guide: Maculele Earring in place of Ishvara.
+    sets.precast.WS["Rudra's Storm"] = set_combine(sets.precast.WS, { legs = gear.af2_legs, ear2 = gear.jse_ear2 })
     sets.precast.WS['Shark Bite'] = set_combine(sets.precast.WS, { legs = gear.af2_legs })
+    -- BG Wiki Community Dancer Guide sets, with pieces already carried for DNC or other jobs in
+    -- place of ones that would need their own inventory slot. No Adhemar: no other job uses it.
+    -- Evisceration: Maculele Tiara +3 for the guide's Adhemar Bonnet +1.
     sets.precast.WS['Evisceration'] = set_combine(sets.precast.WS, {
         ammo = "Aurgelmir Orb +1",
-        head = "Adhemar Bonnet +1",
+        head = gear.af3_head,
         neck = "Fotia Gorget",
-        ear1 = "Telos Earring",
-        ear2 = "Sherida Earring",
+        ear1 = "Sherida Earring",
+        ear2 = gear.jse_ear2,
         body = "Gleti's Cuirass",
-        hands = "Adhemar Wrist. +1",
+        hands = "Gleti's Gauntlets",
         ring1 = "Ilabrat Ring",
         ring2 = "Epona's Ring",
         waist = "Fotia Belt",
         legs = "Gleti's Breeches"
     })
+    -- Pyrrhic Kleos: Gleti's Gauntlets for the guide's Maxixi Bangles +4.
     sets.precast.WS['Pyrrhic Kleos'] = set_combine(sets.precast.WS['Evisceration'], {
-        body = "Adhemar Jacket +1",
         legs = "Nyame Flanchard"
     })
     sets.precast.WS['Dancing Edge'] = set_combine(sets.precast.WS['Pyrrhic Kleos'], {})
