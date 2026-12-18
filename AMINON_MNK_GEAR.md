@@ -15,11 +15,11 @@ Items marked † are not in the guide's MNK sets.
 | [x] | 5 | Bhikku Cyclas +3 | TP | Sortie |
 | [ ] | 6 | Anchorite Gaiters +4 | TP, and kick WS under Footwork | Omen to +3, Limbus for +4 |
 | [ ] | 7 | Gere Ring | TP | A Stygian Pact II |
-| [ ] | 8 | Segomo's Mantle: Store TP | TP | Ambuscade |
+| [ ] | 8 | Segomo's Mantle: DEX, Store TP | Aminon TP | Ambuscade |
 | [x] | 9 | Mpaca's Cap | WS | Odyssey (Arebati) |
 | [x] | 10 | Mpaca's Hose and Ken. Samue +1 | WS | Odyssey (Arebati) / crafted |
 | [x] | 11 | Bhikku Gloves +3 | WS | Sortie |
-| [ ] | 12 | Segomo's Mantle: weapon skill damage | WS | Ambuscade |
+| [ ] | 12 | Segomo's Mantle: STR, Double Attack † | Every weapon skill, and TP outside Aminon (the guide uses weapon skill damage; see Extra capes) | Ambuscade |
 | [x] | 13 | Mpaca's Boots | WS | Odyssey (Arebati) |
 | [ ] | 14 | Hesychast's Gaiters †, lowest tier | Mantra: max HP +20% to +30% at 5/5 merits (Gartell) | Melee Gaiters +2 and Rem's Tale Ch.5 x5 |
 | [x] | 15 | Hesychast's Hose †, lowest tier | Hundred Fists: 45 to 60 seconds (optional) | Melee Hose +2 and Rem's Tale Ch.4 x5 |
@@ -41,7 +41,7 @@ Alongside these, rank up Mnk. Nodowa +2 to R25 in Dynamis Divergence. It is in b
 | Hands | Malignance Gloves (owned) | Bhikku Gloves +3 |
 | Ring 1 | Niqmaddu Ring (owned) | Niqmaddu Ring (owned) |
 | Ring 2 | Gere Ring | Ephramad's Ring (owned) |
-| Back | Segomo's Mantle (Store TP) | Segomo's Mantle (WS damage; Double Attack if Ampulla is down) |
+| Back | Segomo's Mantle (Store TP) | Segomo's Mantle (STR, Double Attack †; the guide uses WS damage with the Ampulla up) |
 | Waist | Moonbow Belt +1 (owned) | Moonbow Belt +1 (owned) |
 | Legs | Bhikku Hose +3 | Mpaca's Hose |
 | Feet | Anchorite Gaiters +4 | Mpaca's Boots (Anchorite Gaiters for kick WS under Footwork) |
@@ -59,5 +59,22 @@ Alongside these, rank up Mnk. Nodowa +2 to R25 in Dynamis Divergence. It is in b
 - **Merits:** 5/5 Penance lasts 100 seconds. The guide also uses 5/5 Mantra for Gartell.
 - **Accuracy:** the guide warns that weapon skill accuracy on Aminon is tight, so check it before
   changing pieces in that set.
+- **Two capes:** the STR Double Attack cape covers every weapon skill and TP outside Aminon. The
+  DEX Store TP cape is for Aminon TP only: the Ampulla gives 100% Double Attack, so a Double Attack
+  cape adds nothing there. In weapon skills with the Ampulla up, the guide's weapon skill damage cape
+  would add a little more, since weapon skill damage only boosts the first hit. On Tornado Kick, which
+  applies the same fTP to every hit, that is under 2% of the weapon skill.
 - **Porter Moogle slips:** `OWNEDGEAR.md` does not include them. Check for older Anchorite, Hesychast's
   or Bhikku pieces before making new ones.
+
+## Extra capes
+
+Only worth making if MNK becomes a main job. Each is a Segomo's Mantle with the same STR, DEX or INT,
+Accuracy/Attack and PDT -10% augments, and a different 10% slot. "Double Attack cape" below is #12.
+
+| Cape | Where it adds damage over the one Double Attack cape |
+|---|---|
+| STR, weapon skill damage | One-hit weapon skills (Final Heaven), and weapon skills whose first hit has a much bigger fTP than the rest. Also the guide's Aminon choice while the Ampulla is up. |
+| STR, Critical Hit Rate | Victory Smite and Ascetic's Fury with Impetus down. Weapon skills that cannot crit get nothing from it. |
+| DEX, Double Attack | Shijin Spiral (DEX weapon skill), and TP outside Aminon (the BG Wiki TP set's cape). |
+| INT, weapon skill damage | Staff weapon skills (Cataclysm, Shell Crusher). |

@@ -54,8 +54,11 @@ function character_user_job_setup()
 
     -- List of gear I want, could be BiS. When I get the item, can replace it here.
     gear.gere_ring = "Epona's Ring" -- "Gere Ring"
-    gear.tp_jse_back = "Null Shawl" -- "Segomo's Mantle": DEX, Acc/Atk, Dbl. Atk., PDT -10% (BG Wiki); Store TP for Aminon
-    gear.ws_jse_back = "Null Shawl" -- "Segomo's Mantle": STR, Accuracy/Attack, Dbl. Atk. or WSD
+    -- Two capes, by choice. See "Extra capes" in AMINON_MNK_GEAR.md for where more would add damage.
+    -- Double Attack: everyday TP (no Ampulla) and every weapon skill.
+    gear.da_back = "Null Shawl"  -- "Segomo's Mantle": STR, Accuracy/Attack, Dbl. Atk., PDT -10%
+    -- Store TP: Aminon TP only. The Ampulla gives 100% Double Attack there, so a DA cape adds nothing.
+    gear.stp_back = "Null Shawl" -- "Segomo's Mantle": DEX, Accuracy/Attack, Store TP, PDT -10%
     gear.ask_sash = nil             -- "Ask Sash": Regain +200 and WSD +5% while Boost is up
 
     gear.tp_feet = "Malignance Boots"  -- "Anch. Gaiters +4": BG Wiki and Aminon guide TP feet
@@ -137,7 +140,7 @@ function init_gear_sets()
         hands = "Malignance Gloves",
         ring1 = "Niqmaddu Ring",
         ring2 = gear.gere_ring,
-        back = gear.tp_jse_back,
+        back = gear.da_back,
         waist = "Moonbow Belt +1",
         legs = gear.af3_legs,
         feet = gear.tp_feet
@@ -173,7 +176,7 @@ function init_gear_sets()
         hands = "Malignance Gloves",
         ring1 = "Niqmaddu Ring",
         ring2 = gear.gere_ring,
-        back = gear.tp_jse_back,
+        back = gear.stp_back,
         waist = "Moonbow Belt +1",
         legs = gear.af3_legs,
         feet = gear.tp_feet
@@ -312,7 +315,7 @@ function init_gear_sets()
         hands = gear.af3_hands,
         ring1 = "Niqmaddu Ring",
         ring2 = gear.gere_ring,
-        back = gear.ws_jse_back,
+        back = gear.da_back,
         waist = "Moonbow Belt +1",
         legs = "Mpaca's Hose",
         feet = "Herculean Boots"
@@ -357,8 +360,7 @@ function init_gear_sets()
     sets.precast.WS['Shijin Spiral'] = set_combine(sets.precast.WS, {
         ammo = "Aurgelmir Orb +1",
         ear2 = gear.jse_ear2,
-        body = "Malignance Tabard",
-        back = gear.tp_jse_back
+        body = "Malignance Tabard"
     })
 
     -- Critical hits. BG Wiki "Impetus DOWN" set; sets.buff.ImpetusWS swaps in the Impetus UP pieces.
@@ -378,7 +380,7 @@ function init_gear_sets()
         hands = gear.af3_hands,
         ring1 = { name = "Stikini Ring +1", bag = "Wardrobe" },
         ring2 = "Metamor. Ring +1",
-        back = gear.ws_jse_back,
+        back = gear.da_back,
         waist = "Acuity Belt +1",
         legs = gear.af3_legs,
         feet = gear.af3_feet or "Malignance Boots"
@@ -394,7 +396,7 @@ function init_gear_sets()
         hands = "Nyame Gauntlets",
         ring1 = "Epaminondas's Ring",
         ring2 = gear.tvr_ring,
-        back = gear.ws_jse_back,
+        back = gear.da_back,
         waist = "Moonbow Belt +1",
         legs = "Nyame Flanchard",
         feet = "Nyame Sollerets"
@@ -410,7 +412,7 @@ function init_gear_sets()
         hands = "Nyame Gauntlets",
         ring1 = "Archon Ring",
         ring2 = "Metamor. Ring +1",
-        back = gear.ws_jse_back,
+        back = gear.da_back,
         waist = "Orpheus's Sash",
         legs = "Nyame Flanchard",
         feet = "Nyame Sollerets"
