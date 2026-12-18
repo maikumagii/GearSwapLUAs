@@ -1,7 +1,7 @@
 -- Every equipped item is listed for MNK in OWNEDGEAR.md (2026-12-13), except these, which the user
 -- reported owning on 2026-12-17 and are not in OWNEDGEAR.md yet: Hes. Crown +1, Hes. Gloves +2,
--- Hes. Hose +2, Bhikku Cyclas +1, Mpaca's Cap, Mpaca's Hose, Mpaca's Boots,
--- Ken. Samue +1 (2026-12-17).
+-- Hes. Hose +2, Mpaca's Cap, Mpaca's Hose, Mpaca's Boots, Ken. Samue +1, and Bhikku Crown,
+-- Cyclas, Gloves and Hose, all +3 (2026-12-17).
 -- Aliases still set to nil are pieces not owned yet, so a slot that uses one is simply left out.
 -- Fill in the alias when a piece is acquired.
 --
@@ -46,8 +46,11 @@ function character_user_job_setup()
     gear.af2_feet = nil -- "Hesychast's Gaiters": Mantra, Counterstance
 
     -- Empyrean gear.
-    gear.af3_head = nil -- "Bhikku Crown +2": Subtle Blow +13. High priority for Aminon.
-    gear.af3_body = "Bhikku Cyclas +1" -- Impetus. "Bhikku Cyclas +3" is the Aminon TP body.
+    gear.af3_head = "Bhikku Crown +3"  -- Perfect Counter. Subtle Blow +14.
+    gear.af3_body = "Bhikku Cyclas +3" -- Impetus
+    gear.af3_hands = "Bhikku Gloves +3"
+    gear.af3_legs = "Bhikku Hose +3"
+    gear.af3_feet = nil -- "Bhikku Gaiters +3": Footwork +16%. Shukuyu Sune-Ate (+15%) covers it.
 
     -- List of gear I want, could be BiS. When I get the item, can replace it here.
     gear.gere_ring = "Epona's Ring" -- "Gere Ring"
@@ -55,11 +58,7 @@ function character_user_job_setup()
     gear.ws_jse_back = "Null Shawl" -- "Segomo's Mantle": STR, Accuracy/Attack, Dbl. Atk. or WSD
     gear.ask_sash = nil             -- "Ask Sash": Regain +200 and WSD +5% while Boost is up
 
-    -- The guide's Aminon TP pieces. Each stand-in is owned and keeps Subtle Blow at the cap.
-    gear.aminon_tp_head = "Adhemar Bonnet +1" -- "Bhikku Crown +3": Subtle Blow +14, DT -11%
-    gear.aminon_tp_body = "Malignance Tabard" -- "Bhikku Cyclas +3"
-    gear.aminon_tp_legs = "Hes. Hose +2"      -- "Bhikku Hose +3": Store TP +10, DT -14%
-    gear.aminon_tp_feet = "Malignance Boots"  -- "Anch. Gaiters +4"
+    gear.aminon_tp_feet = "Malignance Boots" -- "Anch. Gaiters +4": the guide's Aminon TP feet
 
     -- Additional local binds
     send_command('bind ^` input /ja "Boost" <me>')
@@ -159,25 +158,23 @@ function init_gear_sets()
     sets.engaged.FullAcc.PDT = set_combine(sets.engaged.FullAcc, { ring2 = "Murky Ring", waist = "Moonbow Belt +1" })
 
     -- The "How to Punch Aminon" TP set, in its slot order. Missing pieces are aliases with stand-ins.
-    -- Subtle Blow 20 here (Adhemar 8, Schere 3, Hes. Hose 9) + 35 from traits (2100 JP) = capped 50.
+    -- Subtle Blow 17 here (Bhikku Crown 14, Schere 3) + 35 from traits (2100 JP) = capped 50.
     -- Subtle Blow II 25 (Moonbow 15, Sherida 5, Niqmaddu 5). Total 75, the cap.
-    -- The guide's pieces give 17 (Bhikku Crown 14, Schere 3). Replace the head stand-in before the
-    -- legs one: Bhikku Hose +3 without the Crown leaves Subtle Blow at 71.
     -- Schere Earring uses 20 MP per hit, so keep an eye on MP for Flash and Foil.
     -- HoxneMode puts Hoxne Ampulla in the ammo slot.
     sets.engaged.Aminon = {
         ammo = "Coiste Bodhar",
-        head = gear.aminon_tp_head,
+        head = gear.af3_head,
         neck = gear.jse_neck,
         ear1 = "Sherida Earring",
         ear2 = "Schere Earring",
-        body = gear.aminon_tp_body,
+        body = gear.af3_body,
         hands = "Malignance Gloves",
         ring1 = "Niqmaddu Ring",
         ring2 = gear.gere_ring,
         back = gear.tp_jse_back,
         waist = "Moonbow Belt +1",
-        legs = gear.aminon_tp_legs,
+        legs = gear.af3_legs,
         feet = gear.aminon_tp_feet
     }
     sets.engaged.Acc.Aminon = sets.engaged.Aminon
@@ -509,7 +506,7 @@ function init_gear_sets()
     })
 
     -- Aminon: used for every WS while HybridMode is Aminon, whatever the WeaponskillMode.
-    -- The guide's set except the hands: "Bhikku Gloves +3" still to get (Malignance Gloves for now).
+    -- The guide's set.
     -- Subtle Blow 12 here (Ken. Samue) + 35 from traits (2100 JP) = 47.
     -- Subtle Blow II 30 (Moonbow 15, Sherida 5, Niqmaddu 5, Mpaca's Hose 5). Total 77, over the 75 cap.
     -- Keep Ken. Samue +1 in every Aminon WS: without it Subtle Blow drops to 65.
@@ -517,6 +514,7 @@ function init_gear_sets()
         head = "Mpaca's Cap",
         neck = gear.jse_neck,
         body = "Ken. Samue +1",
+        hands = gear.af3_hands,
         legs = "Mpaca's Hose",
         feet = "Mpaca's Boots",
     })

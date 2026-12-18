@@ -10,15 +10,15 @@ Items marked † are not in the guide's MNK sets.
 |---|---|---|---|---|
 | [ ] | 1 | Godhands, then R15 | TP and WS | Aeonic quest (Geas Fete) |
 | [x] | 2 | Hesychast's Crown †, lowest tier | Chi Blast: Penance 25% to 35% at 5/5 merits | Melee Crown +2 and Rem's Tale Ch.1 x5 |
-| [ ] | 3 | Bhikku Crown +3 | TP | Sortie |
-| [ ] | 4 | Bhikku Hose +3 | TP | Sortie |
-| [ ] | 5 | Bhikku Cyclas +3 | TP | Sortie |
+| [x] | 3 | Bhikku Crown +3 | TP | Sortie |
+| [x] | 4 | Bhikku Hose +3 | TP | Sortie |
+| [x] | 5 | Bhikku Cyclas +3 | TP | Sortie |
 | [ ] | 6 | Anchorite Gaiters +4 | TP, and kick WS under Footwork | Omen to +3, Limbus for +4 |
 | [ ] | 7 | Gere Ring | TP | A Stygian Pact II |
 | [ ] | 8 | Segomo's Mantle: Store TP | TP | Ambuscade |
 | [x] | 9 | Mpaca's Cap | WS | Odyssey (Arebati) |
 | [x] | 10 | Mpaca's Hose and Ken. Samue +1 | WS | Odyssey (Arebati) / crafted |
-| [ ] | 11 | Bhikku Gloves +3 | WS | Sortie |
+| [x] | 11 | Bhikku Gloves +3 | WS | Sortie |
 | [ ] | 12 | Segomo's Mantle: weapon skill damage | WS | Ambuscade |
 | [x] | 13 | Mpaca's Boots | WS | Odyssey (Arebati) |
 | [ ] | 14 | Hesychast's Gaiters †, lowest tier | Mantra: max HP +20% to +30% at 5/5 merits (Gartell) | Melee Gaiters +2 and Rem's Tale Ch.5 x5 |
