@@ -1,3 +1,4 @@
+-- User-reported gear not yet in OWNEDGEAR.md: Hjarrandi Breastplate (2026-12-18).
 function character_user_job_setup()
     state.OffenseMode:options('Normal', 'Acc')
     state.WeaponskillMode:options('Normal', 'Acc', 'Proc', 'HighBuff', 'HighBuffAcc')
@@ -256,6 +257,7 @@ function init_gear_sets()
     sets.precast.WS['Resolution'] = set_combine(sets.precast.WS, {})
     sets.precast.WS['Resolution'].Acc = set_combine(sets.precast.WS['Resolution'], ws_acc_overrides)
     sets.precast.WS["Ukko's Fury"] = set_combine(sets.precast.WS, {
+        body = "Hjarrandi Breastplate", -- Crit +13% over Pumm. Lorica +4 WSD on this crit WS.
         back = gear.da_jse_back,
         ear2 = gear.jse_ear2,
         ring1 = gear.niqmaddu_ring,

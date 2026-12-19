@@ -1,6 +1,7 @@
 -- Starter sets rebuilt from OWNEDGEAR.md; job/slot flags and base stats verified
 -- against Windower/Resources resources_data/items.lua and item_descriptions.lua.
 -- Only recorded augments are selected. Empty JSE aliases are acquisition hooks.
+-- User-reported gear not yet in OWNEDGEAR.md: Hjarrandi Breastplate (2026-12-18).
 function character_user_job_setup()
     state.OffenseMode:options('Normal', 'SomeAcc', 'Acc', 'FullAcc', 'Fodder')
     state.WeaponskillMode:options('Match', 'Normal', 'SomeAcc', 'Acc', 'FullAcc', 'Fodder', 'HighBuff', 'Proc', 'HighBuffAcc')
@@ -152,7 +153,7 @@ function init_gear_sets()
     sets.Self_Healing.legs = "Flamma Dirs +2"
     sets.Cure_Received.legs = "Flamma Dirs +2"
 
-    -- Offensive starter TP set: full Flamma +2, with 25% DT from accessories.
+    -- Offensive starter TP set: Flamma +2 with Hjarrandi body; 37% DT (25% accessories + Hjarrandi 12%).
     -- Alabaster fills the armor-haste gap; Nyame is reserved for PDT/MDT variants.
     sets.engaged = {
         ammo = "Aurgelmir Orb +1",
@@ -160,7 +161,7 @@ function init_gear_sets()
         neck = "Null Loop",
         ear1 = "Alabaster Earring",
         ear2 = gear.jse_ear2,
-        body = "Flamma Korazin +2",
+        body = "Hjarrandi Breastplate", -- DT -12%, Store TP +10, Crit +13% (no Haste)
         hands = "Flam. Manopolas +2",
         ring1 = "Murky Ring",
         ring2 = "Moonlight Ring",
@@ -194,7 +195,7 @@ function init_gear_sets()
         waist = "Fotia Belt"
     })
     sets.precast.WS['Drakesbane'] = set_combine(sets.precast.WS['Stardiver'], {
-        body = "Gleti's Cuirass",
+        body = "Hjarrandi Breastplate",
         legs = "Gleti's Breeches"
     })
     sets.precast.WS['Sonic Thrust'] = set_combine(sets.precast.WS['Impulse Drive'], {})
@@ -306,7 +307,7 @@ function init_gear_sets()
         ammo = "Crepuscular Pebble",
         ring2 = "Ephramad's Ring",
         ring1 = "Niqmaddu Ring",
-        body = "Gleti's Cuirass",
+        body = "Hjarrandi Breastplate",
         hands = "Gleti's Gauntlets",
         legs = "Gleti's Breeches",
         ear2 = gear.jse_ear2,
