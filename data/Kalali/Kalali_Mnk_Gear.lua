@@ -1,7 +1,7 @@
 -- Every equipped item is listed for MNK in OWNEDGEAR.md (2026-12-13), except these, which the user
 -- reported owning on 2026-12-17 and are not in OWNEDGEAR.md yet: Hes. Crown +1, Hes. Gloves +2,
 -- Hes. Hose +2, Mpaca's Cap, Mpaca's Hose, Mpaca's Boots, Ken. Samue +1, and Bhikku Crown,
--- Cyclas, Gloves and Hose, all +3 (2026-12-17); Mpaca's Doublet (2026-12-18).
+-- Cyclas, Gloves and Hose, all +3 (2026-12-17); Mpaca's Doublet and Anch. Gaiters +4 (2026-12-18).
 -- Aliases still set to nil are pieces not owned yet, so a slot that uses one is simply left out.
 -- Fill in the alias when a piece is acquired.
 --
@@ -36,7 +36,7 @@ function character_user_job_setup()
     gear.af1_head = nil  -- "Anchorite's Crown": Focus
     gear.af1_body = nil  -- "Anchorite's Cyclas": Chakra
     gear.af1_hands = nil -- "Anchorite's Gloves": Boost
-    gear.af1_feet = nil  -- "Anch. Gaiters +4": Dodge, kick attacks. TP and kick WS feet while Footwork is up.
+    gear.af1_feet = "Anch. Gaiters +4" -- Dodge. TP feet, and kick WS feet while Footwork is up.
 
     -- Relic gear.
     gear.af2_head = "Hes. Crown +1" -- Penance (any tier with the augment)
@@ -61,7 +61,6 @@ function character_user_job_setup()
     gear.stp_back = "Null Shawl" -- "Segomo's Mantle": DEX, Accuracy/Attack, Store TP, PDT -10%
     gear.ask_sash = nil             -- "Ask Sash": Regain +200 and WSD +5% while Boost is up
 
-    gear.tp_feet = "Malignance Boots"  -- "Anch. Gaiters +4": BG Wiki and Aminon guide TP feet
 
     -- Additional local binds
     send_command('bind ^` input /ja "Boost" <me>')
@@ -128,8 +127,8 @@ function init_gear_sets()
     --------------------------------------
 
     -- The BG Wiki Community Monk Guide TP set. Missing pieces are aliases with stand-ins.
-    -- DT -44% with the stand-ins (Bhikku Crown 11, Mpaca's Doublet 10, Malignance Gloves 5, Bhikku Hose 14,
-    -- Malignance Boots 4).
+    -- DT -40% (Bhikku Crown 11, Mpaca's Doublet 10, Malignance Gloves 5, Bhikku Hose 14). The Double
+    -- Attack Segomo's Mantle adds PDT -10%.
     sets.engaged = {
         ammo = "Coiste Bodhar",
         head = gear.af3_head,
@@ -143,7 +142,7 @@ function init_gear_sets()
         back = gear.da_back,
         waist = "Moonbow Belt +1",
         legs = gear.af3_legs,
-        feet = gear.tp_feet
+        feet = gear.af1_feet
     }
     sets.engaged.Acc = set_combine(sets.engaged, {
         ammo = "Aurgelmir Orb +1",
@@ -179,14 +178,13 @@ function init_gear_sets()
         back = gear.stp_back,
         waist = "Moonbow Belt +1",
         legs = gear.af3_legs,
-        feet = gear.tp_feet
+        feet = gear.af1_feet
     }
     sets.engaged.Acc.Aminon = sets.engaged.Aminon
     sets.engaged.FullAcc.Aminon = sets.engaged.Aminon
 
-    -- Kick attack +100. Only the Normal / Normal modes wear it, so the others keep
-    -- the accuracy, DT and Store TP on Malignance Boots.
-    sets.engaged.Footwork = set_combine(sets.engaged, { feet = "Shukuyu Sune-Ate" })
+    -- No Footwork TP set: Anch. Gaiters +4 are already the TP feet. Shukuyu Sune-Ate only matter
+    -- when Footwork is used (sets.precast.JA['Footwork']).
 
     --------------------------------------
     -- Buff sets
@@ -195,8 +193,8 @@ function init_gear_sets()
     sets.buff.Doom = set_combine(sets.buff.Doom, {})
     sets.buff.Sleep = {} -- head = "Frenzy Sallet"
     sets.buff.Impetus = { body = gear.af3_body }
-    sets.buff.Footwork = {} -- TP feet are in sets.engaged.Footwork.
-    sets.buff.FootworkWS = { feet = gear.af1_feet or "Shukuyu Sune-Ate" } -- BG Wiki: Anch. Gaiters +4
+    sets.buff.Footwork = {} -- Anch. Gaiters +4 are already the TP feet.
+    sets.buff.FootworkWS = { feet = gear.af1_feet } -- Dragon Kick and Tornado Kick while Footwork is up.
     -- Victory Smite and Ascetic's Fury while Impetus is up (BG Wiki "Impetus UP" set).
     sets.buff.ImpetusWS = { ammo = "Coiste Bodhar", ear2 = "Schere Earring", body = gear.af3_body }
     sets.buff.Boost = { waist = gear.ask_sash }
