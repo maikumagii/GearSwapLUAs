@@ -1,7 +1,4 @@
--- Every equipped item is listed for MNK in OWNEDGEAR.md (2026-12-13), except these, which the user
--- reported owning on 2026-12-17 and are not in OWNEDGEAR.md yet: Hes. Crown +1, Hes. Gloves +2,
--- Hes. Hose +2, Mpaca's Cap, Mpaca's Hose, Mpaca's Boots, Ken. Samue +1, and Bhikku Crown,
--- Cyclas, Gloves and Hose, all +3 (2026-12-17); Mpaca's Doublet and Anch. Gaiters +4 (2026-12-18).
+-- Every equipped item is listed for MNK in OWNEDGEAR.md (2026-12-20).
 -- Aliases still set to nil are pieces not owned yet, so a slot that uses one is simply left out.
 -- Fill in the alias when a piece is acquired.
 --

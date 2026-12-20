@@ -1,4 +1,3 @@
--- User-reported gear not yet in OWNEDGEAR.md: Hjarrandi Breastplate (2026-12-18).
 function character_user_job_setup()
     state.OffenseMode:options('Normal', 'Acc')
     state.WeaponskillMode:options('Normal', 'Acc', 'Proc', 'HighBuff', 'HighBuffAcc')
