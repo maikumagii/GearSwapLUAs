@@ -15,11 +15,11 @@ Items marked † are not in the guide's MNK sets.
 | [x] | 5 | Bhikku Cyclas +3 | TP | Sortie |
 | [x] | 6 | Anchorite Gaiters +4 | TP, and kick WS under Footwork | Omen to +3, Limbus for +4 |
 | [ ] | 7 | Gere Ring | TP | A Stygian Pact II |
-| [ ] | 8 | Segomo's Mantle: DEX, Store TP | Aminon TP | Ambuscade |
+| [x] | 8 | Segomo's Mantle: DEX, Store TP | Aminon TP | Ambuscade |
 | [x] | 9 | Mpaca's Cap | WS | Odyssey (Arebati) |
 | [x] | 10 | Mpaca's Hose and Ken. Samue +1 | WS | Odyssey (Arebati) / crafted |
 | [x] | 11 | Bhikku Gloves +3 | WS | Sortie |
-| [ ] | 12 | Segomo's Mantle: STR, Double Attack † | Every weapon skill, and TP outside Aminon (the guide uses weapon skill damage; see Extra capes) | Ambuscade |
+| [x] | 12 | Segomo's Mantle: STR, Double Attack † | Every weapon skill, and TP outside Aminon (the guide uses weapon skill damage; see Extra capes) | Ambuscade |
 | [x] | 13 | Mpaca's Boots | WS | Odyssey (Arebati) |
 | [ ] | 14 | Hesychast's Gaiters †, lowest tier | Mantra: max HP +20% to +30% at 5/5 merits (Gartell) | Melee Gaiters +2 and Rem's Tale Ch.5 x5 |
 | [x] | 15 | Hesychast's Hose †, lowest tier | Hundred Fists: 45 to 60 seconds (optional) | Melee Hose +2 and Rem's Tale Ch.4 x5 |

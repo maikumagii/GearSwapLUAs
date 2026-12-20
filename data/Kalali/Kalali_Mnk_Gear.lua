@@ -53,9 +53,9 @@ function character_user_job_setup()
     gear.gere_ring = "Epona's Ring" -- "Gere Ring"
     -- Two capes, by choice. See "Extra capes" in AMINON_MNK_GEAR.md for where more would add damage.
     -- Double Attack: everyday TP (no Ampulla) and every weapon skill.
-    gear.da_back = "Null Shawl"  -- "Segomo's Mantle": STR, Accuracy/Attack, Dbl. Atk., PDT -10%
+    gear.da_back = { name = "Segomo's Mantle", augments = { 'STR+20', 'Accuracy+20 Attack+20', 'STR+10', '"Dbl.Atk."+10', 'Phys. dmg. taken-10%', } }
     -- Store TP: Aminon TP only. The Ampulla gives 100% Double Attack there, so a DA cape adds nothing.
-    gear.stp_back = "Null Shawl" -- "Segomo's Mantle": DEX, Accuracy/Attack, Store TP, PDT -10%
+    gear.stp_back = { name = "Segomo's Mantle", augments = { 'DEX+20', 'Accuracy+20 Attack+20', 'Accuracy+10', '"Store TP"+10', 'Phys. dmg. taken-10%', } }
     gear.ask_sash = nil             -- "Ask Sash": Regain +200 and WSD +5% while Boost is up
 
 
