@@ -128,6 +128,8 @@ function init_gear_sets()
     -- Precast Sets
 
     -- Fast cast sets for spells
+    -- Fast Cast cap is 80%. Kali 7, Bunzi 10, Voltsurge 4, earrings 4, Inyanga 14, Leyline 6,
+    -- Kishar 4, Prolix 2, cape 10, Witful 3, Kaykaus Tights 7, Fili Cothurnes 10 = 81%.
     sets.precast.FC = {
         main = "Kali",
         sub = "Ammurapi Shield",
@@ -137,34 +139,22 @@ function init_gear_sets()
         ear1 = "Enchntr. Earring +1",
         ear2 = "Loquac. Earring",
         body = "Inyanga Jubbah +2",
-        hands = gear.af3_hands,
+        hands = "Leyline Gloves",
         ring1 = "Kishar Ring",
-        ring2 = "Lebeche Ring",
+        ring2 = "Prolix Ring",
         back = gear.magic_jse_back,
         waist = "Witful Belt",
-        legs = "Aya. Cosciales +2",
-        feet = gear.af2_feet
+        legs = "Kaykaus Tights +1",
+        feet = gear.af3_feet
     }
 
-    sets.precast.FC.DT = {
-        main = "Kali",
+    sets.precast.FC.DT = set_combine(sets.precast.FC, {
         sub = "Genmei Shield",
-        ammo = "Impatiens",
-        head = "Bunzi's Hat",
-        neck = "Voltsurge Torque",
-        ear1 = "Enchntr. Earring +1",
-        ear2 = "Loquac. Earring",
-        body = "Inyanga Jubbah +2",
-        hands = gear.af3_hands,
-        ring1 = "Kishar Ring",
-        ring2 = "Lebeche Ring",
-        back = gear.magic_jse_back,
-        waist = "Witful Belt",
-        legs = "Aya. Cosciales +2",
-        feet = gear.af2_feet
-    }
+    })
 
+    -- Cure spellcasting time stacks with Fast Cast under the same 80% cap: 73% FC + 7% Cure.
     sets.precast.FC.Cure = set_combine(sets.precast.FC, {
+        waist = "Embla Sash",
         feet = "Kaykaus Boots +1"
     })
 
@@ -173,6 +163,7 @@ function init_gear_sets()
         sub = "Genmei Shield",
     })
 
+    -- 65% FC + Fili Calot 15% song spellcasting time = 80%.
     sets.precast.FC.BardSong = {
         main = "Kali",
         sub = "Genmei Shield",
@@ -183,9 +174,9 @@ function init_gear_sets()
         ear1 = "Loquac. Earring",
         ear2 = gear.jse_ear2,
         body = "Inyanga Jubbah +2",
-        hands = gear.af3_hands,
+        hands = "Leyline Gloves",
         ring1 = "Kishar Ring",
-        ring2 = "Lebeche Ring",
+        ring2 = "Prolix Ring",
         back = gear.magic_jse_back,
         waist = "Witful Belt",
         legs = "Kaykaus Tights +1",
@@ -409,13 +400,13 @@ function init_gear_sets()
         ear1 = "Etiolation Earring",
         ear2 = "Loquac. Earring",
         body = "Inyanga Jubbah +2",
-        hands = gear.af3_hands,
+        hands = "Leyline Gloves",
         ring1 = "Kishar Ring",
-        ring2 = "Lebeche Ring",
+        ring2 = "Prolix Ring",
         back = gear.magic_jse_back,
         waist = "Witful Belt",
-        legs = "Aya. Cosciales +2",
-        feet = gear.af2_feet
+        legs = "Kaykaus Tights +1",
+        feet = gear.af3_feet
     }
 
     -- Gear to enhance certain classes of songs
@@ -509,7 +500,30 @@ function init_gear_sets()
         legs = "Inyanga Shalwar +2",
         feet = gear.af1_feet
     }
-    sets.midcast['Absorb-TP'] = set_combine(sets.midcast['Dark Magic'], {})
+    -- Absorb-TP: built for the shortest recast (60s base, 12s at the 80% recast cap).
+    -- Recast = 60 x (1 - haste) x (1 - floor(FC / 2)%). Assumes 43.75% magic haste, so
+    -- 25% gear haste needs FC >= 72% to cap: 0.3125 x 0.63 = 0.197.
+    -- Gear haste 28% (Bunzi 6, Inyanga 2, Leyline 5, Witful 3, Aya legs 9, Fili feet 3).
+    -- FC 74% (Kali 7, Bunzi 10, Voltsurge 4, Inyanga 14, Leyline 6, Kishar 4, cape 10,
+    -- Witful 3, Aya legs 6, Fili feet 10). The spare FC goes to Mag. Acc. ears and ring.
+    sets.midcast['Absorb-TP'] = {
+        main = "Kali",
+        sub = "Ammurapi Shield",
+        range = empty,
+        ammo = "Pemphredo Tathlum",
+        head = "Bunzi's Hat",
+        neck = "Voltsurge Torque",
+        ear1 = "Regal Earring",
+        ear2 = gear.jse_ear2,
+        body = "Inyanga Jubbah +2",
+        hands = "Leyline Gloves",
+        ring1 = "Kishar Ring",
+        ring2 = { name = "Stikini Ring +1", bag = "Wardrobe 2" },
+        back = gear.magic_jse_back,
+        waist = "Witful Belt",
+        legs = "Aya. Cosciales +2",
+        feet = gear.af3_feet
+    }
     sets.midcast.Stun = set_combine(sets.midcast['Dark Magic'], {})
 
     sets.midcast['Enhancing Magic'] = set_combine(sets.midcast.FastRecast, {
