@@ -57,7 +57,7 @@ function character_user_job_setup()
         augments = { 'HP+105', 'Enmity+9', 'Potency of "Cure" effect received +15%' }
     }                                                       -- Eschite Gauntlets
     gear.fortified_ring = "Moonlight Ring"                 -- Fortified Ring
-    gear.odyssean_helm = "Nyame Helm"                      -- Odyssean Helm, target augment: Phalanx +5
+    gear.odyssean_helm = { name = "Yorium Barbuta", augments = { 'Phalanx +3' } } -- Odyssean Helm, target augment: Phalanx +5
     gear.jumalik_helm = "Chev. Armet +3"                   -- Jumalik Helm
     gear.malevolence = "Levante Dagger"                   -- Malevolence
     gear.regal_gauntlets = gear.af2_hands                  -- Regal Gauntlets
@@ -119,7 +119,10 @@ function character_user_job_setup()
         name = "Odyssean Greaves",
         augments = { 'MND+7', 'Mag. Acc.+24', '"Mag. Atk. Bns."+9', 'Enmity+8' }
     }
-    gear.odyssean_greaves_phalanx = gear.odyssean_greaves_enmity -- Target augment: Phalanx +5
+    gear.odyssean_greaves_phalanx = {
+        name = "Odyssean Greaves",
+        augments = { 'INT+5', '"Store TP"+1', 'Phalanx +2', 'Accuracy+16 Attack+16' }
+    }                                                       -- Target augment: Phalanx +5
 
     -- Additional local binds
     send_command('bind !` gs c SubJobEnmity')
@@ -679,7 +682,7 @@ function init_gear_sets()
     sets.Phalanx_Received = {
         main = "Sakpata's Sword",
         sub = "Priwen",
-        --head
+        head = gear.odyssean_helm, -- Yorium Barbuta: Phalanx +3
         body = "Sworn Platemail", -- R24: Phalanx received +3
         hands = gear.souv_hands_c,
         back = gear.phalanx_jse_back,
