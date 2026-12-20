@@ -60,8 +60,8 @@ Alongside these, rank up Mnk. Nodowa +2 to R25 in Dynamis Divergence. It is in b
 - **Accuracy:** the guide warns that weapon skill accuracy on Aminon is tight, so check it before
   changing pieces in that set.
 - **Two capes:** the STR Double Attack cape covers every weapon skill and TP outside Aminon. The
-  DEX Store TP cape is for Aminon TP only: the Ampulla gives 100% Double Attack, so a Double Attack
-  cape adds nothing there. In weapon skills with the Ampulla up, the guide's weapon skill damage cape
+  DEX Store TP cape is for Aminon TP, where the Ampulla gives 100% Double Attack so a Double Attack
+  cape adds nothing, and for the Acc TP sets, where its Accuracy +10 and DEX add about 32 accuracy. In weapon skills with the Ampulla up, the guide's weapon skill damage cape
   would add a little more, since weapon skill damage only boosts the first hit. On Tornado Kick, which
   applies the same fTP to every hit, that is under 2% of the weapon skill.
 - **Porter Moogle slips:** `OWNEDGEAR.md` does not include them. Check for older Anchorite, Hesychast's

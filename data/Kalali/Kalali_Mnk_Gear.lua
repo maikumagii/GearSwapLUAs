@@ -141,9 +141,12 @@ function init_gear_sets()
         legs = gear.af3_legs,
         feet = gear.af1_feet
     }
+    -- Store TP cape: about +32 accuracy over the DA cape (Acc +10, DEX +30), with the same
+    -- Kick Attacks +10 and PDT -10%. It also beats Null Shawl here: similar accuracy, plus kicks.
     sets.engaged.Acc = set_combine(sets.engaged, {
         ammo = "Aurgelmir Orb +1",
-        ring2 = gear.tvr_ring
+        ring2 = gear.tvr_ring,
+        back = gear.stp_back
     })
     sets.engaged.FullAcc = set_combine(sets.engaged.Acc, {
         neck = "Null Loop",
