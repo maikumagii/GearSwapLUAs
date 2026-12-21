@@ -361,6 +361,25 @@ function init_gear_sets()
     })
     sets.midcast['Enhancing Magic'].SIRD = set_combine(sets.midcast.FastRecast.SIRD, {})
 
+    -- Temper: Double Attack = floor((Enhancing skill - 300) / 10)% at 360+ skill, so every 10 skill is +1%.
+    -- Skill only counts at cast time. No .SIRD child, so it keeps the skill gear in combat too.
+    -- Pukulatmuj +1 (+11 skill) is left off for now so casting never swaps weapons.
+    sets.midcast.Temper = {
+        ammo = "Staunch Tathlum +1",
+        head = { name = "Carmine Mask +1", augments = { 'Accuracy+20', 'Mag. Acc.+12', '"Fast Cast"+4' } },
+        neck = "Hoxne Torque",
+        ear1 = "Andoaa Earring",
+        ear2 = "Mimir Earring",
+        body = "Adamantite Armor",
+        hands = { name = "Leyline Gloves", augments = { 'Accuracy+1', 'Mag. Acc.+5', '"Mag.Atk.Bns."+5', '"Fast Cast"+1' } },
+        ring1 = { name = "Stikini Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Stikini Ring +1", bag = "Wardrobe 2" },
+        back = gear.tank_back,
+        waist = "Olympus Sash",
+        legs = "Carmine Cuisses +1",
+        feet = { name = "Carmine Greaves +1", augments = { 'Accuracy+12', 'DEX+12', 'MND+20' } }
+    }
+
     -- No Phalanx+ gear owned (Taeon / Herculean Phalanx augments, Futhark Bandeau).
     sets.midcast['Phalanx'] = set_combine(sets.midcast['Enhancing Magic'], {})
     sets.midcast['Phalanx'].SIRD = set_combine(sets.midcast.FastRecast.SIRD, {})
