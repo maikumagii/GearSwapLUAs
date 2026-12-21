@@ -6,7 +6,7 @@
 -- Agwu's is used only for its base Fast Cast / SIRD, which need no RP.
 function character_user_job_setup()
     state.OffenseMode:options('Normal', 'Acc')
-    state.HybridMode:options('Tank', 'DTLite', 'Normal')
+    state.HybridMode:options('Tank', 'DTLite', 'Normal', 'Leveling')
     state.WeaponskillMode:options('Match', 'Normal', 'Acc')
     state.CastingMode:options('SIRD', 'Normal')
     state.PhysicalDefenseMode:options('PDT')
@@ -517,6 +517,30 @@ function init_gear_sets()
         feet = "Nyame Sollerets"
     }
     sets.engaged.Acc.Tank = sets.engaged.Tank
+
+    -- Leveling: full offense for fast kills on easy mobs (built around Lycurgos).
+    -- Pair with 'gs c toggle Capacity' for the Mecisto. Mantle and CP rings.
+    -- Swap the body to Sworn Platemail once RUN reaches Superior Level 5 (mastered).
+    sets.engaged.Leveling = {
+        ammo = "Coiste Bodhar",
+        head = { name = "Adhemar Bonnet +1", augments = { 'DEX+12', 'AGI+12', 'Accuracy+20' } },
+        neck = "Anu Torque",
+        ear1 = "Telos Earring",
+        ear2 = "Sherida Earring",
+        body = { name = "Adhemar Jacket +1", augments = { 'DEX+12', 'AGI+12', 'Accuracy+20' } },
+        hands = { name = "Adhemar Wrist. +1", augments = { 'DEX+12', 'AGI+12', 'Accuracy+20' } },
+        ring1 = "Niqmaddu Ring",
+        ring2 = "Epona's Ring",
+        back = "Null Shawl",
+        waist = "Windbuffet Belt +1",
+        legs = { name = "Samnuha Tights", augments = { 'STR+10', 'DEX+10', '"Dbl.Atk."+3', '"Triple Atk."+3' } },
+        feet = { name = "Herculean Boots", augments = { 'Attack+27', '"Triple Atk."+4', 'AGI+6', 'Accuracy+12' } }
+    }
+    sets.engaged.Acc.Leveling = set_combine(sets.engaged.Leveling, {
+        neck = "Null Loop",
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        legs = { name = "Herculean Trousers", augments = { 'Accuracy+29', '"Triple Atk."+4', 'AGI+5', 'Attack+11' } }
+    })
 
     --------------------------------------
     -- Custom buff sets
