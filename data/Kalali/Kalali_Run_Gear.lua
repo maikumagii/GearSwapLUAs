@@ -2,7 +2,8 @@
 -- against Windower/Resources resources_data/items.lua and item_descriptions.lua.
 -- No Runeist/Futhark/Erilaz pieces, Ogma's Mantles or tank great swords are owned yet:
 -- the empty aliases below are acquisition hooks, and the substitution aliases point at owned gear.
--- Sworn armor needs a Master Level 5 job; RUN mastery is not confirmed, so it is left out.
+-- Sworn armor needs Superior Level 5 (a mastered job, ML0); RUN is not there yet, so it is left out.
+-- Turms +1 needs Superior Level 3.
 -- Agwu's is used only for its base Fast Cast / SIRD, which need no RP.
 function character_user_job_setup()
     state.OffenseMode:options('Normal', 'Acc')
@@ -472,7 +473,7 @@ function init_gear_sets()
     sets.weapons.Loxotic = { main = "Loxotic Mace +1", sub = empty }
 
     -- Defense Sets
-    sets.defense.PDT = set_combine(sets.idle.Tank, {})
+    sets.defense.PDT = set_combine(sets.idle.Tank, { hands = "Turms Mittens +1", feet = "Turms Leggings +1" })
     sets.defense.MDT = set_combine(sets.idle.Tank, {
         neck = "Warder's Charm +1",
         ring1 = "Purity Ring",
@@ -520,6 +521,7 @@ function init_gear_sets()
     })
     sets.engaged.Acc.DTLite = set_combine(sets.engaged.DTLite, { ear2 = "Telos Earring" })
 
+    -- Turms: parry recovers 100 HP, Inquartata+5, Regen+11. DT is still 64% without the Nyame pieces.
     sets.engaged.Tank = {
         ammo = "Staunch Tathlum +1",
         head = "Nyame Helm",
@@ -527,13 +529,13 @@ function init_gear_sets()
         ear1 = "Odnowa Earring +1",
         ear2 = "Tuisto Earring",
         body = "Adamantite Armor",
-        hands = "Nyame Gauntlets",
+        hands = "Turms Mittens +1",
         ring1 = "Murky Ring",
         ring2 = { name = "Moonlight Ring", bag = "Wardrobe 2" },
         back = gear.tank_back,
         waist = "Ioskeha Belt +1",
         legs = "Nyame Flanchard",
-        feet = "Nyame Sollerets"
+        feet = "Turms Leggings +1"
     }
     sets.engaged.Acc.Tank = sets.engaged.Tank
 
@@ -566,7 +568,7 @@ function init_gear_sets()
     --------------------------------------
     sets.buff.Doom = { neck = "Nicander's Necklace", ring1 = "Purity Ring", waist = "Gishdubar Sash" }
     sets.buff.Sleep = {} -- Frenzy Sallet is not owned.
-    sets.buff.Battuta = {} -- Turms Mittens +1 are not owned.
+    sets.buff.Battuta = { hands = "Turms Mittens +1", feet = "Turms Leggings +1" }
     -- Evasionist's Cape: Embolden +12; stays even after an Ogma's replaces the Enmity back.
     sets.buff.Embolden = { back = { name = "Evasionist's Cape", augments = { 'Enmity+3', '"Embolden"+12', '"Dbl.Atk."+2' } } }
 end
