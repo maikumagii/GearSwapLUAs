@@ -327,7 +327,7 @@ Machine-oriented owned gear index for future GearSwap Lua work.
       {"name": "Mummu Jacket +2", "level": 99, "item_level": 119, "jobs": ["MNK", "THF", "RNG", "NIN", "COR", "DNC"], "used_in": []},
       {"name": "Nyame Mail", "augments": ["Path: B"], "level": 99, "item_level": 119, "jobs": "ALL", "used_in": ["Kalali_Brd_Gear", "Kalali_Bst_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Pld_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Run_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear", "Kalali_War_Gear"]},
       {"name": "Odyss. Chestplate", "level": 99, "item_level": 119, "jobs": ["WAR", "PLD", "DRK"], "used_in": []},
-      {"name": "Oshosi Vest +1", "level": 99, "item_level": 119, "jobs": ["RNG", "COR"], "used_in": []},
+      {"name": "Oshosi Vest +1", "level": 99, "item_level": 119, "jobs": ["RNG", "COR"], "used_in": ["Kalali_Cor_Gear"]},
       {"name": "Pantin Tobe", "level": 74, "jobs": ["PUP"], "used_in": []},
       {"name": "Passion Jacket", "level": 99, "item_level": 119, "jobs": ["MNK", "THF", "RNG", "NIN", "BLU", "COR", "PUP", "DNC", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Mnk_Gear", "Kalali_Pup_Gear", "Kalali_Run_Gear"]},
       {"name": "Peda. Gown +3", "augments": ["Enhances \"Enlightenment\" effect"], "level": 99, "item_level": 119, "jobs": ["SCH"], "used_in": ["Kalali_Sch_Gear"]},

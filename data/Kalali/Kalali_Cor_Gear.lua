@@ -249,21 +249,45 @@ function init_gear_sets()
 
     sets.precast.FC.Cure = set_combine(sets.precast.FC, { ear2 = "Mendi. Earring" })
 
+    -- Preshot: cap Snapshot at 70 (including 10 from job gifts), then add Rapid Shot.
+    -- Sel picks Flurry (+15) or Flurry2 (+30) from the last Flurry spell that landed.
+    -- NEED marks unowned upgrades, in priority order:
+    --   1. Chass. Tricorne +3: all sets, Rapid Shot +18 (+2 has 16, +1 has 14)
+    --   2. Carmine Fin. Ga. +1: all sets, Rapid Shot +11, Snapshot +8
+    --   3. Impulse Belt: no Flurry only, Snapshot +3; use only with the Carmine gloves
+    --   4. Pursuer's Gaiters (Path D): Flurry II only, Rapid Shot
+    -- Guide sets: ffxiah.com/item-sets/356857 (none), 356858 (Flurry I), 356859 (Flurry II)
+
+    -- No Flurry: 74 Snapshot
     sets.precast.RA = {
         ammo = gear.RAbullet,
-        head = gear.carmine_mask_d, -- Chass. Tricorne +1
+        head = gear.carmine_mask_d, -- NEED: Chass. Tricorne +3
         neck = gear.jse_neck,
-        body = gear.af1_body, -- Oshosi Vest +1 better
-        --hands = "Carmine Fin. Ga. +1",
+        body = "Oshosi Vest +1",
+        hands = gear.af2_hands, -- NEED: Carmine Fin. Ga. +1
         ring1 = "Crepuscular Ring",
         back = gear.snapshot_jse_back,
-        waist = "Yemaya Belt", -- Impulse Belt 3%
+        waist = "Yemaya Belt", -- NEED: Impulse Belt (with Carmine gloves)
         legs = "Adhemar Kecks +1",
         feet = "Meg. Jam. +2"
     }
 
-    sets.precast.RA.Flurry = set_combine(sets.precast.RA, { body = gear.af1_body })
-    sets.precast.RA.Flurry2 = set_combine(sets.precast.RA, { body = gear.af1_body })
+    -- Flurry I: 75 Snapshot, so use Laksamana's Rapid Shot over the vest.
+    sets.precast.RA.Flurry = set_combine(sets.precast.RA, {
+        -- head NEED: Chass. Tricorne +3
+        body = gear.af1_body,
+        -- hands NEED: Carmine Fin. Ga. +1
+        waist = "Yemaya Belt"
+    })
+
+    -- Flurry II: 90 Snapshot
+    sets.precast.RA.Flurry2 = set_combine(sets.precast.RA, {
+        -- head NEED: Chass. Tricorne +3
+        body = gear.af1_body,
+        -- hands NEED: Carmine Fin. Ga. +1
+        waist = "Yemaya Belt",
+        -- feet NEED: Pursuer's Gaiters (Path D)
+    })
 
 
     -- Weaponskill sets
