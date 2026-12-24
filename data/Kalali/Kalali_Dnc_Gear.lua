@@ -1,13 +1,20 @@
 -- Sets use OWNEDGEAR.md plus the newly acquired DNC pieces recorded below.
 -- Only recorded augments are selected. Empty JSE aliases are acquisition hooks.
+--
+-- Aminon / Sortie (TP denial, nobody auto-attacks):
+--   gs c aminon                 Regain sets (IdleMode and HybridMode Aminon) with accuracy WS sets, and back off again.
+--   gs c set HybridMode Aminon  Only the engaged Regain set.
+-- The rotation window shows while HybridMode is Aminon. Drag it with the mouse; set its starting
+-- place in aminon_window_pos. It follows your actions; correct it with:
+--   gs c rotation next | back | reset | opener | jumps | items | deal
 function character_user_job_setup()
     state.OffenseMode:options('Normal', 'SomeAcc', 'Acc', 'FullAcc', 'Fodder')
     state.WeaponskillMode:options('Match', 'Normal', 'SomeAcc', 'Acc', 'FullAcc', 'Fodder', 'HighBuff', 'Proc', 'HighBuffAcc')
-    state.HybridMode:options('Normal', 'PDT', 'MDT')
+    state.HybridMode:options('Normal', 'PDT', 'MDT', 'Aminon')
     state.PhysicalDefenseMode:options('PDT')
     state.MagicalDefenseMode:options('MDT')
     state.ResistDefenseMode:options('MEVA')
-    state.IdleMode:options('Normal', 'PDT', 'Refresh')
+    state.IdleMode:options('Normal', 'PDT', 'Refresh', 'Aminon')
     state.Weapons:options('DualPrimeTP', 'None', 'Tauret', 'RudraTPBonus', 'DualPrime')
     state.WeaponSets:options('Default')
     weapon_sets = { Default = { 'DualPrimeTP', 'None', 'Tauret', 'RudraTPBonus', 'DualPrime' } }
@@ -68,6 +75,7 @@ function character_user_job_setup()
     send_command('bind ^backspace input /ja "No Foot Rise" <me>')
     send_command('bind %~` gs c cycle SkillchainMode')
     select_default_macro_book()
+    update_aminon_window()
 end
 
 function init_gear_sets()
@@ -95,6 +103,28 @@ function init_gear_sets()
         ring2 = { name = "Stikini Ring +1", bag = "Wardrobe 2" }
     })
     sets.idle.Weak = set_combine(sets.idle.PDT, {})
+    -- Aminon, TP denial: nobody swings, so Regain replaces Store TP. Gleti's gives Regain +12 with
+    -- Magic Def. Bonus +67 and Magic Evasion +487; the medal adds Regain +2 for Bastok citizens.
+    -- The other slots are magic evasion, Magic Def. Bonus and DT.
+    -- ring1 becomes Roller's Ring (Regain +10) while a roll of 11 is up: see customize_aminon_regain.
+    -- Not owned: Turms Cap +1 (Regain +5, Gleti's Mask has +2).
+    sets.idle.Aminon = {
+        ammo = "Staunch Tathlum +1",
+        head = "Gleti's Mask",
+        neck = "Rep. Plat. Medal",
+        ear1 = "Eabani Earring",
+        ear2 = "Sanare Earring",
+        body = "Gleti's Cuirass",
+        hands = "Gleti's Gauntlets",
+        ring1 = "Moonlight Ring",
+        ring2 = "Murky Ring",
+        back = "Null Shawl",
+        waist = "Null Belt",
+        legs = "Gleti's Breeches",
+        feet = "Gleti's Boots"
+    }
+    sets.idle.Weak.Aminon = sets.idle.Aminon
+    sets.AminonRollerRing = { ring1 = "Roller's Ring" }
     sets.resting = set_combine(sets.idle.Refresh, {})
     sets.defense.PDT = set_combine(sets.idle.PDT, {})
     sets.defense.MDT = set_combine(sets.idle.PDT, { neck = "Warder's Charm +1" })
@@ -288,6 +318,12 @@ function init_gear_sets()
         body = "Passion Jacket"
     })
     sets.precast.JA.Provoke = sets.Enmity
+    -- /DRG. Jumps give the target no TP, so these are for Store TP and accuracy.
+    sets.precast.JA['Jump'] = set_combine(sets.engaged, {
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.precast.JA['High Jump'] = sets.precast.JA['Jump']
     sets.precast.JA['No Foot Rise'] = { body = gear.af2_body }
     sets.precast.JA.Trance = { head = gear.af2_head }
     sets.precast.Samba = { head = gear.af1_head, back = gear.jse_back }
@@ -334,6 +370,8 @@ function init_gear_sets()
             ring2 = "Moonlight Ring"
         })
         melee.MDT = set_combine(melee.PDT, { neck = "Warder's Charm +1", back = "Null Shawl" })
+        -- A drawn weapon counts as engaged at any distance, so the Regain set is needed here too.
+        melee.Aminon = sets.idle.Aminon
     end
     -- Build accuracy variants from each actual WS, preserving its damage-specific gear.
     for name, ws in pairs(sets.precast.WS) do
@@ -459,6 +497,196 @@ function user_job_post_precast(spell, spellMap, eventArgs)
         if replacements then equip(replacements[spell.english] or replacements) end
     else
         equip({ [slot] = 'Moonshade Earring' })
+    end
+end
+
+-- Roller's Ring only has Regain while a Phantom Roll of 11 is active. Until it is owned, or without
+-- an 11, the Aminon sets keep their own ring.
+local function customize_aminon_regain(set, mode)
+    if mode == 'Aminon' and rolled_eleven[1] and item_equippable("Roller's Ring") then
+        return set_combine(set, sets.AminonRollerRing)
+    end
+    return set
+end
+
+function user_job_customize_idle_set(idleSet)
+    return customize_aminon_regain(idleSet, state.IdleMode.value)
+end
+
+function user_job_customize_melee_set(meleeSet)
+    return customize_aminon_regain(meleeSet, state.HybridMode.value)
+end
+
+-- Aminon rotation window. The order is from the Sortie: Aminon Community Guide:
+-- https://forum.square-enix.com/ffxi/threads/63419-Sortie-Aminon-Community-Guide
+local aminon_window_pos = { x = 20, y = 300 }
+local aminon_window
+-- Each word is a step in aminon_actions. The window highlights the next step and follows what you use.
+local aminon_rotation = {
+    { key = 'opener', title = 'OPENER (again after Wild Card 6)', lines = {
+        { 'Box Step', 'Box Step', 'Climactic', 'Ruthless' },
+        { 'Reverse', 'Grand Pas', 'Rudra' },
+        { 'Reverse', 'Ruthless' },
+        { 'Trance', 'Rudra' },
+        { 'Reverse', 'Ruthless' },
+        { 'Reverse', 'Rudra' },
+    } },
+    { key = 'jumps', title = 'JUMPS', lines = {
+        { 'Super Jump', 'Jump', 'High Jump' },
+        { 'Climactic', 'No Foot Rise', 'Ruthless' },
+        { 'Reverse', 'Rudra' },
+    } },
+    { key = 'items', title = 'ITEMS', lines = {
+        { 'Icarus Wing', 'Ruthless' },
+        { 'Tincture', 'Rudra' },
+    } },
+    { key = 'deal', title = 'AFTER RANDOM DEAL', lines = {
+        { 'Box Step', 'Box Step', 'Climactic', 'Ruthless' },
+        { 'Reverse', 'Rudra' },
+        { 'Jump', 'High Jump', 'Ruthless' },
+        { 'No Foot Rise', 'Rudra' },
+    } },
+}
+local aminon_notes = { 'Stand at 5.2-5.3 yalms', 'Jump before Climactic' }
+local aminon_actions = {
+    ['Box Step'] = 'Box Step',
+    ['Climactic Flourish'] = 'Climactic',
+    ['Reverse Flourish'] = 'Reverse',
+    ['Grand Pas'] = 'Grand Pas',
+    ['Trance'] = 'Trance',
+    ['No Foot Rise'] = 'No Foot Rise',
+    ['Super Jump'] = 'Super Jump',
+    ['Jump'] = 'Jump',
+    ['High Jump'] = 'High Jump',
+    ['Icarus Wing'] = 'Icarus Wing',
+    ['Ruthless Stroke'] = 'Ruthless',
+    ["Rudra's Storm"] = 'Rudra',
+}
+local aminon_ws = { Ruthless = true, Rudra = true }
+
+-- Flat step list, and the first step of each section.
+local aminon_steps, aminon_section_start = {}, {}
+for _, section in ipairs(aminon_rotation) do
+    aminon_section_start[section.key] = #aminon_steps + 1
+    for _, line in ipairs(section.lines) do
+        for _, step in ipairs(line) do
+            aminon_steps[#aminon_steps + 1] = step
+        end
+    end
+end
+local aminon_step = 1
+
+local function aminon_window_text()
+    local lines, index = {}, 0
+    for _, section in ipairs(aminon_rotation) do
+        lines[#lines + 1] = '\\cs(255,192,0)' .. section.title .. '\\cr'
+        for _, line in ipairs(section.lines) do
+            local words = {}
+            for _, step in ipairs(line) do
+                index = index + 1
+                local color = index == aminon_step and '110,255,110' or index < aminon_step and '110,110,110' or '255,255,255'
+                local word = index == aminon_step and '[' .. step .. ']' or step
+                words[#words + 1] = '\\cs(' .. color .. ')' .. word .. '\\cr'
+            end
+            lines[#lines + 1] = '  ' .. table.concat(words, ' > ')
+        end
+    end
+    lines[#lines + 1] = '\\cs(255,192,0)REMEMBER\\cr'
+    for _, note in ipairs(aminon_notes) do
+        lines[#lines + 1] = '  ' .. note
+    end
+    return table.concat(lines, '\n')
+end
+
+local function set_aminon_step(index)
+    -- The Random Deal cycle repeats once the list runs out.
+    if index > #aminon_steps then index = aminon_section_start.deal end
+    aminon_step = math.max(index, 1)
+    if aminon_window then aminon_window:text(aminon_window_text()) end
+end
+
+local function advance_aminon_rotation(name)
+    local used = aminon_actions[name] or (name:find('^Frost.*Tincture') and 'Tincture')
+    if not used then return end
+
+    -- Either weapon skill completes a weapon skill step.
+    if aminon_ws[used] and aminon_ws[aminon_steps[aminon_step]] then
+        set_aminon_step(aminon_step + 1)
+        return
+    end
+    -- Allow up to two skipped steps. Anything further away is an off-rotation use, so stay put.
+    for index = aminon_step, math.min(aminon_step + 2, #aminon_steps) do
+        if aminon_steps[index] == used then
+            set_aminon_step(index + 1)
+            return
+        end
+    end
+end
+
+function user_job_aftercast(spell, spellMap, eventArgs)
+    if state.HybridMode.value == 'Aminon' and not spell.interrupted then
+        advance_aminon_rotation(spell.english)
+    end
+end
+
+-- Random Deal landing on you starts its cycle, unless the opener is still going.
+windower.raw_register_event('action', function(act)
+    if act.category ~= 6 or state.HybridMode.value ~= 'Aminon' or aminon_step < aminon_section_start.jumps then return end
+    local ability = res.job_abilities[act.param]
+    if not ability or ability.en ~= 'Random Deal' then return end
+    for _, target in pairs(act.targets) do
+        if target.id == player.id then
+            set_aminon_step(aminon_section_start.deal)
+            return
+        end
+    end
+end)
+
+-- gs c rotation next | back | reset | opener | jumps | items | deal
+function user_job_self_command(commandArgs, eventArgs)
+    if commandArgs[1] ~= 'rotation' then return end
+    eventArgs.handled = true
+    local where = commandArgs[2] or 'next'
+    if where == 'next' then
+        set_aminon_step(aminon_step + 1)
+    elseif where == 'back' then
+        set_aminon_step(aminon_step - 1)
+    elseif where == 'reset' then
+        set_aminon_step(1)
+    elseif aminon_section_start[where] then
+        set_aminon_step(aminon_section_start[where])
+    else
+        add_to_chat(123, 'Rotation: use next, back, reset, opener, jumps, items or deal.')
+    end
+end
+
+function update_aminon_window()
+    if state.HybridMode.value ~= 'Aminon' then
+        if aminon_window then aminon_window:hide() end
+        set_aminon_step(1)
+        return
+    end
+
+    if not aminon_window then
+        aminon_window = texts.new()
+        aminon_window:pos(aminon_window_pos.x, aminon_window_pos.y)
+        aminon_window:font('Arial')
+        aminon_window:size(11)
+        aminon_window:bg_alpha(160)
+        aminon_window:stroke_width(1)
+        aminon_window:text(aminon_window_text())
+    end
+    aminon_window:show()
+end
+
+function user_job_state_change(stateField, newValue, oldValue)
+    update_aminon_window()
+end
+
+function user_job_unload()
+    if aminon_window then
+        aminon_window:destroy()
+        aminon_window = nil
     end
 end
 
