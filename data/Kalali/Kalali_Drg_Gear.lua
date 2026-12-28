@@ -232,37 +232,59 @@ function init_gear_sets()
         back = gear.jse_back,
         waist = "Incarnation Sash"
     }
-    -- Match each offense mode to a complete defensive overlay.
-    for _, mode in ipairs({ 'Normal', 'SomeAcc', 'Acc', 'FullAcc', 'Fodder' }) do
-        local melee = mode == 'Normal' and sets.engaged or sets.engaged[mode]
-        melee.PDT = set_combine(melee, {
-            head = "Nyame Helm",
-            body = "Nyame Mail",
-            hands = "Nyame Gauntlets",
-            legs = "Nyame Flanchard",
-            feet = "Nyame Sollerets",
-            ammo = "Staunch Tathlum +1",
-            neck = "Null Loop",
-            ear1 = "Alabaster Earring",
-            ring1 = "Murky Ring",
-            ring2 = "Moonlight Ring"
-        })
-        melee.MDT = set_combine(melee.PDT, { neck = "Warder's Charm +1", back = "Null Shawl" })
-    end
-    -- Build accuracy variants from each actual WS, preserving its damage-specific gear.
-    for name, ws in pairs(sets.precast.WS) do
-        if type(ws) == 'table' and ws.body and name ~= 'SomeAcc' and name ~= 'Acc'
-            and name ~= 'FullAcc' and name ~= 'Fodder' and name ~= 'Proc' then
-            local base = {}
-            for _, slot in ipairs({ 'main', 'sub', 'range', 'ammo', 'head', 'body', 'hands', 'legs', 'feet', 'neck', 'waist', 'back', 'ear1', 'ear2', 'ring1', 'ring2' }) do
-                base[slot] = ws[slot]
-            end
-            ws.SomeAcc = set_combine(base, { neck = "Null Loop" })
-            ws.Acc = set_combine(ws.SomeAcc, {})
-            ws.FullAcc = set_combine(ws.Acc, { ear2 = base.ear1 == "Telos Earring" and base.ear2 or "Telos Earring" })
-            ws.Fodder = set_combine(base, {})
-        end
-    end
+    -- Engaged sets for HybridMode PDT and MDT.
+    sets.engaged.PDT = {
+        ammo = "Staunch Tathlum +1",
+        head = "Nyame Helm",
+        neck = "Null Loop",
+        ear1 = "Alabaster Earring",
+        ear2 = gear.jse_ear2,
+        body = "Nyame Mail",
+        hands = "Nyame Gauntlets",
+        ring1 = "Murky Ring",
+        ring2 = "Moonlight Ring",
+        back = "Null Shawl",
+        waist = "Ioskeha Belt +1",
+        legs = "Nyame Flanchard",
+        feet = "Nyame Sollerets"
+    }
+    sets.engaged.MDT = set_combine(sets.engaged.PDT, { neck = "Warder's Charm +1" })
+
+    -- Every OffenseMode uses the same two sets.
+    sets.engaged.SomeAcc.PDT = sets.engaged.PDT
+    sets.engaged.SomeAcc.MDT = sets.engaged.MDT
+
+    sets.engaged.Acc.PDT = sets.engaged.PDT
+    sets.engaged.Acc.MDT = sets.engaged.MDT
+
+    sets.engaged.FullAcc.PDT = sets.engaged.PDT
+    sets.engaged.FullAcc.MDT = sets.engaged.MDT
+
+    sets.engaged.Fodder.PDT = sets.engaged.PDT
+    sets.engaged.Fodder.MDT = sets.engaged.MDT
+
+    -- Accuracy versions of each weaponskill. Each one starts from the set above it and lists only
+    -- what changes. Fodder is not listed: it uses the normal weaponskill set.
+    sets.precast.WS['Impulse Drive'].SomeAcc = set_combine(sets.precast.WS['Impulse Drive'], { neck = "Null Loop" })
+    sets.precast.WS['Impulse Drive'].Acc = set_combine(sets.precast.WS['Impulse Drive'].SomeAcc, {})
+    sets.precast.WS['Impulse Drive'].FullAcc = set_combine(sets.precast.WS['Impulse Drive'].Acc, { ear2 = "Telos Earring" })
+
+    sets.precast.WS['Stardiver'].SomeAcc = set_combine(sets.precast.WS['Stardiver'], { neck = "Null Loop" })
+    sets.precast.WS['Stardiver'].Acc = set_combine(sets.precast.WS['Stardiver'].SomeAcc, {})
+    sets.precast.WS['Stardiver'].FullAcc = set_combine(sets.precast.WS['Stardiver'].Acc, { ear2 = "Telos Earring" })
+
+    sets.precast.WS['Drakesbane'].SomeAcc = set_combine(sets.precast.WS['Drakesbane'], { neck = "Null Loop" })
+    sets.precast.WS['Drakesbane'].Acc = set_combine(sets.precast.WS['Drakesbane'].SomeAcc, {})
+    sets.precast.WS['Drakesbane'].FullAcc = set_combine(sets.precast.WS['Drakesbane'].Acc, { ear2 = "Telos Earring" })
+
+    sets.precast.WS['Sonic Thrust'].SomeAcc = set_combine(sets.precast.WS['Sonic Thrust'], { neck = "Null Loop" })
+    sets.precast.WS['Sonic Thrust'].Acc = set_combine(sets.precast.WS['Sonic Thrust'].SomeAcc, {})
+    sets.precast.WS['Sonic Thrust'].FullAcc = set_combine(sets.precast.WS['Sonic Thrust'].Acc, { ear2 = "Telos Earring" })
+
+    sets.precast.WS['Savage Blade'].SomeAcc = set_combine(sets.precast.WS['Savage Blade'], { neck = "Null Loop" })
+    sets.precast.WS['Savage Blade'].Acc = set_combine(sets.precast.WS['Savage Blade'].SomeAcc, {})
+    sets.precast.WS['Savage Blade'].FullAcc = set_combine(sets.precast.WS['Savage Blade'].Acc, { ear2 = "Telos Earring" })
+
     -- HighBuff: attack-capped physical WS; preserve WS stats, WSD and TP bonus.
     sets.precast.WS.HighBuff = set_combine(sets.precast.WS, {
         ammo = "Crepuscular Pebble",

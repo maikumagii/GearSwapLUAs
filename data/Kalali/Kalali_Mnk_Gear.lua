@@ -416,19 +416,61 @@ function init_gear_sets()
         feet = "Nyame Sollerets"
     }
 
-    local melee_ws = { 'Raging Fists', 'Howling Fist', 'Dragon Kick', 'Tornado Kick', 'Spinning Attack',
-        'Asuran Fists', 'Shijin Spiral', 'Victory Smite', "Ascetic's Fury", 'Retribution' }
-    for _, ws in ipairs(melee_ws) do
-        sets.precast.WS[ws].Acc = set_combine(sets.precast.WS[ws], sets.precast.WSAcc)
-        sets.precast.WS[ws].FullAcc = set_combine(sets.precast.WS[ws], sets.precast.WSFullAcc)
-    end
-
     sets.precast.WS.HighBuff = set_combine(sets.precast.WS, sets.precast.WSHighBuff)
     sets.precast.WS.HighBuffAcc = set_combine(sets.precast.WS.HighBuff, { neck = "Null Loop", ear2 = gear.jse_ear2 })
-    for _, ws in ipairs(melee_ws) do
-        sets.precast.WS[ws].HighBuff = set_combine(sets.precast.WS[ws], sets.precast.WSHighBuff)
-        sets.precast.WS[ws].HighBuffAcc = set_combine(sets.precast.WS[ws].HighBuff, { neck = "Null Loop", ear2 = gear.jse_ear2 })
-    end
+
+    -- Accuracy and HighBuff versions of each weaponskill. The gear they add is listed above in
+    -- sets.precast.WSAcc, sets.precast.WSFullAcc and sets.precast.WSHighBuff.
+    sets.precast.WS['Raging Fists'].Acc = set_combine(sets.precast.WS['Raging Fists'], sets.precast.WSAcc)
+    sets.precast.WS['Raging Fists'].FullAcc = set_combine(sets.precast.WS['Raging Fists'], sets.precast.WSFullAcc)
+    sets.precast.WS['Raging Fists'].HighBuff = set_combine(sets.precast.WS['Raging Fists'], sets.precast.WSHighBuff)
+    sets.precast.WS['Raging Fists'].HighBuffAcc = set_combine(sets.precast.WS['Raging Fists'].HighBuff, { neck = "Null Loop", ear2 = gear.jse_ear2 })
+
+    sets.precast.WS['Howling Fist'].Acc = set_combine(sets.precast.WS['Howling Fist'], sets.precast.WSAcc)
+    sets.precast.WS['Howling Fist'].FullAcc = set_combine(sets.precast.WS['Howling Fist'], sets.precast.WSFullAcc)
+    sets.precast.WS['Howling Fist'].HighBuff = set_combine(sets.precast.WS['Howling Fist'], sets.precast.WSHighBuff)
+    sets.precast.WS['Howling Fist'].HighBuffAcc = set_combine(sets.precast.WS['Howling Fist'].HighBuff, { neck = "Null Loop", ear2 = gear.jse_ear2 })
+
+    sets.precast.WS['Dragon Kick'].Acc = set_combine(sets.precast.WS['Dragon Kick'], sets.precast.WSAcc)
+    sets.precast.WS['Dragon Kick'].FullAcc = set_combine(sets.precast.WS['Dragon Kick'], sets.precast.WSFullAcc)
+    sets.precast.WS['Dragon Kick'].HighBuff = set_combine(sets.precast.WS['Dragon Kick'], sets.precast.WSHighBuff)
+    sets.precast.WS['Dragon Kick'].HighBuffAcc = set_combine(sets.precast.WS['Dragon Kick'].HighBuff, { neck = "Null Loop", ear2 = gear.jse_ear2 })
+
+    sets.precast.WS['Tornado Kick'].Acc = set_combine(sets.precast.WS['Tornado Kick'], sets.precast.WSAcc)
+    sets.precast.WS['Tornado Kick'].FullAcc = set_combine(sets.precast.WS['Tornado Kick'], sets.precast.WSFullAcc)
+    sets.precast.WS['Tornado Kick'].HighBuff = set_combine(sets.precast.WS['Tornado Kick'], sets.precast.WSHighBuff)
+    sets.precast.WS['Tornado Kick'].HighBuffAcc = set_combine(sets.precast.WS['Tornado Kick'].HighBuff, { neck = "Null Loop", ear2 = gear.jse_ear2 })
+
+    sets.precast.WS['Spinning Attack'].Acc = set_combine(sets.precast.WS['Spinning Attack'], sets.precast.WSAcc)
+    sets.precast.WS['Spinning Attack'].FullAcc = set_combine(sets.precast.WS['Spinning Attack'], sets.precast.WSFullAcc)
+    sets.precast.WS['Spinning Attack'].HighBuff = set_combine(sets.precast.WS['Spinning Attack'], sets.precast.WSHighBuff)
+    sets.precast.WS['Spinning Attack'].HighBuffAcc = set_combine(sets.precast.WS['Spinning Attack'].HighBuff, { neck = "Null Loop", ear2 = gear.jse_ear2 })
+
+    sets.precast.WS['Asuran Fists'].Acc = set_combine(sets.precast.WS['Asuran Fists'], sets.precast.WSAcc)
+    sets.precast.WS['Asuran Fists'].FullAcc = set_combine(sets.precast.WS['Asuran Fists'], sets.precast.WSFullAcc)
+    sets.precast.WS['Asuran Fists'].HighBuff = set_combine(sets.precast.WS['Asuran Fists'], sets.precast.WSHighBuff)
+    sets.precast.WS['Asuran Fists'].HighBuffAcc = set_combine(sets.precast.WS['Asuran Fists'].HighBuff, { neck = "Null Loop", ear2 = gear.jse_ear2 })
+
+    sets.precast.WS['Shijin Spiral'].Acc = set_combine(sets.precast.WS['Shijin Spiral'], sets.precast.WSAcc)
+    sets.precast.WS['Shijin Spiral'].FullAcc = set_combine(sets.precast.WS['Shijin Spiral'], sets.precast.WSFullAcc)
+    sets.precast.WS['Shijin Spiral'].HighBuff = set_combine(sets.precast.WS['Shijin Spiral'], sets.precast.WSHighBuff)
+    sets.precast.WS['Shijin Spiral'].HighBuffAcc = set_combine(sets.precast.WS['Shijin Spiral'].HighBuff, { neck = "Null Loop", ear2 = gear.jse_ear2 })
+
+    sets.precast.WS['Victory Smite'].Acc = set_combine(sets.precast.WS['Victory Smite'], sets.precast.WSAcc)
+    sets.precast.WS['Victory Smite'].FullAcc = set_combine(sets.precast.WS['Victory Smite'], sets.precast.WSFullAcc)
+    sets.precast.WS['Victory Smite'].HighBuff = set_combine(sets.precast.WS['Victory Smite'], sets.precast.WSHighBuff)
+    sets.precast.WS['Victory Smite'].HighBuffAcc = set_combine(sets.precast.WS['Victory Smite'].HighBuff, { neck = "Null Loop", ear2 = gear.jse_ear2 })
+
+    sets.precast.WS["Ascetic's Fury"].Acc = set_combine(sets.precast.WS["Ascetic's Fury"], sets.precast.WSAcc)
+    sets.precast.WS["Ascetic's Fury"].FullAcc = set_combine(sets.precast.WS["Ascetic's Fury"], sets.precast.WSFullAcc)
+    sets.precast.WS["Ascetic's Fury"].HighBuff = set_combine(sets.precast.WS["Ascetic's Fury"], sets.precast.WSHighBuff)
+    sets.precast.WS["Ascetic's Fury"].HighBuffAcc = set_combine(sets.precast.WS["Ascetic's Fury"].HighBuff, { neck = "Null Loop", ear2 = gear.jse_ear2 })
+
+    sets.precast.WS['Retribution'].Acc = set_combine(sets.precast.WS['Retribution'], sets.precast.WSAcc)
+    sets.precast.WS['Retribution'].FullAcc = set_combine(sets.precast.WS['Retribution'], sets.precast.WSFullAcc)
+    sets.precast.WS['Retribution'].HighBuff = set_combine(sets.precast.WS['Retribution'], sets.precast.WSHighBuff)
+    sets.precast.WS['Retribution'].HighBuffAcc = set_combine(sets.precast.WS['Retribution'].HighBuff, { neck = "Null Loop", ear2 = gear.jse_ear2 })
+
     -- Asuran Fists: multi-attack is wasted at 8 hits, so the body is free for Physical damage limit +6%.
     sets.precast.WS['Asuran Fists'].HighBuff.body = "Malignance Tabard"
     sets.precast.WS['Asuran Fists'].HighBuffAcc.body = "Malignance Tabard"

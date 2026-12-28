@@ -236,7 +236,6 @@ function init_gear_sets()
     -- Ruthless Stroke: favor WSD for the high-fTP first hit, with DEX / AGI stats.
     -- Horos +4 beats R20 Nyame legs here: AGI 30 vs 34 is only -1 WSC at 25% AGI,
     -- against +3 WSD, +10 accuracy and +19 attack.
-    -- Existing accuracy-variant generation below also covers this set.
     sets.precast.WS['Ruthless Stroke'] = set_combine(sets.precast.WS, {
         legs = gear.af2_legs,
         ring2 = "Ilabrat Ring"
@@ -352,44 +351,75 @@ function init_gear_sets()
         ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" },
         waist = "Null Belt"
     }
-    -- Match each offense mode to a complete defensive overlay.
-    for _, mode in ipairs({ 'Normal', 'SomeAcc', 'Acc', 'FullAcc', 'Fodder' }) do
-        local melee = mode == 'Normal' and sets.engaged or sets.engaged[mode]
-        -- Maculele Bangles/Toe Shoes +3 (-11/-10% DT) replace Malignance Gloves/Boots
-        -- (-5/-4%): +12% DT for -9 STP; the Chapeau stays for its -6% DT.
-        melee.PDT = set_combine(melee, {
-            head = "Malignance Chapeau",
-            body = "Malignance Tabard",
-            hands = gear.af3_hands,
-            legs = "Malignance Tights",
-            feet = gear.af3_feet,
-            ammo = "Staunch Tathlum +1",
-            neck = "Null Loop",
-            ear1 = "Alabaster Earring",
-            ring1 = "Murky Ring",
-            ring2 = "Moonlight Ring"
-        })
-        melee.MDT = set_combine(melee.PDT, { neck = "Warder's Charm +1", back = "Null Shawl" })
-        -- A drawn weapon counts as engaged at any distance, so the Regain set is needed here too.
-        melee.Aminon = sets.idle.Aminon
-    end
-    -- Build accuracy variants from each actual WS, preserving its damage-specific gear.
-    for name, ws in pairs(sets.precast.WS) do
-        if type(ws) == 'table' and ws.body and name ~= 'SomeAcc' and name ~= 'Acc'
-            and name ~= 'FullAcc' and name ~= 'Fodder' and name ~= 'Proc' then
-            local base = {}
-            for _, slot in ipairs({ 'main', 'sub', 'range', 'ammo', 'head', 'body', 'hands', 'legs', 'feet', 'neck', 'waist', 'back', 'ear1', 'ear2', 'ring1', 'ring2' }) do
-                base[slot] = ws[slot]
-            end
-            ws.SomeAcc = set_combine(base, { neck = "Null Loop" })
-            ws.Acc = set_combine(ws.SomeAcc, {})
-            ws.FullAcc = set_combine(ws.Acc, { ear2 = base.ear1 == "Telos Earring" and base.ear2 or "Telos Earring" })
-            ws.Fodder = set_combine(base, {})
-        end
-    end
-    sets.precast.WS['Aeolian Edge'].FullAcc = set_combine(sets.precast.WS['Aeolian Edge'].Acc, {
-        ear2 = "Enchntr. Earring +1"
-    })
+    -- Engaged sets for HybridMode PDT, MDT and Aminon.
+    -- Maculele Bangles/Toe Shoes +3 (-11/-10% DT) replace Malignance Gloves/Boots
+    -- (-5/-4%): +12% DT for -9 STP; the Chapeau stays for its -6% DT.
+    sets.engaged.PDT = {
+        ammo = "Staunch Tathlum +1",
+        head = "Malignance Chapeau",
+        neck = "Null Loop",
+        ear1 = "Alabaster Earring",
+        ear2 = "Sherida Earring",
+        body = "Malignance Tabard",
+        hands = gear.af3_hands,
+        ring1 = "Murky Ring",
+        ring2 = "Moonlight Ring",
+        back = "Null Shawl",
+        waist = "Sailfi Belt +1",
+        legs = "Malignance Tights",
+        feet = gear.af3_feet
+    }
+    sets.engaged.MDT = set_combine(sets.engaged.PDT, { neck = "Warder's Charm +1" })
+    -- A drawn weapon counts as engaged, so the Regain set is needed here too.
+    sets.engaged.Aminon = sets.idle.Aminon
+
+    -- Every OffenseMode uses the same three sets.
+    sets.engaged.SomeAcc.PDT = sets.engaged.PDT
+    sets.engaged.SomeAcc.MDT = sets.engaged.MDT
+    sets.engaged.SomeAcc.Aminon = sets.engaged.Aminon
+
+    sets.engaged.Acc.PDT = sets.engaged.PDT
+    sets.engaged.Acc.MDT = sets.engaged.MDT
+    sets.engaged.Acc.Aminon = sets.engaged.Aminon
+
+    sets.engaged.FullAcc.PDT = sets.engaged.PDT
+    sets.engaged.FullAcc.MDT = sets.engaged.MDT
+    sets.engaged.FullAcc.Aminon = sets.engaged.Aminon
+
+    sets.engaged.Fodder.PDT = sets.engaged.PDT
+    sets.engaged.Fodder.MDT = sets.engaged.MDT
+    sets.engaged.Fodder.Aminon = sets.engaged.Aminon
+
+    -- Accuracy versions of each weaponskill. Each one starts from the set above it and lists only
+    -- what changes. Fodder is not listed: it uses the normal weaponskill set.
+    sets.precast.WS['Ruthless Stroke'].SomeAcc = set_combine(sets.precast.WS['Ruthless Stroke'], { neck = "Null Loop" })
+    sets.precast.WS['Ruthless Stroke'].Acc = set_combine(sets.precast.WS['Ruthless Stroke'].SomeAcc, {})
+    sets.precast.WS['Ruthless Stroke'].FullAcc = set_combine(sets.precast.WS['Ruthless Stroke'].Acc, { ear2 = "Telos Earring" })
+
+    sets.precast.WS["Rudra's Storm"].SomeAcc = set_combine(sets.precast.WS["Rudra's Storm"], { neck = "Null Loop" })
+    sets.precast.WS["Rudra's Storm"].Acc = set_combine(sets.precast.WS["Rudra's Storm"].SomeAcc, {})
+    sets.precast.WS["Rudra's Storm"].FullAcc = set_combine(sets.precast.WS["Rudra's Storm"].Acc, { ear2 = "Telos Earring" })
+
+    sets.precast.WS['Shark Bite'].SomeAcc = set_combine(sets.precast.WS['Shark Bite'], { neck = "Null Loop" })
+    sets.precast.WS['Shark Bite'].Acc = set_combine(sets.precast.WS['Shark Bite'].SomeAcc, {})
+    sets.precast.WS['Shark Bite'].FullAcc = set_combine(sets.precast.WS['Shark Bite'].Acc, { ear2 = "Telos Earring" })
+
+    sets.precast.WS['Evisceration'].SomeAcc = set_combine(sets.precast.WS['Evisceration'], { neck = "Null Loop" })
+    sets.precast.WS['Evisceration'].Acc = set_combine(sets.precast.WS['Evisceration'].SomeAcc, {})
+    sets.precast.WS['Evisceration'].FullAcc = set_combine(sets.precast.WS['Evisceration'].Acc, { ear2 = "Telos Earring" })
+
+    sets.precast.WS['Pyrrhic Kleos'].SomeAcc = set_combine(sets.precast.WS['Pyrrhic Kleos'], { neck = "Null Loop" })
+    sets.precast.WS['Pyrrhic Kleos'].Acc = set_combine(sets.precast.WS['Pyrrhic Kleos'].SomeAcc, {})
+    sets.precast.WS['Pyrrhic Kleos'].FullAcc = set_combine(sets.precast.WS['Pyrrhic Kleos'].Acc, { ear2 = "Telos Earring" })
+
+    sets.precast.WS['Dancing Edge'].SomeAcc = set_combine(sets.precast.WS['Dancing Edge'], { neck = "Null Loop" })
+    sets.precast.WS['Dancing Edge'].Acc = set_combine(sets.precast.WS['Dancing Edge'].SomeAcc, {})
+    sets.precast.WS['Dancing Edge'].FullAcc = set_combine(sets.precast.WS['Dancing Edge'].Acc, { ear2 = "Telos Earring" })
+
+    sets.precast.WS['Aeolian Edge'].SomeAcc = set_combine(sets.precast.WS['Aeolian Edge'], { neck = "Null Loop" })
+    sets.precast.WS['Aeolian Edge'].Acc = set_combine(sets.precast.WS['Aeolian Edge'].SomeAcc, {})
+    sets.precast.WS['Aeolian Edge'].FullAcc = set_combine(sets.precast.WS['Aeolian Edge'].Acc, { ear2 = "Enchntr. Earring +1" })
+
     -- HighBuff: attack-capped physical WS; preserve WS stats, WSD and TP bonus.
     sets.precast.WS.HighBuff = set_combine(sets.precast.WS, {
         ammo = "Crepuscular Pebble",
