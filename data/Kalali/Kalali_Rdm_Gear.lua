@@ -384,7 +384,7 @@ function init_gear_sets()
         body = "Malignance Tabard",
         hands = "Malignance Gloves",
         ring1 = "Ilabrat Ring",
-        ring2 = "Epona's Ring",
+        ring2 = "Ephramad's Ring",
         back = gear.str_wsd_jse_back,
         waist = "Fotia Belt",
         legs = "Nyame Flanchard",
