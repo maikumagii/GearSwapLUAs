@@ -654,7 +654,7 @@ function init_gear_sets()
         body = gear.af3_body,
         hands = gear.af3_hands,
         ring1 = "Niqmaddu Ring",
-        ring2 = "Epona's Ring",
+        ring2 = "Gere Ring",
         back = gear.visucius_master_tp_back,
         waist = "Sailfi Belt +1",
         legs = gear.af3_legs,
