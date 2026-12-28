@@ -50,7 +50,6 @@ function character_user_job_setup()
     gear.af3_feet = nil -- "Bhikku Gaiters +3": Footwork +16%. Shukuyu Sune-Ate (+15%) covers it.
 
     -- List of gear I want, could be BiS. When I get the item, can replace it here.
-    gear.gere_ring = "Epona's Ring" -- "Gere Ring"
     -- Two capes, by choice. See "Extra capes" in AMINON_MNK_GEAR.md for where more would add damage.
     -- Double Attack: everyday TP (no Ampulla) and every weapon skill.
     gear.da_back = { name = "Segomo's Mantle", augments = { 'STR+20', 'Accuracy+20 Attack+20', 'STR+10', '"Dbl.Atk."+10', 'Phys. dmg. taken-10%', } }
@@ -135,7 +134,7 @@ function init_gear_sets()
         body = "Mpaca's Doublet",
         hands = "Malignance Gloves",
         ring1 = "Niqmaddu Ring",
-        ring2 = gear.gere_ring,
+        ring2 = "Gere Ring",
         back = gear.da_back,
         waist = "Moonbow Belt +1",
         legs = gear.af3_legs,
@@ -174,7 +173,7 @@ function init_gear_sets()
         body = gear.af3_body,
         hands = "Malignance Gloves",
         ring1 = "Niqmaddu Ring",
-        ring2 = gear.gere_ring,
+        ring2 = "Gere Ring",
         back = gear.stp_back,
         waist = "Moonbow Belt +1",
         legs = gear.af3_legs,
@@ -312,7 +311,7 @@ function init_gear_sets()
         body = "Ken. Samue +1",
         hands = gear.af3_hands,
         ring1 = "Niqmaddu Ring",
-        ring2 = gear.gere_ring,
+        ring2 = "Gere Ring",
         back = gear.da_back,
         waist = "Moonbow Belt +1",
         legs = "Mpaca's Hose",

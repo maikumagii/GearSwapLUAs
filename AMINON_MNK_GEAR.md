@@ -14,7 +14,7 @@ Items marked † are not in the guide's MNK sets.
 | [x] | 4 | Bhikku Hose +3 | TP | Sortie |
 | [x] | 5 | Bhikku Cyclas +3 | TP | Sortie |
 | [x] | 6 | Anchorite Gaiters +4 | TP, and kick WS under Footwork | Omen to +3, Limbus for +4 |
-| [ ] | 7 | Gere Ring | TP | A Stygian Pact II |
+| [x] | 7 | Gere Ring | TP | A Stygian Pact II |
 | [x] | 8 | Segomo's Mantle: DEX, Store TP | Aminon TP | Ambuscade |
 | [x] | 9 | Mpaca's Cap | WS | Odyssey (Arebati) |
 | [x] | 10 | Mpaca's Hose and Ken. Samue +1 | WS | Odyssey (Arebati) / crafted |

@@ -12,7 +12,7 @@ Machine-oriented owned gear index for future GearSwap Lua work.
   "used_in_policy": "Active files under data/Kalali and data/User that name the item (comments ignored). It matches by name only, not by augments.",
   "slot_policy": "Weapons that fit main and sub are listed under main.",
   "slot_order": ["main", "sub", "range", "ammo", "head", "body", "hands", "legs", "feet", "neck", "waist", "back", "ear", "ring"],
-  "total_items": 769,
+  "total_items": 770,
   "slots": {
     "main": [
       {"name": "Achiuchikapu", "level": 99, "item_level": 119, "jobs": ["NIN"], "used_in": []},
@@ -775,10 +775,11 @@ Machine-oriented owned gear index for future GearSwap Lua work.
       {"name": "Endorsement Ring", "level": 99, "jobs": "ALL", "used_in": []},
       {"name": "Epaminondas's Ring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Blu_Gear", "Kalali_Brd_Gear", "Kalali_Bst_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Mnk_Gear", "Kalali_Rdm_Gear", "Kalali_Run_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
       {"name": "Ephramad's Ring", "level": 99, "jobs": "ALL", "used_in": ["Kalali-Items", "Kalali_Brd_Gear", "Kalali_Bst_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Pup_Gear", "Kalali_Run_Gear"]},
-      {"name": "Epona's Ring", "level": 89, "jobs": ["MNK", "THF", "BST", "RNG", "NIN", "BLU", "COR", "PUP", "DNC", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Bst_Gear", "Kalali_Dnc_Gear", "Kalali_Mnk_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Run_Gear"]},
+      {"name": "Epona's Ring", "level": 89, "jobs": ["MNK", "THF", "BST", "RNG", "NIN", "BLU", "COR", "PUP", "DNC", "RUN"], "used_in": ["Kalali_Blu_Gear", "Kalali_Bst_Gear", "Kalali_Dnc_Gear", "Kalali_Pup_Gear", "Kalali_Rdm_Gear", "Kalali_Run_Gear"]},
       {"name": "Evanescence Ring", "level": 99, "jobs": "ALL", "used_in": ["Kalali_Drk_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Run_Gear", "Kalali_Sch_Gear"]},
       {"name": "Freke Ring", "level": 99, "jobs": ["WHM", "BLM", "RDM", "SMN", "SCH", "GEO"], "used_in": ["Kalali_Blu_Gear", "Kalali_Geo_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear", "Kalali_Smn_Gear"]},
       {"name": "Gelatinous Ring +1", "augments": ["Path: A"], "level": 99, "jobs": "ALL", "used_in": ["Kalali_Pld_Gear", "Kalali_Run_Gear"]},
+      {"name": "Gere Ring", "level": 99, "jobs": ["MNK", "THF", "BST", "NIN", "PUP", "DNC"], "used_in": ["Kalali_Dnc_Gear", "Kalali_Mnk_Gear", "Kalali_Thf_Gear"]},
       {"name": "Haoma's Ring", "level": 96, "jobs": "ALL", "used_in": ["Kalali_Brd_Gear", "Kalali_Bst_Gear", "Kalali_Rdm_Gear", "Kalali_Sch_Gear"]},
       {"name": "Hoxne Ring", "level": 99, "jobs": "ALL", "used_in": ["Kalali-Items", "Kalali_Bst_Gear", "Kalali_Dnc_Gear", "Kalali_Drg_Gear", "Kalali_Drk_Gear", "Kalali_Run_Gear"]},
       {"name": "Ilabrat Ring", "level": 99, "jobs": ["MNK", "WHM", "RDM", "THF", "BST", "BRD", "RNG", "SAM", "NIN", "BLU", "COR", "DNC", "RUN"], "used_in": ["Kalali_Brd_Gear", "Kalali_Cor_Gear", "Kalali_Dnc_Gear", "Kalali_Rdm_Gear"]},

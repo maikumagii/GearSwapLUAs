@@ -210,7 +210,7 @@ function init_gear_sets()
         ear2 = "Sherida Earring",
         body = "Malignance Tabard",
         hands = "Malignance Gloves",
-        ring1 = "Ilabrat Ring",
+        ring1 = "Gere Ring",
         ring2 = "Epona's Ring",
         back = "Null Shawl",
         waist = "Sailfi Belt +1",
@@ -229,7 +229,8 @@ function init_gear_sets()
         waist = "Reiki Yotai"
     }
     sets.engaged.SomeAcc = set_combine(sets.engaged, {})
-    sets.engaged.Acc = set_combine(sets.engaged, {})
+    -- Ilabrat Ring's DEX adds accuracy. Steps use this set too.
+    sets.engaged.Acc = set_combine(sets.engaged, { ring1 = "Ilabrat Ring" })
     sets.engaged.FullAcc = set_combine(sets.engaged.Acc, { ammo = "Staunch Tathlum +1" })
     sets.engaged.Fodder = set_combine(sets.engaged, {})
 
@@ -260,12 +261,14 @@ function init_gear_sets()
         body = "Gleti's Cuirass",
         hands = "Gleti's Gauntlets",
         ring1 = "Ilabrat Ring",
-        ring2 = "Epona's Ring",
+        ring2 = "Gere Ring",
         waist = "Fotia Belt",
         legs = "Gleti's Breeches"
     })
     -- Pyrrhic Kleos: Gleti's Gauntlets for the guide's Maxixi Bangles +4.
     sets.precast.WS['Pyrrhic Kleos'] = set_combine(sets.precast.WS['Evisceration'], {
+        ring1 = "Gere Ring",
+        ring2 = "Epona's Ring",
         legs = "Nyame Flanchard"
     })
     sets.precast.WS['Dancing Edge'] = set_combine(sets.precast.WS['Pyrrhic Kleos'], {})

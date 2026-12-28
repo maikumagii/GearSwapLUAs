@@ -175,9 +175,8 @@ function init_gear_sets()
 	-- Without capped haste, layer Suppa / DWEarrings / DWMax (ExtraMeleeMode).
 	sets.engaged = {ammo="Coiste Bodhar",
 		head="Malignance Chapeau",neck=gear.jse_neck,ear1="Sherida Earring",ear2=gear.jse_ear2,
-		body="Malignance Tabard",hands="Malignance Gloves",ring1="Ilabrat Ring",ring2="Epona's Ring",
+		body="Malignance Tabard",hands="Malignance Gloves",ring1="Gere Ring",ring2="Epona's Ring",
 		back=gear.tp_jse_back,waist="Reiki Yotai",legs="Malignance Tights",feet=gear.af3_feet}
-	--  Gere Ring                        TP and WS ring, in place of Ilabrat Ring
 
 	sets.engaged.Acc = set_combine(sets.engaged, {
 		neck="Null Loop",ear1="Telos Earring",
