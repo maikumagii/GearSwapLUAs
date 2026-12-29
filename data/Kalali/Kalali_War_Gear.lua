@@ -74,11 +74,6 @@ function character_user_job_setup()
     gear.great_axe_tp_body = gear.af3_body
 
     -- List of gear I want, could be BiS. When I get the item, can replace it here.
-    gear.sakpatas_head = gear.hjarrandi_head -- "Sakpata's Helm"
-    gear.sakpatas_body = gear.af2_body       -- "Sakpata's Plate"
-    gear.sakpatas_hands = "Sakpata's Gauntlets"
-    gear.sakpatas_legs = gear.nyame_legs     -- "Sakpata's Cuisses"
-    gear.sakpatas_feet = gear.nyame_feet     -- "Sakpata's Leggings"
     gear.null_masque = gear.hjarrandi_head   -- "Null Masque"
     gear.rep_plat_medal = gear.jse_neck      -- "Republican Platinum Medal"
     gear.niqmaddu_ring = "Niqmaddu Ring"
@@ -328,10 +323,14 @@ function init_gear_sets()
         ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
         waist = "Null Belt",
     })
+    -- Attack-capped multi-hit: damage limit and Double Attack apply to every hit, WSD only to the first.
     sets.precast.WS['Resolution'].HighBuff = set_combine(sets.precast.WS['Resolution'], {
         ammo = "Crepuscular Pebble",
-        legs = gear.af3_legs,
+        head = "Sakpata's Helm",
+        body = "Sakpata's Plate",
         hands = "Sakpata's Gauntlets",
+        legs = gear.af3_legs,
+        feet = "Sakpata's Leggings",
     })
     sets.precast.WS['Resolution'].HighBuffAcc = set_combine(sets.precast.WS['Resolution'].HighBuff, {
         neck = "Null Loop",
@@ -350,8 +349,11 @@ function init_gear_sets()
     })
     sets.precast.WS['Decimation'].HighBuff = set_combine(sets.precast.WS['Decimation'], {
         ammo = "Crepuscular Pebble",
-        legs = gear.af3_legs,
+        head = "Sakpata's Helm",
+        body = "Sakpata's Plate",
         hands = "Sakpata's Gauntlets",
+        legs = gear.af3_legs,
+        feet = "Sakpata's Leggings",
     })
     sets.precast.WS['Decimation'].HighBuffAcc = set_combine(sets.precast.WS['Decimation'].HighBuff, {
         neck = "Null Loop",
@@ -379,41 +381,39 @@ function init_gear_sets()
 
     sets.idle = {
         ammo = "Staunch Tathlum +1",
-        head = gear.hjarrandi_head,
+        head = "Sakpata's Helm",
         neck = "Loricate Torque +1",
         ear1 = "Etiolation Earring",
         ear2 = "Sanare Earring",
-        body = gear.af2_body,
-        hands = gear.nyame_hands,
+        body = "Sakpata's Plate",
+        hands = "Sakpata's Gauntlets",
         ring1 = "Murky Ring",
         ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" },
         back = "Null Shawl",
         waist = "Null Belt",
-        legs = gear.nyame_legs,
-        feet = gear.nyame_feet
+        legs = "Sakpata's Cuisses",
+        feet = "Sakpata's Leggings"
     }
 
     sets.defense.PDT = {
         ammo = "Staunch Tathlum +1",
-        head = gear.hjarrandi_head,
+        head = "Sakpata's Helm",
         neck = "Loricate Torque +1",
         ear1 = "Etiolation Earring",
         ear2 = "Sanare Earring",
-        body = gear.af2_body,
-        hands = gear.nyame_hands,
+        body = "Sakpata's Plate",
+        hands = "Sakpata's Gauntlets",
         ring1 = "Murky Ring",
         ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" },
         back = gear.str_wsd_jse_back,
         waist = "Null Belt",
-        legs = gear.af1_legs,
-        feet = gear.af1_feet
+        legs = "Sakpata's Cuisses",
+        feet = "Sakpata's Leggings"
     }
 
     sets.defense.MDT = set_combine(sets.defense.PDT, {
         neck = "Warder's Charm +1",
         back = "Null Shawl",
-        legs = gear.nyame_legs,
-        feet = gear.nyame_feet,
     })
 
     sets.defense.MEVA = set_combine(sets.defense.MDT, {
@@ -437,7 +437,7 @@ function init_gear_sets()
         ear1 = "Schere Earring",
         ear2 = gear.jse_ear2,
         body = gear.tp_body,
-        hands = gear.sakpatas_hands,
+        hands = "Sakpata's Gauntlets",
         ring1 = gear.niqmaddu_ring,
         ring2 = { name = "Moonlight Ring", bag = "Wardrobe 2" },
         back = gear.da_jse_back,
@@ -452,15 +452,20 @@ function init_gear_sets()
         waist = "Null Belt",
     })
 
+    -- Full Sakpata's, the Double Attack cape and Moonlight Ring reach DT -50% for physical and magic.
     sets.engaged.DT = set_combine(sets.engaged, {
-        body = gear.tp_body,
-        ring1 = { name = "Moonlight Ring", bag = "Wardrobe" },
-        back = gear.str_wsd_jse_back,
+        head = "Sakpata's Helm",
+        body = "Sakpata's Plate",
+        hands = "Sakpata's Gauntlets",
+        legs = "Sakpata's Cuisses",
+        feet = "Sakpata's Leggings",
     })
     sets.engaged.Acc.DT = set_combine(sets.engaged.Acc, {
-        body = gear.tp_body,
-        ring1 = { name = "Moonlight Ring", bag = "Wardrobe" },
-        back = gear.str_wsd_jse_back,
+        head = "Sakpata's Helm",
+        body = "Sakpata's Plate",
+        hands = "Sakpata's Gauntlets",
+        legs = "Sakpata's Cuisses",
+        feet = "Sakpata's Leggings",
     })
 
     local base_engaged = set_combine(sets.engaged, {})
@@ -491,6 +496,15 @@ function init_gear_sets()
         legs = gear.af3_legs,
     })
     sets.engaged.Proc = make_weapon_engaged_set()
+
+    -- One-handed DT keeps Boii Cuisses for Fencer and TP Bonus; a second Moonlight Ring brings DT to -46%.
+    local one_handed_dt = { ring1 = { name = "Moonlight Ring", bag = "Wardrobe" } }
+    sets.engaged.Loxotic.DT = set_combine(sets.engaged.Loxotic.DT, one_handed_dt)
+    sets.engaged.Loxotic.Acc.DT = set_combine(sets.engaged.Loxotic.Acc.DT, one_handed_dt)
+    sets.engaged.Naegling.DT = set_combine(sets.engaged.Naegling.DT, one_handed_dt)
+    sets.engaged.Naegling.Acc.DT = set_combine(sets.engaged.Naegling.Acc.DT, one_handed_dt)
+    sets.engaged.Dolichenus.DT = set_combine(sets.engaged.Dolichenus.DT, one_handed_dt)
+    sets.engaged.Dolichenus.Acc.DT = set_combine(sets.engaged.Dolichenus.Acc.DT, one_handed_dt)
 end
 
 -- Select default macro book on initial load or subjob change.
