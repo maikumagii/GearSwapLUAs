@@ -8,7 +8,7 @@ function character_user_job_setup()
     state.Weapons:options('None', 'Musa', 'Chatoyant', 'Telopanos', 'Bunzi', 'Maxentius')
     state.MusaMode:options('Always', '1000', 'Never')
 
-    default_weapons = 'Maxentius'
+    default_weapons = 'Telopanos'
 
     autows_list = {
         ['Maxentius'] = 'Black Halo',
@@ -54,9 +54,6 @@ function character_user_job_setup()
     gear.meili_earring = "Alabaster Earring"
     gear.hieros_mittens = gear.af1_hands
     gear.bishops_sash = "Embla Sash"
-    gear.andoaa_earring = "Alabaster Earring"
-    gear.obstinate_sash = "Embla Sash"
-    gear.fuchonoobi = "Eschan Stone"
     gear.null_masque = gear.af3_head
     gear.homiliary = "Staunch Tathlum +1"
     gear.shadow_ring = "Shadow Ring"
@@ -136,7 +133,7 @@ function init_gear_sets()
         feet = "Amalric Nails +1"
     }
 
-    sets.precast.FC.Arts = { feet = gear.af1_feet }
+    sets.precast.FC.Arts = { head = gear.af2_head, feet = gear.af1_feet }
     sets.precast.FC['Enhancing Magic'] = set_combine(sets.precast.FC, {})
     sets.precast.FC['Elemental Magic'] = set_combine(sets.precast.FC, {})
     sets.precast.FC.Impact = set_combine(sets.precast.FC, { head = empty, body = "Crepuscular Cloak" })
@@ -364,21 +361,21 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head = gear.enhancing_duration_head,
         neck = "Hoxne Torque",
-        ear1 = gear.andoaa_earring,
-        ear2 = gear.jse_ear2,
+        ear1 = "Mimir Earring",
+        ear2 = "Andoaa Earring",
         body = gear.af2_body,
         hands = gear.af3_hands,
         ring1 = { name = "Stikini Ring +1", bag = "Wardrobe" },
         ring2 = { name = "Stikini Ring +1", bag = "Wardrobe 2" },
         back = gear.enhancing_duration_back,
         waist = "Embla Sash",
-        legs = gear.af3_legs,
-        feet = gear.af3_feet
+        legs = "Shedir Seraweels",
+        feet = "Kaykaus Boots +1"
     }
     -- Skill check using base 434 in Light Arts / 364 in Dark Arts:
-    -- Hoxne Torque +30, Pedagogy Gown +3 +19, and two Stikini Ring +1s +16 = +65.
-    -- This gives 499 in Light Arts and 429 in Dark Arts. Add Mimir Earring (+10) for 509 Light Arts;
-    -- Dark Arts would still be 439 and needs a separate skill-heavy set to reach 500.
+    -- Hoxne Torque +30, Kaykaus Boots +1 +21, Pedagogy Gown +3 +19, two Stikini Ring +1s +16,
+    -- Shedir Seraweels +15, Mimir Earring +10 and Andoaa Earring +5 = +116.
+    -- This gives 550 in Light Arts and 480 in Dark Arts.
 
     sets.midcast.Regen = set_combine(sets.midcast['Enhancing Magic'], {
         main = "Musa",
@@ -406,6 +403,7 @@ function init_gear_sets()
 
     sets.midcast.Aquaveil = set_combine(sets.midcast['Enhancing Magic'], {
         head = "Amalric Coif +1",
+        hands = "Regal Cuffs",
         waist = "Emphatikos Rope",
         main = "Musa",
         -- legs = { name = "Telchine Braconi", augments = { 'Enh. Mag. eff. dur. +10' } },
@@ -422,10 +420,11 @@ function init_gear_sets()
         ring1 = { name = "Stikini Ring +1", bag = "Wardrobe" },
         ring2 = { name = "Stikini Ring +1", bag = "Wardrobe 2" },
         waist = "Embla Sash",
+        legs = "Shedir Seraweels",
         -- legs = { name = "Telchine Braconi", augments = { 'Enh. Mag. eff. dur. +10' } },
         -- feet = { name = "Telchine Pigaches", augments = { 'Enh. Mag. eff. dur. +10' } },
     })
-    -- This reaches 509 in Light Arts; Dark Arts still needs +61 skill.
+    -- This reaches 524 in Light Arts and 454 in Dark Arts.
 
     sets.midcast.Storm = set_combine(sets.midcast['Enhancing Magic'], {
         main = "Musa",
@@ -444,15 +443,16 @@ function init_gear_sets()
         -- legs = { name = "Telchine Braconi", augments = { 'Enh. Mag. eff. dur. +10' } },
         -- feet = { name = "Telchine Pigaches", augments = { 'Enh. Mag. eff. dur. +10' } },
     })
-    -- With Mimir Earring, this reaches 509 in Light Arts; Dark Arts still needs +61 skill.
+    -- This reaches 550 in Light Arts and 480 in Dark Arts.
     sets.midcast.Stoneskin = set_combine(sets.midcast['Enhancing Magic'], {
         neck = "Nodens Gorget",
+        waist = "Siegel Sash",
         ear1 = "Mimir Earring",
         main = "Musa",
         -- legs = { name = "Telchine Braconi", augments = { 'Enh. Mag. eff. dur. +10' } },
         -- feet = { name = "Telchine Pigaches", augments = { 'Enh. Mag. eff. dur. +10' } },
     })
-    -- Nodens replaces Hoxne, so this is 479 in Light Arts with Mimir; use Hoxne if 500 skill matters more.
+    -- Nodens replaces Hoxne, so this is 520 in Light Arts and 450 in Dark Arts.
 
     sets.midcast.Protect = set_combine(sets.midcast['Enhancing Magic'], {
         ring2 = "Sheltered Ring",
@@ -486,7 +486,7 @@ function init_gear_sets()
         ring1 = "Kishar Ring",
         ring2 = { name = "Stikini Ring +1", bag = "Wardrobe 2" },
         back = "Null Shawl",
-        waist = gear.obstinate_sash,
+        waist = "Null Belt",
         legs = gear.af3_legs,
         feet = gear.af3_feet
     }
@@ -587,7 +587,7 @@ function init_gear_sets()
         ring1 = "Evanescence Ring",
         ring2 = "Archon Ring",
         back = "Null Shawl",
-        waist = gear.fuchonoobi,
+        waist = "Fucho-no-Obi",
         legs = gear.af2_legs,
         feet = gear.af3_feet --feet = "Agwu's Pigaches"
     }
@@ -726,6 +726,9 @@ function init_gear_sets()
         feet = gear.af3_feet
     }
 
+    -- Helix duration matters more than damage (each tic is capped at 9999). The owned Bookworm's Cape has
+    -- Regen potency +10 and no Helix duration, so once a second cape has the
+    -- Helix duration augment, put that one in the back slot here.
     sets.midcast.Helix = {
         main = "Bunzi's Rod",
         sub = "Ammurapi Shield",
@@ -738,7 +741,7 @@ function init_gear_sets()
         hands = gear.af3_hands,
         ring1 = "Freke Ring",
         ring2 = "Metamor. Ring +1",
-        back = "Bookworm's Cape",
+        back = gear.nuke_jse_back,
         waist = "Acuity Belt +1",
         legs = gear.af3_legs,
         feet = gear.af3_feet
@@ -785,6 +788,7 @@ function init_gear_sets()
     sets.MagicBurst = {
         main = "Bunzi's Rod",
         sub = "Ammurapi Shield",
+        head = gear.af2_head,
         neck = "Mizukage-no-Kubikazari",
         ring2 = "Mujin Band"
     }
@@ -805,7 +809,7 @@ function init_gear_sets()
     sets.RecoverMP = {}
 
     -- Gear for specific elemental nukes.
-    sets.element.Dark = { head = "Pixie Hairpin +1", ring2 = "Metamor. Ring +1" }
+    sets.element.Dark = { head = "Pixie Hairpin +1" }
 
     -- Sets to return to when not performing an action.
 
@@ -963,7 +967,7 @@ function init_gear_sets()
     }
 
     sets.Kiting = { ring2 = "Shneddick Ring" }
-    sets.latent_refresh = { waist = gear.fuchonoobi }
+    sets.latent_refresh = { waist = "Fucho-no-Obi" }
     sets.latent_refresh_grip = { sub = "Khonsu" }
 
     -- Engaged sets
