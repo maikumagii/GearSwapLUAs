@@ -15,7 +15,7 @@ Primary paths:
 - `data/Kalali/Kalali-Items.lua`: character-wide shared gear aliases.
 - `data/Kalali/Kalali_<Job>_Gear.lua`: character/job-specific setup and gear sets.
 - `data/Kalali/UnusedJobs/`: inactive older job files. Do not treat these as current owned gear unless asked.
-- `OWNEDGEAR.md`: machine-oriented index of all owned equipment, with exact augments and eligible jobs, built from the user's `//gs export all` output.
+- `OWNEDGEAR.md`: machine-oriented index of all owned equipment, with exact augments and eligible jobs, built from the user's Bagsync export in `data/export/`. Its `bags` field shows where each copy is, including Porter Moogle slips; only Inventory and Wardrobe items can be equipped.
 
 `data/Kalali/Kalali_Rdm_Gear.lua` is the best reference file for style, structure, and how to handle missing or aspirational pieces.
 
