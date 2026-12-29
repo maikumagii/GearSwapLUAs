@@ -158,7 +158,7 @@ function init_gear_sets()
         ring1 = "Epaminondas's Ring",
         ring2 = gear.tvr_ring,
         back = "Null Shawl",
-        waist = "Sailfi Belt +1",
+        waist = "Fotia Belt",
         legs = "Nyame Flanchard",
         feet = "Nyame Sollerets"
     }
@@ -850,7 +850,7 @@ function init_gear_sets()
 
     sets.idle.PDT = {
         main = "Daybreak",
-        sub = "Archduke's Shield",
+        sub = "Genmei Shield",
         ammo = "Staunch Tathlum +1",
         head = "Kaykaus Mitra +1",
         neck = "Loricate Torque +1",
@@ -868,7 +868,7 @@ function init_gear_sets()
 
     sets.idle.MDT = {
         main = "Daybreak",
-        sub = "Archduke's Shield",
+        sub = "Regis",
         range = empty,
         ammo = "Staunch Tathlum +1",
         head = gear.af3_head,
@@ -887,7 +887,7 @@ function init_gear_sets()
 
     sets.idle.MEVA = {
         main = "Daybreak",
-        sub = "Archduke's Shield",
+        sub = "Regis",
         range = empty,
         ammo = "Staunch Tathlum +1",
         head = gear.af3_head,

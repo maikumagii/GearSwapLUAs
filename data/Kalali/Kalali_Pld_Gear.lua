@@ -641,7 +641,7 @@ function init_gear_sets()
     }
     sets.midcast['Enlight II'] = sets.midcast.Enlight
 
-    sets.midcast.Stoneskin = set_combine(sets.midcast['Enhancing Magic'], { neck = "Nodens Gorget", waist = "Olympus Sash" })
+    sets.midcast.Stoneskin = set_combine(sets.midcast['Enhancing Magic'], { neck = "Hoxne Torque", waist = "Olympus Sash" })
 
     sets.midcast.Protect = set_combine(sets.midcast['Enhancing Magic'], { ring2 = "Sheltered Ring" })
     sets.midcast.Shell = set_combine(sets.midcast['Enhancing Magic'], { ring2 = "Sheltered Ring" })

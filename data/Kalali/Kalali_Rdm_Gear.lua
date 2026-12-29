@@ -1227,7 +1227,7 @@ function init_gear_sets()
         hands = gear.af3_hands,
         ring1 = "Freke Ring",
         ring2 = "Metamorph Ring +1",
-        gear.nuke_jse_back,
+        back = gear.nuke_jse_back,
         waist = "Acuity Belt +1",
         legs = gear.af3_legs,
         feet = gear.af3_feet

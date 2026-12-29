@@ -184,7 +184,7 @@ function init_gear_sets()
         ring1 = { name = "Stikini Ring +1", bag = "Wardrobe" },
         ring2 = { name = "Stikini Ring +1", bag = "Wardrobe 2" },
         -- back = "Perimede Cape",  Enhancing magic skill +7; not owned.
-        waist = "Embla Sash"
+        waist = "Olympus Sash"
     })
     sets.midcast.Phalanx = set_combine(sets.midcast['Enhancing Magic'], {})
     sets.Self_Healing = {}

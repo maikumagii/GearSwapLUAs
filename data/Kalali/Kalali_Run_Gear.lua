@@ -1,6 +1,6 @@
 -- Starter sets rebuilt from OWNEDGEAR.md; job/slot flags and base stats verified
 -- against Windower/Resources resources_data/items.lua and item_descriptions.lua.
--- No Runeist/Futhark/Erilaz pieces, Ogma's Mantles or tank great swords are owned yet:
+-- Owned: Runeist +1 (all but the boots), the Enmity Ogma's Cape and Lexeme Blade. No Futhark/Erilaz pieces yet:
 -- the empty aliases below are acquisition hooks, and the substitution aliases point at owned gear.
 -- Sworn armor needs Superior Level 5 (a mastered job, ML0); RUN is not there yet, so it is left out.
 -- Turms +1 needs Superior Level 3.
@@ -14,13 +14,15 @@ function character_user_job_setup()
     state.MagicalDefenseMode:options('MDT')
     state.ResistDefenseMode:options('MEVA')
     state.IdleMode:options('Tank', 'KiteTank', 'Normal')
-    state.Weapons:options('None', 'Foreshock', 'Lycurgos', 'Naegling', 'Loxotic')
+    state.Weapons:options('None', 'Foreshock', 'Lexeme', 'Lycurgos', 'Naegling', 'Loxotic')
     state.WeaponSets:options('Default')
-    weapon_sets = { Default = { 'None', 'Foreshock', 'Lycurgos', 'Naegling', 'Loxotic' } }
-    -- Epeolatry / Lionheart / Aettir are the target tank weapons; Foreshock Sword is the owned great sword.
+    weapon_sets = { Default = { 'None', 'Foreshock', 'Lexeme', 'Lycurgos', 'Naegling', 'Loxotic' } }
+    -- Epeolatry / Lionheart / Aettir are the target tank weapons; Foreshock Sword is the owned damage
+    -- great sword, and Lexeme Blade the owned tank one (Enmity+10, Physical damage taken II -3%).
     default_weapons = 'Foreshock'
     autows_list = {
         Foreshock = 'Resolution',
+        Lexeme = 'Resolution',
         Lycurgos = 'Steel Cyclone',
         Naegling = 'Savage Blade',
         Loxotic = 'Judgment'
@@ -30,10 +32,10 @@ function character_user_job_setup()
     state.ExtraDefenseMode = M { ['description'] = 'Extra Defense Mode', 'None', 'MP' }
 
     -- Artifact Gear
-    gear.af1_head = '' -- Rune. Bandeau +3: Battuta / Regen duration.
-    gear.af1_body = '' -- Runeist's Coat +3: Vallation / Valiance.
-    gear.af1_hands = '' -- Runeist's Mitons +3: Gambit.
-    gear.af1_legs = '' -- Rune. Trousers +3: Vivacious Pulse.
+    gear.af1_head = "Rune. Bandeau +1" -- Regen duration. Goal: +3.
+    gear.af1_body = "Runeist Coat +1" -- Vallation / Valiance duration. Goal: +3.
+    gear.af1_hands = "Runeist Mitons +1" -- Gambit duration, Enhancing skill +15. Goal: +3.
+    gear.af1_legs = "Rune. Trousers +1" -- Vivacious Pulse (Divine skill +15). Goal: +3.
     gear.af1_feet = '' -- Runeist's Boots +3: Pflug.
     -- Relic Gear
     gear.af2_head = '' -- Futhark Bandeau +3: Battuta / Phalanx.
@@ -45,8 +47,8 @@ function character_user_job_setup()
     gear.af3_head = '' -- Erilaz Galea +3: Vivacious Pulse / Refresh received.
 
     -- Missing guide gear aliases. Each alias is named for the target and points at an owned substitute.
-    gear.enmity_jse_back = { name = "Evasionist's Cape", augments = { 'Enmity+3', '"Embolden"+12', '"Dbl.Atk."+2' } }
-    --     Ogma's Cape (HP / Eva. / Enmity+10 / DT-5%)
+    gear.enmity_jse_back = { name = "Ogma's Cape", augments = { 'HP+60', 'Eva.+20 /Mag. Eva.+20', 'Enmity+10', 'Damage taken-5%' } }
+    gear.embolden_back = { name = "Evasionist's Cape", augments = { 'Enmity+3', '"Embolden"+12', '"Dbl.Atk."+2' } }
     gear.tp_jse_back = "Null Shawl"                     -- Ogma's Cape (DEX / Acc+Atk / Store TP)
     gear.ws_jse_back = "Null Shawl"                     -- Ogma's Cape (STR / Acc+Atk / WSD)
     gear.tank_back = "Moonlight Cape"                   -- Ogma's Cape (HP / Eva. / Parry / DT)
@@ -156,6 +158,7 @@ function init_gear_sets()
 
     sets.precast.JA['Vallation'].DT = set_combine(sets.Enmity.DT, {
         body = gear.af1_body ~= '' and gear.af1_body or nil,
+        back = gear.enmity_jse_back, -- Ogma's Cape: Vallation / Valiance duration +15.
         legs = gear.af2_legs ~= '' and gear.af2_legs or nil
     })
     sets.precast.JA['Valiance'].DT = sets.precast.JA['Vallation'].DT
@@ -187,7 +190,7 @@ function init_gear_sets()
         hands = { name = "Leyline Gloves", augments = { 'Accuracy+1', 'Mag. Acc.+5', '"Mag.Atk.Bns."+5', '"Fast Cast"+1' } },
         ring1 = "Shiva Ring +1",
         ring2 = "Metamor. Ring +1",
-        back = gear.enmity_jse_back,
+        back = gear.embolden_back, -- Magic Atk. Bonus +10
         waist = "Orpheus's Sash",
         legs = "Nyame Flanchard",
         feet = "Nyame Sollerets"
@@ -197,7 +200,7 @@ function init_gear_sets()
     -- Gear for specific elemental nukes.
     sets.element.Dark = { head = "Pixie Hairpin +1", ring1 = "Archon Ring" }
 
-    -- Vivacious Pulse scales with Divine Magic skill; only the Stikini rings add skill today.
+    -- Vivacious Pulse scales with Divine Magic skill; Runeist Trousers and the Stikini rings add it.
     sets.precast.JA['Vivacious Pulse'] = {
         head = gear.af3_head ~= '' and gear.af3_head or nil,
         legs = gear.af1_legs ~= '' and gear.af1_legs or nil,
@@ -355,6 +358,7 @@ function init_gear_sets()
         head = { name = "Carmine Mask +1", augments = { 'Accuracy+20', 'Mag. Acc.+12', '"Fast Cast"+4' } },
         ear1 = "Andoaa Earring",
         ear2 = "Mimir Earring",
+        hands = gear.af1_hands,
         ring1 = { name = "Stikini Ring +1", bag = "Wardrobe" },
         ring2 = { name = "Stikini Ring +1", bag = "Wardrobe 2" },
         waist = "Olympus Sash",
@@ -372,7 +376,7 @@ function init_gear_sets()
         ear1 = "Andoaa Earring",
         ear2 = "Mimir Earring",
         body = "Adamantite Armor",
-        hands = { name = "Leyline Gloves", augments = { 'Accuracy+1', 'Mag. Acc.+5', '"Mag.Atk.Bns."+5', '"Fast Cast"+1' } },
+        hands = gear.af1_hands,
         ring1 = { name = "Stikini Ring +1", bag = "Wardrobe" },
         ring2 = { name = "Stikini Ring +1", bag = "Wardrobe 2" },
         back = gear.tank_back,
@@ -468,6 +472,7 @@ function init_gear_sets()
 
     -- Weapons sets
     sets.weapons.Foreshock = { main = "Foreshock Sword", sub = "Utu Grip" }
+    sets.weapons.Lexeme = { main = "Lexeme Blade", sub = "Utu Grip" }
     sets.weapons.Lycurgos = { main = "Lycurgos", sub = "Utu Grip" }
     sets.weapons.Naegling = { main = "Naegling", sub = empty }
     sets.weapons.Loxotic = { main = "Loxotic Mace +1", sub = empty }
@@ -569,8 +574,8 @@ function init_gear_sets()
     sets.buff.Doom = { neck = "Nicander's Necklace", ring1 = "Purity Ring", waist = "Gishdubar Sash" }
     sets.buff.Sleep = {} -- Frenzy Sallet is not owned.
     sets.buff.Battuta = { hands = "Turms Mittens +1", feet = "Turms Leggings +1" }
-    -- Evasionist's Cape: Embolden +12; stays even after an Ogma's replaces the Enmity back.
-    sets.buff.Embolden = { back = { name = "Evasionist's Cape", augments = { 'Enmity+3', '"Embolden"+12', '"Dbl.Atk."+2' } } }
+    -- Evasionist's Cape: Embolden +12; Ogma's Cape covers Enmity.
+    sets.buff.Embolden = { back = gear.embolden_back }
 end
 
 -- Select default macro book on initial load or subjob change.

@@ -267,7 +267,7 @@ function init_gear_sets()
         body = gear.af3_body,
         hands = gear.af3_hands,
         ring1 = "Metamor. Ring +1",
-        ring2 = "Freke Ring",
+        ring2 = "Shiva Ring +1",
         back = gear.nuke_jse_back,
         waist = "Orpheus's Sash",
         legs = gear.af2_legs,
@@ -342,7 +342,7 @@ function init_gear_sets()
         { head = "Amalric Coif +1", hands = "Regal Cuffs", waist = "Emphatikos Rope", legs = "Shedir Seraweels" })
 
     sets.midcast.Stoneskin = set_combine(sets.midcast['Enhancing Magic'],
-        { neck = "Nodens Gorget", legs = "Shedir Seraweels" })
+        { legs = "Shedir Seraweels" })
 
     sets.midcast.BarElement = set_combine(sets.midcast['Enhancing Magic'], { legs = "Shedir Seraweels" })
 
@@ -438,7 +438,7 @@ function init_gear_sets()
     -- Idle sets
     sets.idle = {
         main = "Sakpata's Sword",
-        sub = "Archduke's Shield",
+        sub = "Genmei Shield",
         ammo = "Staunch Tathlum +1",
         head = "Nyame Helm",
         neck = "Loricate Torque +1",

@@ -103,8 +103,8 @@ function init_gear_sets()
         ring2 = { name = "Stikini Ring +1", bag = "Wardrobe 2" }
     })
     sets.idle.Weak = set_combine(sets.idle.PDT, {})
-    -- Aminon, TP denial: nobody swings, so Regain replaces Store TP. Gleti's gives Regain +12 with
-    -- Magic Def. Bonus +67 and Magic Evasion +487; the medal adds Regain +2 for Bastok citizens.
+    -- Aminon, TP denial: nobody swings, so Regain replaces Store TP. Four Gleti's pieces give Regain +10
+    -- with Magic Def. Bonus +55 and Magic Evasion +412; the medal adds Regain +2 for Bastok citizens.
     -- The other slots are magic evasion, Magic Def. Bonus and DT.
     -- ring1 becomes Roller's Ring (Regain +10) while a roll of 11 is up: see customize_aminon_regain.
     -- Not owned: Turms Cap +1 (Regain +5, Gleti's Mask has +2).
@@ -115,7 +115,7 @@ function init_gear_sets()
         ear1 = "Eabani Earring",
         ear2 = "Sanare Earring",
         body = "Gleti's Cuirass",
-        hands = "Gleti's Gauntlets",
+        hands = "Regal Gloves", -- Converts damage taken to TP +20: his AoE feeds TP. Costs Damage taken +20%.
         ring1 = "Moonlight Ring",
         ring2 = "Murky Ring",
         back = "Null Shawl",
@@ -533,8 +533,8 @@ function user_job_post_precast(spell, spellMap, eventArgs)
     end
 end
 
--- Roller's Ring only has Regain while a Phantom Roll of 11 is active. Until it is owned, or without
--- an 11, the Aminon sets keep their own ring.
+-- Roller's Ring only has Regain while a Phantom Roll of 11 is active. Without an 11, the Aminon
+-- sets keep their own ring.
 local function customize_aminon_regain(set, mode)
     if mode == 'Aminon' and rolled_eleven[1] and item_equippable("Roller's Ring") then
         return set_combine(set, sets.AminonRollerRing)

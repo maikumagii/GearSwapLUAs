@@ -44,7 +44,8 @@ function character_user_job_setup()
     gear.af3_legs = "Azimuth Tights +2"
     gear.af3_feet = "Azimuth Gaiters +2"
 
-    gear.nuke_jse_back = "Null Shawl"
+    gear.nuke_jse_back = { name = "Nantosuelta's Cape", augments = { 'INT+20', 'Mag. Acc+20 /Mag. Dmg.+20', 'INT+10', '"Mag.Atk.Bns."+10' } }
+    gear.macc_back = "Null Shawl" -- Magic Accuracy +50, against +20 on the nuke cape.
     gear.idle_jse_back = gear.geo_back
     gear.perimede_cape = gear.geo_back
     gear.stikini_ring1 = { name = "Stikini Ring +1", bag = "Wardrobe" }
@@ -65,14 +66,13 @@ function character_user_job_setup()
     gear.gada_healing_club = "Daybreak"
     gear.gada_enhancing_club = "Bunzi's Rod"
 
-    gear.merlinic_nuke_head = "Amalric Coif +1"
+    gear.merlinic_nuke_head = gear.af3_head
     gear.merlinic_nuke_body = gear.af3_body
     gear.merlinic_aspir_feet = "Amalric Nails +1"
     gear.merlinic_refresh_hands = "Nyame Gauntlets"
     gear.merlinic_refresh_feet = "Nyame Sollerets"
     gear.chironic_refresh_hands = "Nyame Gauntlets"
     gear.chironic_refresh_feet = "Nyame Sollerets"
-    gear.merlinic_treasure_feet = {}
 
     autoindi = "Frailty"
     autogeo = "Fury"
@@ -101,13 +101,13 @@ function init_gear_sets()
 
     -- Precast sets to enhance JAs
     sets.precast.JA.Bolster = {}
-    sets.precast.JA['Life Cycle'] = { body = gear.af1_body, back = gear.geo_back }
+    sets.precast.JA['Life Cycle'] = { body = gear.af1_body, back = gear.nuke_jse_back } -- Every Nantosuelta's Cape has Life Cycle +10.
     sets.precast.JA['Radial Arcana'] = { feet = gear.af2_feet }
     sets.precast.JA['Mending Halation'] = { legs = gear.af2_legs }
     sets.precast.JA['Full Circle'] = { head = gear.af3_head }
 
     -- Indi Duration in slots that would normally have skill here to make entrust more efficient.
-    sets.buff.Entrust = { legs = gear.af2_legs, feet = gear.af3_feet }
+    sets.buff.Entrust = { back = gear.nuke_jse_back, legs = gear.af2_legs, feet = gear.af3_feet } -- Nantosuelta's Cape: Indi duration +20.
 
     -- Relic hat for Blaze of Glory HP increase.
     sets.buff['Blaze of Glory'] = {}
@@ -298,7 +298,7 @@ function init_gear_sets()
         head = gear.af3_head,
         neck = gear.geo_neck,
         ear1 = "Etiolation Earring",
-        ear2 = "Malignance Earring",
+        ear2 = "Azimuth Earring +1", -- Geomancy skill +11, right ear only
         body = gear.af1_body,
         hands = gear.af1_hands,
         ring1 = gear.stikini_ring1,
@@ -405,7 +405,7 @@ function init_gear_sets()
         back = gear.nuke_jse_back,
         waist = "Acuity Belt +1",
         legs = gear.af3_legs,
-        feet = "Amalric Nails +1"
+        feet = gear.af3_feet
     }
 
     sets.midcast['Elemental Magic'].Resistant = {
@@ -415,15 +415,15 @@ function init_gear_sets()
         head = gear.merlinic_nuke_head,
         neck = "Null Loop",
         ear1 = "Malignance Earring",
-        ear2 = "Friomisi Earring",
+        ear2 = "Azimuth Earring +1",
         body = gear.merlinic_nuke_body,
         hands = gear.af3_hands,
         ring1 = gear.stikini_ring1,
         ring2 = "Metamor. Ring +1",
-        back = gear.nuke_jse_back,
+        back = gear.macc_back,
         waist = "Null Belt",
         legs = gear.af3_legs,
-        feet = "Amalric Nails +1"
+        feet = gear.af3_feet
     }
 
     sets.midcast['Elemental Magic'].Proc = {
@@ -459,7 +459,7 @@ function init_gear_sets()
         back = gear.nuke_jse_back,
         waist = "Acuity Belt +1",
         legs = gear.af3_legs,
-        feet = "Amalric Nails +1"
+        feet = gear.af3_feet
     }
 
     sets.midcast['Elemental Magic'].HighTierNuke = {
@@ -477,7 +477,7 @@ function init_gear_sets()
         back = gear.nuke_jse_back,
         waist = "Acuity Belt +1",
         legs = gear.af3_legs,
-        feet = "Amalric Nails +1"
+        feet = gear.af2_feet
     }
 
     sets.midcast['Elemental Magic'].HighTierNuke.Resistant = {
@@ -487,15 +487,15 @@ function init_gear_sets()
         head = gear.merlinic_nuke_head,
         neck = "Null Loop",
         ear1 = "Malignance Earring",
-        ear2 = "Friomisi Earring",
+        ear2 = "Azimuth Earring +1",
         body = gear.merlinic_nuke_body,
         hands = gear.af3_hands,
         ring1 = "Metamor. Ring +1",
         ring2 = "Freke Ring",
-        back = gear.nuke_jse_back,
+        back = gear.macc_back,
         waist = "Null Belt",
         legs = gear.af3_legs,
-        feet = "Amalric Nails +1"
+        feet = gear.af3_feet
     }
 
     sets.midcast['Elemental Magic'].HighTierNuke.Fodder = {
@@ -513,7 +513,7 @@ function init_gear_sets()
         back = gear.nuke_jse_back,
         waist = "Acuity Belt +1",
         legs = gear.af3_legs,
-        feet = "Amalric Nails +1"
+        feet = gear.af2_feet
     }
 
     sets.midcast['Elemental Magic'].OccultAcumen = {
@@ -548,7 +548,7 @@ function init_gear_sets()
         hands = gear.af3_hands,
         ring1 = "Metamor. Ring +1",
         ring2 = gear.stikini_ring2,
-        back = gear.nuke_jse_back,
+        back = gear.macc_back,
         waist = "Null Belt",
         legs = gear.af3_legs,
         feet = gear.merlinic_aspir_feet
@@ -566,7 +566,7 @@ function init_gear_sets()
         hands = gear.af3_hands,
         ring1 = "Metamor. Ring +1",
         ring2 = "Evanescence Ring",
-        back = gear.nuke_jse_back,
+        back = gear.macc_back,
         waist = "Null Belt",
         legs = gear.af3_legs,
         feet = gear.merlinic_aspir_feet
@@ -604,7 +604,7 @@ function init_gear_sets()
         hands = "Jhakri Cuffs +2",
         ring1 = "Metamor. Ring +1",
         ring2 = gear.stikini_ring2,
-        back = gear.nuke_jse_back,
+        back = gear.macc_back,
         waist = "Acuity Belt +1",
         legs = "Nyame Flanchard",
         feet = gear.merlinic_aspir_feet
@@ -622,10 +622,10 @@ function init_gear_sets()
         hands = "Regal Cuffs",
         ring1 = "Metamor. Ring +1",
         ring2 = gear.stikini_ring2,
-        back = gear.nuke_jse_back,
+        back = gear.macc_back,
         waist = "Acuity Belt +1",
         legs = "Nyame Flanchard",
-        feet = "Amalric Nails +1"
+        feet = gear.af3_feet
     }
 
     sets.midcast.Impact.OccultAcumen = set_combine(sets.midcast['Elemental Magic'].OccultAcumen, {
@@ -645,7 +645,7 @@ function init_gear_sets()
         hands = "Jhakri Cuffs +2",
         ring1 = "Metamor. Ring +1",
         ring2 = gear.stikini_ring2,
-        back = gear.nuke_jse_back,
+        back = gear.macc_back,
         waist = "Acuity Belt +1",
         legs = "Nyame Flanchard",
         feet = gear.af2_feet
@@ -665,7 +665,7 @@ function init_gear_sets()
         hands = "Regal Cuffs",
         ring1 = "Kishar Ring",
         ring2 = gear.stikini_ring2,
-        back = gear.nuke_jse_back,
+        back = gear.macc_back,
         waist = "Null Belt",
         legs = "Nyame Flanchard",
         feet = gear.af2_feet
@@ -683,7 +683,7 @@ function init_gear_sets()
         hands = "Regal Cuffs",
         ring1 = "Metamor. Ring +1",
         ring2 = gear.stikini_ring2,
-        back = gear.nuke_jse_back,
+        back = gear.macc_back,
         waist = "Null Belt",
         legs = "Nyame Flanchard",
         feet = gear.af2_feet
@@ -928,7 +928,7 @@ function init_gear_sets()
     sets.TPEat = { neck = "Null Loop" }
     sets.DayIdle = {}
     sets.NightIdle = {}
-    sets.TreasureHunter = set_combine(sets.TreasureHunter, { feet = gear.merlinic_treasure_feet })
+    sets.TreasureHunter = set_combine(sets.TreasureHunter, { feet = "Volte Boots" }) -- TH+1, for when the weapon mode locks the ammo slot
 
     sets.HPDown = {
         head = "Pixie Hairpin +1",
