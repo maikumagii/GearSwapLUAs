@@ -77,7 +77,7 @@ function init_gear_sets()
     -- Start defining the sets
     --------------------------------------
 
-    sets.buff['Burst Affinity'] = { --[[legs = gear.af1_legs,]] feet = gear.af3_feet }
+    sets.buff['Burst Affinity'] = { --[[legs = gear.af1_legs,]] feet = gear.af3_feet, ring2 = "Mujin Band" }
     sets.buff['Chain Affinity'] = {} --feet = gear.af1_feet }
     sets.buff.Convergence = {}       -- head = gear.af2_head }
     sets.buff.Diffusion = {}         --feet = gear.af2_feet }
@@ -107,6 +107,7 @@ function init_gear_sets()
         ear1 = "Enchntr. Earring +1",
         ear2 = "Loquac. Earring",
         body = "Sworn Platemail",
+        hands = "Leyline Gloves",
         ring1 = "Kishar Ring",
         ring2 = "Prolix Ring",
         --back = "Perimede Cape", OR BLU Fast Cast cape?
@@ -152,7 +153,7 @@ function init_gear_sets()
     -- Specific weaponskill sets.  Uses the base set if an appropriate WSMod version isn't found.
     sets.precast.WS['Requiescat'] = set_combine(sets.precast.WS, {
         neck = "Fotia Gorget",
-        ear2 = gear.regal_earring,
+        ear2 = "Regal Earring",
         ring1 = "Metamor. Ring +1",
         ring2 = "Epona's Ring",
         waist = "Fotia Belt"
@@ -160,7 +161,7 @@ function init_gear_sets()
 
     sets.precast.WS['Requiescat'].Acc = set_combine(sets.precast.WS.Acc, {
         neck = "Fotia Gorget",
-        ear2 = gear.regal_earring,
+        ear2 = "Regal Earring",
         ring1 = "Metamor. Ring +1",
         ring2 = "Epona's Ring",
         waist = "Fotia Belt"
@@ -170,7 +171,7 @@ function init_gear_sets()
         head = "Nyame Helm",
         neck = "Fotia Gorget",
         ear1 = "Brutal Earring",
-        ear2 = gear.regal_earring,
+        ear2 = "Regal Earring",
         body = "Gleti's Cuirass",
         ring1 = "Metamor. Ring +1",
         ring2 = gear.tvr_ring,
@@ -194,9 +195,9 @@ function init_gear_sets()
         ammo = "Ghastly Tathlum +1",
         head = "Pixie Hairpin +1",
         neck = "Sibyl Scarf",
-        ear1 = gear.regal_earring,
+        ear1 = "Regal Earring",
         ear2 = "Friomisi Earring",
-        body = "Amalric Doublet +1",
+        body = gear.af3_body,
         hands = "Jhakri Cuffs +2",
         ring1 = "Epaminondas's Ring",
         ring2 = "Archon Ring",
@@ -237,7 +238,7 @@ function init_gear_sets()
 
     -- Swap to these on Moonshade using WS if at 3000 TP
     sets.MaxTP = { ear1 = "Cessance Earring", ear2 = "Brutal Earring" }
-    sets.AccMaxTP = { ear1 = gear.regal_earring, ear2 = "Telos Earring" }
+    sets.AccMaxTP = { ear1 = "Regal Earring", ear2 = "Telos Earring" }
 
     -- Midcast Sets
     sets.midcast.FastRecast = set_combine(sets.precast.FC, {})
@@ -250,9 +251,30 @@ function init_gear_sets()
     -- Physical Spells --
 
     sets.midcast['Blue Magic'].Physical = {
-
-        -- Largley AF2 Gear STR/ACC
+        ammo = "Aurgelmir Orb +1",
+        head = gear.af3_head,
+        neck = gear.jse_neck,
+        ear1 = "Crep. Earring",
+        ear2 = "Telos Earring",
+        body = gear.af3_body,
+        hands = gear.af3_hands,
+        ring1 = "Ilabrat Ring",
+        ring2 = gear.tvr_ring,
+        back = gear.str_wsd_jse_back,
+        waist = "Null Belt",
+        legs = gear.af3_legs,
+        feet = gear.af3_feet
     }
+
+    sets.midcast['Blue Magic'].PhysicalAcc = set_combine(sets.midcast['Blue Magic'].Physical, {})
+    sets.midcast['Blue Magic'].PhysicalStr = set_combine(sets.midcast['Blue Magic'].Physical, {})
+    sets.midcast['Blue Magic'].PhysicalDex = set_combine(sets.midcast['Blue Magic'].Physical, {})
+    sets.midcast['Blue Magic'].PhysicalVit = set_combine(sets.midcast['Blue Magic'].Physical, {})
+    sets.midcast['Blue Magic'].PhysicalAgi = set_combine(sets.midcast['Blue Magic'].Physical, {})
+    sets.midcast['Blue Magic'].PhysicalInt = set_combine(sets.midcast['Blue Magic'].Physical, {})
+    sets.midcast['Blue Magic'].PhysicalMnd = set_combine(sets.midcast['Blue Magic'].Physical, {})
+    sets.midcast['Blue Magic'].PhysicalChr = set_combine(sets.midcast['Blue Magic'].Physical, {})
+    sets.midcast['Blue Magic'].PhysicalHP = set_combine(sets.midcast['Blue Magic'].Physical, {})
 
     -- Magical Spells --
 
@@ -262,7 +284,7 @@ function init_gear_sets()
         ammo = "Ghastly Tathlum +1",
         head = gear.af3_head,
         neck = "Sibyl Scarf",
-        ear1 = gear.regal_earring,
+        ear1 = "Regal Earring",
         ear2 = "Friomisi Earring",
         body = gear.af3_body,
         hands = gear.af3_hands,
@@ -280,6 +302,7 @@ function init_gear_sets()
     sets.midcast['Blue Magic'].MagicalChr = set_combine(sets.midcast['Blue Magic'].Magical, {})
     sets.midcast['Blue Magic'].MagicalVit = set_combine(sets.midcast['Blue Magic'].Magical, {})
     sets.midcast['Blue Magic'].MagicalDex = set_combine(sets.midcast['Blue Magic'].Magical, {})
+    sets.midcast['Blue Magic'].MagicalAgi = set_combine(sets.midcast['Blue Magic'].Magical, {})
 
     sets.midcast['Blue Magic'].MagicAccuracy = {
         main = "Tizona",
@@ -287,13 +310,14 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head = gear.af3_head,
         neck = "Mirage Stole +2",
-        ear1 = gear.regal_earring,
-        ear2 = gear.jse_ear2,
+        ear1 = "Regal Earring",
+        ear2 = "Crep. Earring",
         body = gear.af3_body,
         hands = gear.af3_hands,
         ring1 = { name = "Stikini Ring +1", bag = "Wardrobe" },
-        back = "Cornflower Cape",
-        waist = gear.acuity_belt,
+        ring2 = { name = "Stikini Ring +1", bag = "Wardrobe 2" },
+        back = "Null Shawl",
+        waist = "Null Belt",
         legs = gear.af3_legs,
         feet = gear.af3_feet
     }
@@ -306,8 +330,8 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head = gear.af3_head,
         neck = "Null Loop",
-        ear1 = gear.regal_earring,
-        ear2 = gear.jse_ear2,
+        ear1 = "Regal Earring",
+        ear2 = "Crep. Earring",
         body = gear.af3_body,
         hands = "Regal Cuffs",
         ring1 = "Metamor. Ring +1",
@@ -325,13 +349,15 @@ function init_gear_sets()
     sets.midcast['Enhancing Magic'] = {
         main = "Pukulatmuj +1",
         sub = "Sakpata's Sword",
+        head = gear.carmine_mask_d,
         neck = "Hoxne Torque",
-        --ear1 = "Andoaa Earring",
+        ear1 = "Andoaa Earring",
         ear2 = "Mimir Earring",
         ring1 = { name = "Stikini Ring +1", bag = "Wardrobe" },
         ring2 = { name = "Stikini Ring +1", bag = "Wardrobe 2" },
         --back = "Perimede Cape",
-        --waist = "Olympus Sash",
+        waist = "Olympus Sash",
+        legs = "Shedir Seraweels"
     }
 
     sets.midcast['Phalanx'] = set_combine(sets.midcast['Enhancing Magic'], {})
@@ -342,7 +368,7 @@ function init_gear_sets()
         { head = "Amalric Coif +1", hands = "Regal Cuffs", waist = "Emphatikos Rope", legs = "Shedir Seraweels" })
 
     sets.midcast.Stoneskin = set_combine(sets.midcast['Enhancing Magic'],
-        { legs = "Shedir Seraweels" })
+        { waist = "Siegel Sash", legs = "Shedir Seraweels" })
 
     sets.midcast.BarElement = set_combine(sets.midcast['Enhancing Magic'], { legs = "Shedir Seraweels" })
 
@@ -360,13 +386,13 @@ function init_gear_sets()
         ammo = "Staunch Tathlum +1",
         head = "Nyame Helm",
         neck = "Loricate Torque +1",
-        ear1 = gear.regal_earring,
+        ear1 = "Regal Earring",
         ear2 = "Mendi. Earring",
         body = "Vrikodara Jupon",
         hands = "Nyame Gauntlets",
         ring1 = "Naji's Loop",
         ring2 = "Menelaus's Ring",
-        --back = "Moonlight Cape",
+        back = "Oretan. Cape +1",
         waist = gear.luminary_sash,
         legs = "Nyame Flanchard",
         feet = "Nyame Sollerets"
@@ -374,7 +400,10 @@ function init_gear_sets()
 
     sets.midcast.UnlockedCure = sets.midcast.Cure
 
-    sets.midcast.Cursna = set_combine(sets.midcast.Cure, {})
+    sets.midcast.Cursna = set_combine(sets.midcast.Cure, {
+        neck = "Debilis Medallion",
+        ring1 = "Haoma's Ring"
+    })
 
     -- Physical Added Effect Spells most notably "Stun" spells --
 
@@ -384,13 +413,13 @@ function init_gear_sets()
         ammo = "Pemphredo Tathlum",
         head = "Malignance Chapeau",
         neck = "Mirage Stole +2",
-        ear1 = gear.regal_earring,
-        ear2 = gear.jse_ear2,
+        ear1 = "Regal Earring",
+        ear2 = "Crep. Earring",
         body = "Malignance Tabard",
         hands = "Malignance Gloves",
         ring1 = "Metamor. Ring +1",
         ring2 = { name = "Stikini Ring +1", bag = "Wardrobe 2" },
-        back = "Cornflower Cape",
+        back = "Null Shawl",
         waist = "Null Belt",
         legs = "Malignance Tights",
         feet = "Malignance Boots"
@@ -400,23 +429,27 @@ function init_gear_sets()
         ammo = "Staunch Tathlum +1",
         head = "Nyame Helm",
         neck = "Loricate Torque +1",
-        ear1 = gear.regal_earring,
+        ear1 = "Regal Earring",
         ear2 = "Mendi. Earring",
         body = "Vrikodara Jupon",
         hands = "Nyame Gauntlets",
         ring1 = "Naji's Loop",
         ring2 = "Menelaus's Ring",
+        back = "Oretan. Cape +1",
         waist = gear.luminary_sash,
         legs = "Nyame Flanchard",
         feet = "Nyame Sollerets"
     }
 
-    sets.midcast['Blue Magic'].UnlockedHealing = sets.midcast['Blue Magic'].Healing
+    sets.midcast['Blue Magic'].UnlockedHealing = set_combine(sets.midcast['Blue Magic'].Healing, {
+        main = "Bunzi's Rod",
+        sub = "Sakpata's Sword"
+    })
 
     sets.midcast['Blue Magic'].SkillBasedBuff = {
         --head = gear.af2_head,
         neck = "Hoxne Torque",
-        --body = gear.af1_body,
+        body = gear.af1_body,
         ring1 = { name = "Stikini Ring +1", bag = "Wardrobe" },
         ring2 = { name = "Stikini Ring +1", bag = "Wardrobe 2" },
         back = "Cornflower Cape",
@@ -530,6 +563,7 @@ function init_gear_sets()
     sets.defense.NukeLock = sets.midcast['Blue Magic'].Magical
 
     sets.Kiting = { ring2 = "Shneddick Ring" }
+    sets.latent_refresh = { waist = "Fucho-no-Obi" }
 
     -- Weapons sets
     sets.weapons.Tizona = { main = "Tizona", sub = empty }
@@ -538,7 +572,7 @@ function init_gear_sets()
     sets.weapons.Tiztongue = { main = "Tizona", sub = "Flametongue" }
     sets.weapons.MeleeClubs = { main = "Maxentius", sub = "Bunzi's Rod" }
     sets.weapons.Naegbron = { main = "Naegling", sub = gear.tp_bonus_sword }
-    sets.weapons.Naegtongue = { main = "Naegling", sub = gear.tp_bonus_sword }
+    sets.weapons.Naegtongue = { main = "Naegling", sub = "Flametongue" }
 
     -- Engaged sets
 
@@ -591,7 +625,7 @@ function init_gear_sets()
         head = "Malignance Chapeau",
         neck = "Null Loop",
         ear1 = "Telos Earring",
-        ear2 = "Telos Earring",
+        ear2 = "Crep. Earring",
         body = "Malignance Tabard",
         hands = "Malignance Gloves",
         ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
@@ -609,12 +643,12 @@ function init_gear_sets()
     sets.engaged.DT = set_combine(sets.engaged, {
         ammo = "Aurgelmir Orb +1",
         head = "Malignance Chapeau",
-        neck = "Mirage Stole +2",
-        ear1 = "Dedition Earring",
+        neck = "Null Loop",
+        ear1 = "Alabaster Earring",
         ear2 = "Telos Earring",
         body = "Malignance Tabard",
         hands = "Malignance Gloves",
-        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring1 = "Murky Ring",
         ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" },
         back = "Null Shawl",
         waist = "Sailfi Belt +1",
@@ -623,14 +657,11 @@ function init_gear_sets()
     })
 
     sets.engaged.DT.AM = set_combine(sets.engaged.DT, {
-        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
         back = gear.stp_jse_back,
     })
 
     sets.engaged.Acc.DT = set_combine(sets.engaged.DT, {
-        neck = "Mirage Stole +2",
-        ear1 = "Telos Earring",
-        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        waist = "Null Belt",
     })
 
     sets.engaged.Acc.DT.AM = set_combine(sets.engaged.Acc.DT, {

@@ -109,11 +109,11 @@ function init_gear_sets()
     sets.Knockback = {}
 
     sets.precast.JA['Berserk'] = {
-        body = gear.af3_body,
+        body = gear.af1_body, -- Berserk duration +18.
         feet = gear.af2_feet,
     }
     sets.precast.JA['Warcry'] = {
-        -- head = gear.af1_head,
+        head = gear.af2_head, -- Warcry duration +30.
     }
     sets.precast.JA['Defender'] = {
         -- hands = gear.af1_hands,

@@ -1,10 +1,9 @@
 -- Starter sets rebuilt from OWNEDGEAR.md; job/slot flags and base stats verified
 -- against Windower/Resources resources_data/items.lua and item_descriptions.lua.
--- Owned: Runeist +1 (all but the boots), the Enmity Ogma's Cape and Lexeme Blade. No Futhark/Erilaz pieces yet:
+-- Used: Runeist Coat +1 and Mitons +1, the Enmity Ogma's Cape and Lexeme Blade. No Futhark/Erilaz pieces yet:
 -- the empty aliases below are acquisition hooks, and the substitution aliases point at owned gear.
--- Sworn armor needs Superior Level 5 (a mastered job, ML0); RUN is not there yet, so it is left out.
--- Turms +1 needs Superior Level 3.
--- Agwu's is used only for its base Fast Cast / SIRD, which need no RP.
+-- RUN is mastered, so Sworn (Superior Level 5) and Turms +1 (Superior Level 3) are usable.
+-- Sworn Platemail is Path A rank 27 (Triple Attack); the other Sworn pieces are used for defense and Fast Cast.
 function character_user_job_setup()
     state.OffenseMode:options('Normal', 'Acc')
     state.HybridMode:options('Tank', 'DTLite', 'Normal', 'Leveling')
@@ -32,10 +31,10 @@ function character_user_job_setup()
     state.ExtraDefenseMode = M { ['description'] = 'Extra Defense Mode', 'None', 'MP' }
 
     -- Artifact Gear
-    gear.af1_head = "Rune. Bandeau +1" -- Regen duration. Goal: +3.
+    gear.af1_head = '' -- Runeist Bandeau +3: Regen duration. The +1 is owned but not worth its slot.
     gear.af1_body = "Runeist Coat +1" -- Vallation / Valiance duration. Goal: +3.
     gear.af1_hands = "Runeist Mitons +1" -- Gambit duration, Enhancing skill +15. Goal: +3.
-    gear.af1_legs = "Rune. Trousers +1" -- Vivacious Pulse (Divine skill +15). Goal: +3.
+    gear.af1_legs = '' -- Runeist Trousers +3: Vivacious Pulse (Divine skill). The +1 is owned but not worth its slot.
     gear.af1_feet = '' -- Runeist's Boots +3: Pflug.
     -- Relic Gear
     gear.af2_head = '' -- Futhark Bandeau +3: Battuta / Phalanx.
@@ -48,7 +47,6 @@ function character_user_job_setup()
 
     -- Missing guide gear aliases. Each alias is named for the target and points at an owned substitute.
     gear.enmity_jse_back = { name = "Ogma's Cape", augments = { 'HP+60', 'Eva.+20 /Mag. Eva.+20', 'Enmity+10', 'Damage taken-5%' } }
-    gear.embolden_back = { name = "Evasionist's Cape", augments = { 'Enmity+3', '"Embolden"+12', '"Dbl.Atk."+2' } }
     gear.tp_jse_back = "Null Shawl"                     -- Ogma's Cape (DEX / Acc+Atk / Store TP)
     gear.ws_jse_back = "Null Shawl"                     -- Ogma's Cape (STR / Acc+Atk / WSD)
     gear.tank_back = "Moonlight Cape"                   -- Ogma's Cape (HP / Eva. / Parry / DT)
@@ -101,10 +99,9 @@ function init_gear_sets()
         feet = "Nyame Sollerets"
     }
 
-    -- SIRD: Staunch 11 + Agwu's Cap 10 + Moonlight Necklace 15 + Halasz 5 + Murky 3
-    -- + Evanescence 5 + Audumbla 10 + Carmine Cuisses 20 = 79%, plus 10% from merits.
+    -- SIRD: Staunch 11 + Moonlight Necklace 15 + Halasz 5 + Murky 3
+    -- + Evanescence 5 + Audumbla 10 + Carmine Cuisses 20 = 69%, plus 10% from merits.
     sets.Enmity.SIRD = set_combine(sets.Enmity, {
-        head = "Agwu's Cap",
         ear2 = "Halasz Earring",
         body = "Nyame Mail",
         ring1 = "Murky Ring",
@@ -190,7 +187,7 @@ function init_gear_sets()
         hands = { name = "Leyline Gloves", augments = { 'Accuracy+1', 'Mag. Acc.+5', '"Mag.Atk.Bns."+5', '"Fast Cast"+1' } },
         ring1 = "Shiva Ring +1",
         ring2 = "Metamor. Ring +1",
-        back = gear.embolden_back, -- Magic Atk. Bonus +10
+        back = "Null Shawl", -- Magic Accuracy +50
         waist = "Orpheus's Sash",
         legs = "Nyame Flanchard",
         feet = "Nyame Sollerets"
@@ -200,7 +197,7 @@ function init_gear_sets()
     -- Gear for specific elemental nukes.
     sets.element.Dark = { head = "Pixie Hairpin +1", ring1 = "Archon Ring" }
 
-    -- Vivacious Pulse scales with Divine Magic skill; Runeist Trousers and the Stikini rings add it.
+    -- Vivacious Pulse scales with Divine Magic skill; the Stikini rings add it.
     sets.precast.JA['Vivacious Pulse'] = {
         head = gear.af3_head ~= '' and gear.af3_head or nil,
         legs = gear.af1_legs ~= '' and gear.af1_legs or nil,
@@ -234,14 +231,14 @@ function init_gear_sets()
         neck = "Voltsurge Torque",
         ear1 = "Etiolation Earring",
         ear2 = "Loquac. Earring",
-        body = "Agwu's Robe",
+        body = "Sworn Platemail",
         hands = { name = "Leyline Gloves", augments = { 'Accuracy+1', 'Mag. Acc.+5', '"Mag.Atk.Bns."+5', '"Fast Cast"+1' } },
         ring1 = "Kishar Ring",
         ring2 = "Prolix Ring",
         back = gear.tank_back,
         waist = "Plat. Mog. Belt",
-        legs = "Agwu's Slops",
-        feet = { name = "Carmine Greaves +1", augments = { 'Accuracy+12', 'DEX+12', 'MND+20' } }
+        legs = "Sworn Brais",
+        feet = "Sworn Sabatons"
     }
 
     -- Futhark Trousers add Inspiration Fast Cast; nothing owned enhances it yet.
@@ -273,7 +270,7 @@ function init_gear_sets()
         ear1 = "Moonshade Earring",
         ear2 = "Ishvara Earring",
         body = "Nyame Mail",
-        hands = "Meg. Gloves +2",
+        hands = "Nyame Gauntlets",
         ring1 = "Epaminondas's Ring",
         ring2 = "Ephramad's Ring",
         back = gear.ws_jse_back,
@@ -382,7 +379,7 @@ function init_gear_sets()
         back = gear.tank_back,
         waist = "Olympus Sash",
         legs = "Carmine Cuisses +1",
-        feet = { name = "Carmine Greaves +1", augments = { 'Accuracy+12', 'DEX+12', 'MND+20' } }
+        feet = "Sworn Sabatons"
     }
 
     -- No Phalanx+ gear owned (Taeon / Herculean Phalanx augments, Futhark Bandeau).
@@ -435,7 +432,7 @@ function init_gear_sets()
 
     local tank_idle = {
         ammo = "Staunch Tathlum +1",
-        head = "Nyame Helm",
+        head = "Sworn Crown",
         neck = "Loricate Torque +1",
         ear1 = "Odnowa Earring +1",
         ear2 = "Tuisto Earring",
@@ -445,8 +442,8 @@ function init_gear_sets()
         ring2 = { name = "Moonlight Ring", bag = "Wardrobe 2" },
         back = gear.tank_back,
         waist = "Plat. Mog. Belt",
-        legs = "Nyame Flanchard",
-        feet = "Nyame Sollerets"
+        legs = "Sworn Brais",
+        feet = "Sworn Sabatons"
     }
     sets.idle = set_combine(tank_idle, {
         ear2 = "Ethereal Earring",
@@ -493,14 +490,14 @@ function init_gear_sets()
     -- Engaged sets
     --------------------------------------
 
-    -- Hybrid DD default: Ayanmo body, Alabaster and Moonlight Ring keep some DT on.
+    -- Hybrid DD default: Sworn Platemail (rank 27: Triple Attack), Alabaster and Moonlight Ring keep some DT on.
     sets.engaged = {
         ammo = "Coiste Bodhar",
         head = { name = "Adhemar Bonnet +1", augments = { 'DEX+12', 'AGI+12', 'Accuracy+20' } },
         neck = "Anu Torque",
         ear1 = "Alabaster Earring",
         ear2 = "Sherida Earring",
-        body = "Ayanmo Corazza +2",
+        body = "Sworn Platemail",
         hands = { name = "Adhemar Wrist. +1", augments = { 'DEX+12', 'AGI+12', 'Accuracy+20' } },
         ring1 = "Epona's Ring",
         ring2 = { name = "Moonlight Ring", bag = "Wardrobe 2" },
@@ -516,20 +513,20 @@ function init_gear_sets()
         legs = { name = "Herculean Trousers", augments = { 'Accuracy+29', '"Triple Atk."+4', 'AGI+5', 'Attack+11' } }
     })
 
+    -- Damage taken -53% (cap -50%), so ring1 stays Epona's Ring for multi-attack.
     sets.engaged.DTLite = set_combine(sets.engaged, {
         head = "Nyame Helm",
         neck = "Null Loop",
         hands = "Nyame Gauntlets",
-        ring1 = "Murky Ring",
         legs = "Nyame Flanchard",
         feet = "Nyame Sollerets"
     })
     sets.engaged.Acc.DTLite = set_combine(sets.engaged.DTLite, { ear2 = "Telos Earring" })
 
-    -- Turms: parry recovers 100 HP, Inquartata+5, Regen+11. DT is still 64% without the Nyame pieces.
+    -- Turms: parry recovers 100 HP, Inquartata+5, Regen+11. DT stays over the 50% cap without DT pieces there.
     sets.engaged.Tank = {
         ammo = "Staunch Tathlum +1",
-        head = "Nyame Helm",
+        head = "Sworn Crown",
         neck = "Null Loop",
         ear1 = "Odnowa Earring +1",
         ear2 = "Tuisto Earring",
@@ -539,21 +536,20 @@ function init_gear_sets()
         ring2 = { name = "Moonlight Ring", bag = "Wardrobe 2" },
         back = gear.tank_back,
         waist = "Ioskeha Belt +1",
-        legs = "Nyame Flanchard",
+        legs = "Sworn Brais",
         feet = "Turms Leggings +1"
     }
     sets.engaged.Acc.Tank = sets.engaged.Tank
 
     -- Leveling: full offense for fast kills on easy mobs (built around Lycurgos).
     -- Pair with 'gs c toggle Capacity' for the Mecisto. Mantle and CP rings.
-    -- Swap the body to Sworn Platemail once RUN reaches Superior Level 5 (mastered).
     sets.engaged.Leveling = {
         ammo = "Coiste Bodhar",
         head = { name = "Adhemar Bonnet +1", augments = { 'DEX+12', 'AGI+12', 'Accuracy+20' } },
         neck = "Anu Torque",
         ear1 = "Telos Earring",
         ear2 = "Sherida Earring",
-        body = { name = "Adhemar Jacket +1", augments = { 'DEX+12', 'AGI+12', 'Accuracy+20' } },
+        body = "Sworn Platemail", -- Rank 27: Triple Attack +7%, Adhemar Jacket +1 has +4%.
         hands = { name = "Adhemar Wrist. +1", augments = { 'DEX+12', 'AGI+12', 'Accuracy+20' } },
         ring1 = "Niqmaddu Ring",
         ring2 = "Epona's Ring",
@@ -574,8 +570,7 @@ function init_gear_sets()
     sets.buff.Doom = { neck = "Nicander's Necklace", ring1 = "Purity Ring", waist = "Gishdubar Sash" }
     sets.buff.Sleep = {} -- Frenzy Sallet is not owned.
     sets.buff.Battuta = { hands = "Turms Mittens +1", feet = "Turms Leggings +1" }
-    -- Evasionist's Cape: Embolden +12; Ogma's Cape covers Enmity.
-    sets.buff.Embolden = { back = gear.embolden_back }
+    sets.buff.Embolden = {} -- Evasionist's Cape (Embolden +12) is owned but not worth its slot.
 end
 
 -- Select default macro book on initial load or subjob change.

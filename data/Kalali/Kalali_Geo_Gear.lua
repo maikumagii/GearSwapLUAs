@@ -114,9 +114,9 @@ function init_gear_sets()
 
     -- Fast cast sets for spells
 
-    -- Cap is 80%. This is 74%, or 69% when a weapon mode locks the staff out.
+    -- Cap is 80%. This is 66%, or 61% when a weapon mode locks the staff out.
     -- GEO's Elemental Celerity adds 10% for elemental magic; /RDM adds 15% (20% from subjob level 55).
-    -- Agwu's Fast Cast is a base stat, so these pieces work here without RP.
+    -- Agwu's Slops: Fast Cast is a base stat, so they work here without RP.
     sets.precast.FC = {
         main = gear.grioavolr_fc_staff, -- 5
         sub = "Khonsu",
@@ -126,8 +126,8 @@ function init_gear_sets()
         neck = "Voltsurge Torque",      -- 4
         ear1 = "Malignance Earring",    -- 4
         ear2 = "Loquac. Earring",       -- 2
-        body = "Agwu's Robe",           -- 8
-        hands = "Agwu's Gages",         -- 6
+        body = gear.merlinic_oa_body,   -- 6
+        hands = "Nyame Gauntlets",      -- 0, damage taken -7%
         ring1 = "Kishar Ring",          -- 4
         ring2 = "Prolix Ring",          -- 2
         back = gear.geo_back,           -- 7
@@ -928,12 +928,11 @@ function init_gear_sets()
     sets.TPEat = { neck = "Null Loop" }
     sets.DayIdle = {}
     sets.NightIdle = {}
-    sets.TreasureHunter = set_combine(sets.TreasureHunter, { feet = "Volte Boots" }) -- TH+1, for when the weapon mode locks the ammo slot
 
     sets.HPDown = {
         head = "Pixie Hairpin +1",
         ear1 = "Etiolation Earring",
-        ear2 = "Evans Earring",
+        ear2 = "Halasz Earring",
         body = "Nyame Mail",
         hands = "Jhakri Cuffs +2",
         ring1 = "Metamor. Ring +1",
