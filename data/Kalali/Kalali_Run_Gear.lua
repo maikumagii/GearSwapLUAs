@@ -1,6 +1,6 @@
 -- Starter sets rebuilt from OWNEDGEAR.md; job/slot flags and base stats verified
 -- against Windower/Resources resources_data/items.lua and item_descriptions.lua.
--- Used: Runeist Coat +1 and Mitons +1, the Enmity Ogma's Cape and Lexeme Blade. No Futhark/Erilaz pieces yet:
+-- Used: Runeist Coat +1 and Mitons +1, the Enmity Ogma's Cape and Epeolatry. No Futhark/Erilaz pieces yet:
 -- the empty aliases below are acquisition hooks, and the substitution aliases point at owned gear.
 -- RUN is mastered, so Sworn (Superior Level 5) and Turms +1 (Superior Level 3) are usable.
 -- Sworn Platemail is Path A rank 27 (Triple Attack); the other Sworn pieces are used for defense and Fast Cast.
@@ -13,20 +13,18 @@ function character_user_job_setup()
     state.MagicalDefenseMode:options('MDT')
     state.ResistDefenseMode:options('MEVA')
     state.IdleMode:options('Tank', 'KiteTank', 'Normal')
-    state.Weapons:options('None', 'Foreshock', 'Lexeme', 'Lycurgos', 'Naegling', 'Loxotic')
+    state.Weapons:options('Epeolatry', 'Lycurgos', 'Naegling', 'Loxotic', 'None')
     state.WeaponSets:options('Default')
-    weapon_sets = { Default = { 'None', 'Foreshock', 'Lexeme', 'Lycurgos', 'Naegling', 'Loxotic' } }
-    -- Epeolatry / Lionheart / Aettir are the target tank weapons; Foreshock Sword is the owned damage
-    -- great sword, and Lexeme Blade the owned tank one (Enmity+10, Physical damage taken II -3%).
-    default_weapons = 'Foreshock'
+    weapon_sets = { Default = { 'Epeolatry', 'Lycurgos', 'Naegling', 'Loxotic', 'None' } }
+    -- Epeolatry is the default great sword; it is also first in the list because RUN loads with the first entry.
+    default_weapons = 'Epeolatry'
     autows_list = {
-        Foreshock = 'Resolution',
-        Lexeme = 'Resolution',
+        Epeolatry = 'Dimidiation',
         Lycurgos = 'Steel Cyclone',
         Naegling = 'Savage Blade',
         Loxotic = 'Judgment'
     }
-    autows = 'Resolution'
+    autows = 'Dimidiation'
 
     state.ExtraDefenseMode = M { ['description'] = 'Extra Defense Mode', 'None', 'MP' }
 
@@ -468,8 +466,7 @@ function init_gear_sets()
     sets.TreasureHunter = { head = "Wh. Rarab Cap +1", ring1 = "Hoxne Ring", waist = "Chaac Belt" }
 
     -- Weapons sets
-    sets.weapons.Foreshock = { main = "Foreshock Sword", sub = "Utu Grip" }
-    sets.weapons.Lexeme = { main = "Lexeme Blade", sub = "Utu Grip" }
+    sets.weapons.Epeolatry = { main = "Epeolatry", sub = "Utu Grip" }
     sets.weapons.Lycurgos = { main = "Lycurgos", sub = "Utu Grip" }
     sets.weapons.Naegling = { main = "Naegling", sub = empty }
     sets.weapons.Loxotic = { main = "Loxotic Mace +1", sub = empty }
