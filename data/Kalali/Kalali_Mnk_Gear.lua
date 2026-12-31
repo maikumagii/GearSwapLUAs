@@ -5,7 +5,12 @@
 -- Aminon / Sortie:
 --   gs c aminon                 Subtle Blow TP and WS sets (HybridMode Aminon), and back off again.
 --   gs c toggle HoxneMode       Locks Hoxne Ampulla in the ammo slot. Use the item after it is on.
---   gs c toggle PenanceCallout  Party message before Penance wears off.
+--
+-- Kalali_Mnk_Extras.lua (settings are at the top of that file):
+--   gs c toggle SchereMode      Schere Earring on or off in every set. Off to tank. Alt+Backspace.
+--   gs c toggle PenanceCallout  Party messages before Penance wears off, and when it does.
+include('Kalali_Mnk_Extras.lua')
+
 function character_user_job_setup()
     state.OffenseMode:options('Normal', 'Acc', 'FullAcc')
     state.WeaponskillMode:options('Match', 'Normal', 'Acc', 'FullAcc', 'HighBuff', 'HighBuffAcc')
@@ -14,19 +19,14 @@ function character_user_job_setup()
     state.MagicalDefenseMode:options('MDT')
     state.ResistDefenseMode:options('MEVA')
     state.IdleMode:options('Normal', 'PDT')
-    -- Add 'Godhands' to the front of this list, and to default_weapons, once it is made.
-    state.Weapons:options('Karambit', 'Staff', 'Barehanded')
-    default_weapons = 'Karambit'
-    autows_list = { Karambit = 'Asuran Fists', Godhands = 'Howling Fist', Staff = 'Retribution' }
-    autows = 'Asuran Fists'
+    state.Weapons:options('Godhands', 'Staff', 'Barehanded')
+    default_weapons = 'Godhands'
+    autows_list = { Godhands = 'Howling Fist', Staff = 'Retribution' }
+    autows = 'Howling Fist'
 
     state.ExtraMeleeMode = M { ['description'] = 'Extra Melee Mode', 'None' }
 
-    state.PenanceCallout = M(true, 'Penance Callout')
-    penance_duration = 100 -- 20 seconds per Penance merit: 100 at 5/5.
-    penance_warn_at = 5    -- Seconds left when the party message goes out.
-
-    gear.jse_neck = "Mnk. Nodowa +2" -- Not augmented yet. Rank 25 adds Physical damage limit +10%.
+    gear.jse_neck = "Mnk. Nodowa +2" -- Rank 22 of 25 (2026-12-31). Rank 25 gives Physical damage limit +10%.
     gear.jse_ear2 = "Bhikku Earring +2"
 
     -- Artifact gear.
@@ -62,6 +62,7 @@ function character_user_job_setup()
     send_command('bind ^` input /ja "Boost" <me>')
     send_command('bind !` input /ja "Perfect Counter" <me>')
     send_command('bind ^backspace input /ja "Mantra" <me>')
+    send_command('bind !backspace gs c toggle SchereMode')
     send_command('bind @` gs c cycle SkillchainMode')
 
     select_default_macro_book()
@@ -72,8 +73,7 @@ function init_gear_sets()
     -- Weapons sets
     --------------------------------------
 
-    sets.weapons.Karambit = { main = "Karambit" }
-    --sets.weapons.Godhands = { main = "Godhands" }
+    sets.weapons.Godhands = { main = "Godhands" }
     sets.weapons.Staff = { main = "Kaja Staff", sub = "Umbra Strap" } -- "Xoanon": the next upgrade step
     sets.weapons.Barehanded = { main = empty }
 
@@ -162,7 +162,8 @@ function init_gear_sets()
     -- The "How to Punch Aminon" TP set, in its slot order. Missing pieces are aliases with stand-ins.
     -- Subtle Blow 17 here (Bhikku Crown 14, Schere 3) + 35 from traits (2100 JP) = capped 50.
     -- Subtle Blow II 25 (Moonbow 15, Sherida 5, Niqmaddu 5). Total 75, the cap.
-    -- Schere Earring uses 20 MP per hit, so keep an eye on MP for Flash and Foil.
+    -- Schere Earring uses 20 MP and sheds 20 enmity per hit. Turn SchereMode off to tank: Dignitary's
+    -- Earring takes its place (Subtle Blow 19 here, still capped).
     -- HoxneMode puts Hoxne Ampulla in the ammo slot.
     sets.engaged.Aminon = {
         ammo = "Coiste Bodhar",
@@ -345,7 +346,7 @@ function init_gear_sets()
     sets.precast.WS['Dragon Kick'] = set_combine(sets.precast.WS['Tornado Kick'], {})
     sets.precast.WS['Spinning Attack'] = set_combine(sets.precast.WS, {})
 
-    -- Karambit: Asuran Fists damage +50%. Not in the BG Wiki guide. It always lands the 8 hit
+    -- Asuran Fists: not in the BG Wiki guide. It always lands the 8 hit
     -- maximum, so multi-attack is wasted, and TP only adds accuracy, so there is no Moonshade.
     sets.precast.WS['Asuran Fists'] = set_combine(sets.precast.WS, {
         ear1 = "Sherida Earring",
@@ -514,7 +515,11 @@ function init_gear_sets()
     })
 
     -- Swap to these on Moonshade using WS if at 3000 TP
-    sets.MaxTP = { ear1 = "Schere Earring" }
+    -- These have to land in the slot Moonshade is in: ear2 for most weapon skills, ear1 for the two staff ones.
+    sets.MaxTP = { ear2 = "Schere Earring" }
+    sets.MaxTP['Howling Fist'] = { ear1 = "Schere Earring", ear2 = "Sherida Earring" } -- Already has Schere in ear1.
+    sets.MaxTP['Retribution'] = { ear1 = "Schere Earring" }
+    sets.MaxTP['Cataclysm'] = { ear1 = "Schere Earring" }
     sets.AccMaxTP = { ear1 = "Telos Earring" }
 
     --------------------------------------
@@ -554,34 +559,6 @@ function get_custom_wsmode(spell, spellMap, ws_mode)
         return 'Aminon'
     end
 end
-
--- Penance callout. The game does not show how long a debuff on a mob has left, so this is
--- timed from your own Chi Blast. Using Chi Blast again restarts it.
-local penance_target = nil
-local penance_warn_time = 0
-
-function user_job_aftercast(spell, spellMap, eventArgs)
-    if spell.english == 'Chi Blast' and not spell.interrupted then
-        penance_target = spell.target.id
-        penance_warn_time = os.clock() + penance_duration - penance_warn_at
-    end
-end
-
-windower.raw_register_event('prerender', function()
-    if not penance_target or os.clock() < penance_warn_time then return end
-
-    local mob = windower.ffxi.get_mob_by_id(penance_target)
-    penance_target = nil
-    if not state.PenanceCallout.value or not mob or mob.hpp == 0 then return end
-
-    local message = 'Penance wears off in ' .. penance_warn_at .. ' seconds!'
-    local party = windower.ffxi.get_party()
-    if party and party.p1 then
-        windower.chat.input('/p ' .. message)
-    else
-        add_to_chat(122, message)
-    end
-end)
 
 -- Select default macro book on initial load or subjob change.
 function select_default_macro_book()

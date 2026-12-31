@@ -8,7 +8,7 @@ Items marked † are not in the guide's MNK sets.
 
 | Done | # | Get | Used for | From |
 |---|---|---|---|---|
-| [ ] | 1 | Godhands, then R15 | TP and WS | Aeonic quest (Geas Fete) |
+| [x] | 1 | Godhands, then R15 | TP and WS | Aeonic quest (Geas Fete) |
 | [x] | 2 | Hesychast's Crown †, lowest tier | Chi Blast: Penance 25% to 35% at 5/5 merits | Melee Crown +2 and Rem's Tale Ch.1 x5 |
 | [x] | 3 | Bhikku Crown +3 | TP | Sortie |
 | [x] | 4 | Bhikku Hose +3 | TP | Sortie |
