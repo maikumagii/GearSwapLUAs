@@ -238,7 +238,7 @@ function init_gear_sets()
         hands = "Malignance Gloves",
         ring1 = { name = "Stikini Ring +1", bag = "Wardrobe" },
         ring2 = { name = "Stikini Ring +1", bag = "Wardrobe 2" },
-        waist = "Rumination Sash",
+        -- waist: Rumination Sash (MND+4) is stored; a belt with more MND would be the upgrade.
         legs = "Nyame Flanchard",
         feet = "Shukuyu Sune-Ate"
     }

@@ -114,9 +114,9 @@ function init_gear_sets()
 
     -- Fast cast sets for spells
 
-    -- Cap is 80%. This is 66%, or 61% when a weapon mode locks the staff out.
+    -- Cap is 80%. This is 59%, or 54% when a weapon mode locks the staff out.
     -- GEO's Elemental Celerity adds 10% for elemental magic; /RDM adds 15% (20% from subjob level 55).
-    -- Agwu's Slops: Fast Cast is a base stat, so they work here without RP.
+    -- Good upgrade: Agwu's Slops in legs (Fast Cast +7%, a base stat, so no RP needed). Owned but stored.
     sets.precast.FC = {
         main = gear.grioavolr_fc_staff, -- 5
         sub = "Khonsu",
@@ -132,7 +132,7 @@ function init_gear_sets()
         ring2 = "Prolix Ring",          -- 2
         back = gear.geo_back,           -- 7
         waist = "Embla Sash",           -- 5
-        legs = "Agwu's Slops",          -- 7
+        legs = "Nyame Flanchard",       -- 0, damage taken -8%
         feet = "Amalric Nails +1"       -- 6
     }
 

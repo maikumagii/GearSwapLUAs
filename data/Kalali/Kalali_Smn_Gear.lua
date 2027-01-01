@@ -347,7 +347,7 @@ function init_gear_sets()
         sub = "Elan Strap +1",
         ammo = "Sancus Sachet +1",
         head = gear.apogee_head_b,
-        neck = "Adad Amulet",
+        neck = "Sibyl Scarf",
         ear1 = "Friomisi Earring",
         ear2 = "Lugalbanda Earring",
         body = gear.af2_body,
@@ -438,7 +438,7 @@ function init_gear_sets()
         sub = "Elan Strap +1",
         ammo = "Sancus Sachet +1",
         head = gear.c_palug_crown,
-        neck = "Adad Amulet",
+        neck = gear.jse_neck, -- Upgrade: Adad Amulet (avatar Magic Accuracy+20, Magic Atk.+10), stored.
         ear1 = "Lugalbanda Earring",
         ear2 = "Evans Earring",
         body = gear.af1_body,
@@ -480,7 +480,7 @@ function init_gear_sets()
         sub = "Elan Strap +1",
         ammo = "Sancus Sachet +1",
         head = gear.apogee_head_a,
-        neck = "Adad Amulet",
+        neck = gear.jse_neck, -- Upgrade: Adad Amulet (avatar Magic Accuracy+20, Magic Atk.+10), stored.
         ear1 = "Lugalbanda Earring",
         ear2 = gear.jse_ear2,
         body = gear.af1_body,
@@ -507,7 +507,7 @@ function init_gear_sets()
         sub = "Elan Strap +1",
         ammo = "Sancus Sachet +1",
         head = gear.apogee_head_a,
-        neck = "Adad Amulet",
+        neck = gear.jse_neck, -- Upgrade: Adad Amulet (avatar Magic Accuracy+20, Magic Atk.+10), stored.
         ear1 = "Lugalbanda Earring",
         ear2 = gear.jse_ear2,
         body = gear.af1_body,

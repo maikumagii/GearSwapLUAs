@@ -1,12 +1,14 @@
 -- Starter sets rebuilt from OWNEDGEAR.md; job/slot flags and base stats verified
 -- against Windower/Resources resources_data/items.lua and item_descriptions.lua.
--- Used: Runeist Coat +1 and Mitons +1, the Enmity Ogma's Cape and Epeolatry. No Futhark/Erilaz pieces yet:
--- the empty aliases below are acquisition hooks, and the substitution aliases point at owned gear.
+-- RUN is for Odyssey Gaol and magic parties (Gambit / Rayke); PLD covers melee tanking.
+-- Used: Erilaz Galea, Leg Guards and Greaves +3, Futhark Bandeau, Coat and Trousers +1, Futhark Boots,
+-- Runeist Coat +1 and Mitons +1, the Enmity Ogma's Cape and Epeolatry.
+-- The empty aliases below are acquisition hooks, and the substitution aliases point at owned gear.
 -- RUN is mastered, so Sworn (Superior Level 5) and Turms +1 (Superior Level 3) are usable.
 -- Sworn Platemail is Path A rank 27 (Triple Attack); the other Sworn pieces are used for defense and Fast Cast.
 function character_user_job_setup()
     state.OffenseMode:options('Normal', 'Acc')
-    state.HybridMode:options('Tank', 'DTLite', 'Normal', 'Leveling')
+    state.HybridMode:options('Tank', 'TankMEVA', 'DTLite', 'Normal', 'Leveling')
     state.WeaponskillMode:options('Match', 'Normal', 'Acc')
     state.CastingMode:options('SIRD', 'Normal')
     state.PhysicalDefenseMode:options('PDT')
@@ -30,18 +32,18 @@ function character_user_job_setup()
 
     -- Artifact Gear
     gear.af1_head = '' -- Runeist Bandeau +3: Regen duration. The +1 is owned but not worth its slot.
-    gear.af1_body = "Runeist Coat +1" -- Vallation / Valiance duration. Goal: +3.
+    gear.af1_body = "Runeist Coat +1" -- Vallation / Valiance duration. Goal: +4, then also the TankMEVA body.
     gear.af1_hands = "Runeist Mitons +1" -- Gambit duration, Enhancing skill +15. Goal: +3.
     gear.af1_legs = '' -- Runeist Trousers +3: Vivacious Pulse (Divine skill). The +1 is owned but not worth its slot.
     gear.af1_feet = '' -- Runeist's Boots +3: Pflug.
     -- Relic Gear
-    gear.af2_head = '' -- Futhark Bandeau +3: Battuta / Phalanx.
-    gear.af2_body = '' -- Futhark Coat +3: Liement / Elemental Sforzo.
+    gear.af2_head = { name = "Fu. Bandeau +1", augments = { 'Enhances "Battuta" effect' } } -- Battuta / Phalanx received +5. Goal: +3.
+    gear.af2_body = { name = "Futhark Coat +1", augments = { 'Enhances "Elemental Sforzo" effect' } } -- Liement duration +3 / Elemental Sforzo. Goal: +3.
     gear.af2_hands = '' -- Futhark Mitons +3: Swordplay.
-    gear.af2_legs = '' -- Futhark Trousers +3: Inspiration / Vallation.
-    gear.af2_feet = '' -- Futhark Boots +3: Rayke.
+    gear.af2_legs = { name = "Futhark Trousers +1", augments = { 'Enhances "Inspire" effect' } } -- Inspiration / Enhancing duration +20%. Goal: +3.
+    gear.af2_feet = { name = "Futhark Boots", augments = { 'Enhances "Rayke" effect' } } -- Rayke duration. No upgrade needed.
     -- Empyrean Gear
-    gear.af3_head = '' -- Erilaz Galea +3: Vivacious Pulse / Refresh received.
+    gear.af3_head = "Erilaz Galea +3" -- Vivacious Pulse / Enhancing duration +25% / Refresh potency +4 / SIRD 20.
 
     -- Missing guide gear aliases. Each alias is named for the target and points at an owned substitute.
     gear.enmity_jse_back = { name = "Ogma's Cape", augments = { 'HP+60', 'Eva.+20 /Mag. Eva.+20', 'Enmity+10', 'Damage taken-5%' } }
@@ -49,7 +51,6 @@ function character_user_job_setup()
     gear.ws_jse_back = "Null Shawl"                     -- Ogma's Cape (STR / Acc+Atk / WSD)
     gear.tank_back = "Moonlight Cape"                   -- Ogma's Cape (HP / Eva. / Parry / DT)
     gear.emet_harness = "Passion Jacket"                -- Emet Harness +1: Enmity+10, PDT-6%
-    gear.kurys_gloves = "Nyame Gauntlets"               -- Kurys Gloves: Enmity+9, DT-2%
     gear.trux_earring = "Cryptic Earring"               -- Trux Earring: Enmity+5
     gear.eiwaz_ring = "Petrov Ring"                     -- Eiwaz Ring: Enmity+7
 
@@ -88,18 +89,20 @@ function init_gear_sets()
         ear1 = gear.trux_earring,
         ear2 = "Odnowa Earring +1",
         body = gear.emet_harness,
-        hands = gear.kurys_gloves,
+        hands = "Kurys Gloves",
         ring1 = gear.eiwaz_ring,
         ring2 = { name = "Moonlight Ring", bag = "Wardrobe 2" },
         back = gear.enmity_jse_back,
         waist = "Plat. Mog. Belt",
-        legs = "Nyame Flanchard",
-        feet = "Nyame Sollerets"
+        legs = "Eri. Leg Guards +3",
+        feet = "Erilaz Greaves +3"
     }
 
-    -- SIRD: Staunch 11 + Moonlight Necklace 15 + Halasz 5 + Murky 3
-    -- + Evanescence 5 + Audumbla 10 + Carmine Cuisses 20 = 69%, plus 10% from merits.
+    -- SIRD: Staunch 11 + Erilaz Galea 20 + Moonlight Necklace 15 + Halasz 5 + Murky 3
+    -- + Evanescence 5 + Audumbla 10 + Carmine Cuisses 20 = 89%, plus 10% from merits. 102% is the goal;
+    -- Regal Gauntlets (10) would reach it.
     sets.Enmity.SIRD = set_combine(sets.Enmity, {
+        head = gear.af3_head,
         ear2 = "Halasz Earring",
         body = "Nyame Mail",
         ring1 = "Murky Ring",
@@ -120,8 +123,8 @@ function init_gear_sets()
         ring2 = { name = "Moonlight Ring", bag = "Wardrobe 2" },
         back = gear.tank_back,
         waist = "Plat. Mog. Belt",
-        legs = "Nyame Flanchard",
-        feet = "Nyame Sollerets"
+        legs = "Eri. Leg Guards +3",
+        feet = "Erilaz Greaves +3"
     }
 
     --------------------------------------
@@ -239,7 +242,7 @@ function init_gear_sets()
         feet = "Sworn Sabatons"
     }
 
-    -- Futhark Trousers add Inspiration Fast Cast; nothing owned enhances it yet.
+    -- Inspiration Fast Cast comes from wearing Futhark Trousers for Vallation / Valiance, so nothing is needed here.
     sets.precast.FC.Inspiration = {}
 
     sets.precast.FC.DT = set_combine(sets.precast.FC, {
@@ -252,7 +255,7 @@ function init_gear_sets()
         legs = "Nyame Flanchard"
     })
 
-    sets.precast.FC['Enhancing Magic'] = set_combine(sets.precast.FC, { waist = "Siegel Sash" })
+    sets.precast.FC['Enhancing Magic'] = set_combine(sets.precast.FC, { waist = "Siegel Sash", legs = gear.af2_legs })
     sets.precast.FC.Utsusemi = set_combine(sets.precast.FC, { body = "Passion Jacket" })
     sets.precast.FC.Cure = set_combine(sets.precast.FC, {})
 
@@ -347,17 +350,17 @@ function init_gear_sets()
     sets.midcast.FastRecast.DT = set_combine(sets.Enmity.DT, {})
     sets.midcast.FastRecast.SIRD = set_combine(sets.Enmity.SIRD, {})
 
-    -- Enhancing duration pieces (Erilaz, Futhark, Embla Sash) are not owned; build for skill.
+    -- Duration +45% from Erilaz Galea and Futhark Trousers; the other slots build skill. Embla Sash is not owned.
     sets.midcast['Enhancing Magic'] = set_combine(sets.midcast.FastRecast, {
         main = "Pukulatmuj +1",
-        head = { name = "Carmine Mask +1", augments = { 'Accuracy+20', 'Mag. Acc.+12', '"Fast Cast"+4' } },
+        head = gear.af3_head,
         ear1 = "Andoaa Earring",
         ear2 = "Mimir Earring",
         hands = gear.af1_hands,
         ring1 = { name = "Stikini Ring +1", bag = "Wardrobe" },
         ring2 = { name = "Stikini Ring +1", bag = "Wardrobe 2" },
         waist = "Olympus Sash",
-        legs = "Carmine Cuisses +1"
+        legs = gear.af2_legs
     })
     sets.midcast['Enhancing Magic'].SIRD = set_combine(sets.midcast.FastRecast.SIRD, {})
 
@@ -380,9 +383,10 @@ function init_gear_sets()
         feet = "Sworn Sabatons"
     }
 
-    -- No Phalanx+ gear owned (Taeon / Herculean Phalanx augments, Futhark Bandeau).
-    sets.midcast['Phalanx'] = set_combine(sets.midcast['Enhancing Magic'], {})
-    sets.midcast['Phalanx'].SIRD = set_combine(sets.midcast.FastRecast.SIRD, {})
+    -- Phalanx received: Futhark Bandeau +5, Sworn Platemail (rank 27) +4.
+    -- The SIRD version gives up Erilaz Galea's 20% for the Bandeau.
+    sets.midcast['Phalanx'] = set_combine(sets.midcast['Enhancing Magic'], { head = gear.af2_head, body = "Sworn Platemail" })
+    sets.midcast['Phalanx'].SIRD = set_combine(sets.midcast.FastRecast.SIRD, { head = gear.af2_head, body = "Sworn Platemail" })
 
     sets.midcast['Regen'] = set_combine(sets.midcast['Enhancing Magic'], {
         head = gear.af1_head ~= '' and gear.af1_head or nil,
@@ -420,7 +424,7 @@ function init_gear_sets()
     sets.Self_Healing = { waist = "Gishdubar Sash" }
     sets.Cure_Received = { waist = "Gishdubar Sash" }
     sets.Self_Refresh = { waist = "Gishdubar Sash" }
-    sets.Phalanx_Received = {}
+    sets.Phalanx_Received = { head = gear.af2_head, body = "Sworn Platemail" }
 
     --------------------------------------
     -- Idle/resting/defense/etc sets
@@ -472,15 +476,22 @@ function init_gear_sets()
     sets.weapons.Loxotic = { main = "Loxotic Mace +1", sub = empty }
 
     -- Defense Sets
-    sets.defense.PDT = set_combine(sets.idle.Tank, { hands = "Turms Mittens +1", feet = "Turms Leggings +1" })
+    sets.defense.PDT = set_combine(sets.idle.Tank, {
+        hands = "Turms Mittens +1",
+        legs = "Eri. Leg Guards +3",
+        feet = "Turms Leggings +1"
+    })
     sets.defense.MDT = set_combine(sets.idle.Tank, {
         neck = "Warder's Charm +1",
         ring1 = "Purity Ring",
         waist = "Carrier's Sash"
     })
     sets.defense.MEVA = set_combine(sets.defense.MDT, {
+        body = "Sworn Platemail", -- Goal: Runeist Coat +4.
+        ring1 = "Murky Ring",
         back = "Null Shawl",
-        waist = "Null Belt"
+        waist = "Null Belt",
+        feet = "Erilaz Greaves +3" -- Also All resistances +35.
     })
 
     --------------------------------------
@@ -520,7 +531,8 @@ function init_gear_sets()
     })
     sets.engaged.Acc.DTLite = set_combine(sets.engaged.DTLite, { ear2 = "Telos Earring" })
 
-    -- Turms: parry recovers 100 HP, Inquartata+5, Regen+11. DT stays over the 50% cap without DT pieces there.
+    -- Parry set. Turms: parry recovers 100 HP, Inquartata+5, Regen+11. Erilaz Leg Guards: Inquartata+4, Enmity+13.
+    -- DT stays over the 50% cap without DT pieces on hands and feet.
     sets.engaged.Tank = {
         ammo = "Staunch Tathlum +1",
         head = "Sworn Crown",
@@ -531,12 +543,16 @@ function init_gear_sets()
         hands = "Turms Mittens +1",
         ring1 = "Murky Ring",
         ring2 = { name = "Moonlight Ring", bag = "Wardrobe 2" },
-        back = gear.tank_back,
+        back = gear.enmity_jse_back,
         waist = "Ioskeha Belt +1",
-        legs = "Sworn Brais",
+        legs = "Eri. Leg Guards +3",
         feet = "Turms Leggings +1"
     }
     sets.engaged.Acc.Tank = sets.engaged.Tank
+
+    -- Magic Evasion tanking: the same gear as the MEVA defense mode.
+    sets.engaged.TankMEVA = set_combine(sets.defense.MEVA, {})
+    sets.engaged.Acc.TankMEVA = sets.engaged.TankMEVA
 
     -- Leveling: full offense for fast kills on easy mobs (built around Lycurgos).
     -- Pair with 'gs c toggle Capacity' for the Mecisto. Mantle and CP rings.

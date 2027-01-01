@@ -10,10 +10,10 @@ function character_user_job_setup()
 	state.PhysicalDefenseMode:options('PDT')
 	state.MagicalDefenseMode:options('MDT')
 	state.ResistDefenseMode:options('MEVA')
-	state.Weapons:options('Savage','MpuGandring','Ruthless','Evisceration','Aeolian','Throwing','SwordThrowing','Bow','ProcWeapons')
+	state.Weapons:options('Savage','MpuGandring','Ruthless','Evisceration','Aeolian','Bow','ProcWeapons')
 	state.WeaponSets:options('Default')
 	weapon_sets = {
-		['Default'] = {'Savage','MpuGandring','Ruthless','Evisceration','Aeolian','Throwing','SwordThrowing','Bow','ProcWeapons'},
+		['Default'] = {'Savage','MpuGandring','Ruthless','Evisceration','Aeolian','Bow','ProcWeapons'},
 	}
 	default_weapons = 'Savage'
 	default_dual_weapons = 'Savage'
@@ -23,8 +23,6 @@ function character_user_job_setup()
 		['Ruthless'] = 'Ruthless Stroke', -- Stage 3 Mpu Gandring: only usable in Sortie.
 		['Evisceration'] = 'Evisceration',
 		['Aeolian'] = 'Aeolian Edge',
-		['Throwing'] = "Rudra's Storm",
-		['SwordThrowing'] = 'Savage Blade',
 		['Bow'] = 'Empyreal Arrow',
 		['ProcWeapons'] = 'Wasp Sting',
 	}
@@ -117,10 +115,11 @@ function init_gear_sets()
 	sets.weapons.Ruthless = {main="Mpu Gandring",sub="Gleti's Knife"}
 	sets.weapons.Evisceration = {main="Tauret",sub="Gleti's Knife"}
 	sets.weapons.Aeolian = {main="Tauret",sub=gear.tp_bonus_dagger} -- Tauret: Magic Damage+217
-	sets.weapons.Throwing = {main="Mpu Gandring",sub=gear.tp_bonus_dagger,range="Raider's Bmrng.",ammo=empty}
-	sets.weapons.SwordThrowing = {main="Naegling",sub=gear.tp_bonus_dagger,range="Raider's Bmrng.",ammo=empty}
+	-- Raider's Bmrng. (Dual Wield) is stored. To bring these back, also add them to state.Weapons and weapon_sets.
+	-- sets.weapons.Throwing = {main="Mpu Gandring",sub=gear.tp_bonus_dagger,range="Raider's Bmrng.",ammo=empty}
+	-- sets.weapons.SwordThrowing = {main="Naegling",sub=gear.tp_bonus_dagger,range="Raider's Bmrng.",ammo=empty}
 	sets.weapons.Bow = {main="Mpu Gandring",sub="Gleti's Knife",range="Ullr",ammo="Chapuli Arrow"}
-	sets.weapons.ProcWeapons = {main="Pukulatmuj +1",sub="Twilight Knife"}
+	sets.weapons.ProcWeapons = {main="Pukulatmuj +1",sub=empty} -- Twilight Knife is stored.
 
 	--------------------------------------
 	-- Idle/resting/defense sets
@@ -291,7 +290,8 @@ function init_gear_sets()
 		head={ name = "Adhemar Bonnet +1", augments = { 'DEX+12', 'AGI+12', 'Accuracy+20' } },
 		neck="Fotia Gorget",ear1="Sherida Earring",ear2=gear.jse_ear2,
 		body="Gleti's Cuirass",hands="Gleti's Gauntlets",ring1="Epona's Ring",ring2="Ephramad's Ring",
-		back=gear.wsd_jse_back,waist="Fotia Belt",legs="Gleti's Breeches",feet="Mummu Gamash. +2"}
+		back=gear.wsd_jse_back,waist="Fotia Belt",legs="Gleti's Breeches",feet=gear.af3_feet}
+	--  Mummu Gamash. +2                 Critical hit rate +5% feet, stored
 	--  Yetshila +1 / Odr Earring        Critical hit pieces
 	sets.precast.WS["Evisceration"].Acc = set_combine(sets.precast.WS["Evisceration"], {neck="Null Loop",ear1="Telos Earring"})
 	sets.precast.WS["Evisceration"].HighBuff = set_combine(sets.precast.WS["Evisceration"], {ammo="Crepuscular Pebble"})

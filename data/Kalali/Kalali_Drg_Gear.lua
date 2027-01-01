@@ -209,7 +209,7 @@ function init_gear_sets()
     -- Angon consumables are not in OWNEDGEAR. Add ammo="Angon" after obtaining them.
     sets.precast.JA.Angon = { hands = gear.af2_hands }
     sets.precast.JA['Ancient Circle'] = { legs = gear.af1_legs }
-    sets.precast.JA['Spirit Link'] = { head = gear.af1_head, hands = gear.af3_hands, ear1 = "Pratik Earring" }
+    sets.precast.JA['Spirit Link'] = { head = gear.af1_head, hands = gear.af3_hands } -- Upgrade: ear1 Pratik Earring ("Spirit Link"+50), stored.
     sets.precast.JA['Call Wyvern'] = { body = gear.af2_body }
     sets.precast.JA['Deep Breathing'] = { head = gear.af2_head }
     sets.precast.JA['Spirit Surge'] = { body = gear.af2_body }
@@ -225,7 +225,7 @@ function init_gear_sets()
         hands = "Gleti's Gauntlets",
         legs = "Nyame Flanchard",
         feet = "Nyame Sollerets",
-        neck = "Adad Amulet",
+        neck = "Loricate Torque +1", -- Upgrade: Adad Amulet (wyvern Magic Accuracy+20, Magic Atk.+10), stored.
         ear1 = "Alabaster Earring",
         ear2 = gear.jse_ear2,
         ring1 = "Murky Ring",

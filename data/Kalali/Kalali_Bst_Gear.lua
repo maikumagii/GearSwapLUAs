@@ -99,7 +99,7 @@ function init_gear_sets()
         head = "Nyame Helm",
         neck = "Null Loop",
         ear1 = "Ferine Earring",
-        ear2 = "Pratik Earring",
+        -- Upgrade: ear2 Pratik Earring ("Reward"+10), stored.
         body = gear.af1_body ~= '' and gear.af1_body or "Nyame Mail",
         hands = "Malignance Gloves",
         ring1 = "Metamor. Ring +1",
@@ -280,7 +280,7 @@ function init_gear_sets()
     })
 
     sets.midcast.Pet.MagicReady = set_combine(sets.midcast.Pet.WS, {
-        neck = "Adad Amulet",
+        -- Upgrade: neck Adad Amulet (pet Magic Accuracy+20, Magic Atk.+10), stored.
         ear2 = "Crep. Earring"
     })
 

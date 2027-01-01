@@ -53,8 +53,8 @@ function character_user_job_setup()
     gear.visucius_pet_tank_back  = "Null Shawl"          -- "Visucius's Mantle"
     gear.visucius_master_tp_back = "Null Shawl"          -- "Visucius's Mantle"
     gear.shulmanu_collar         = gear.jse_neck         -- "Shulmanu Collar"
-    gear.enmerkar_earring        = "Pratik Earring"      -- "Enmerkar Earring"
-    gear.handlers_earring        = "Pratik Earring"      -- "Handler's Earring +1"
+    gear.enmerkar_earring        = "Alabaster Earring"   -- "Enmerkar Earring"
+    gear.handlers_earring        = "Alabaster Earring"   -- "Handler's Earring +1"
     gear.crepuscular_earring     = gear.jse_ear2         -- "Crepuscular Earring"
     gear.c_palug_ring            = gear.varar_ring2      -- "C. Palug Ring"
     gear.incarnation_sash        = "Incarnation Sash"
@@ -465,8 +465,8 @@ function init_gear_sets()
 
     -- Midcast sets for pet actions
     sets.midcast.Pet.Cure = {
-        neck = "Adad Amulet",
-        ear1 = "Pratik Earring",
+        neck = gear.jse_neck, -- Upgrade: Adad Amulet (automaton Magic Accuracy+20, Magic Atk.+10), stored.
+        ear1 = "Alabaster Earring",
         ear2 = gear.jse_ear2,
         body = gear.af3_body,
         hands = gear.af3_hands,
@@ -478,9 +478,9 @@ function init_gear_sets()
         feet = gear.af3_feet,
     }
     sets.midcast.Pet['Enfeebling Magic'] = {
-        neck = "Adad Amulet",
+        neck = gear.jse_neck, -- Upgrade: Adad Amulet (automaton Magic Accuracy+20, Magic Atk.+10), stored.
         ear1 = "Kyrene's Earring",
-        ear2 = "Pratik Earring",
+        ear2 = "Alabaster Earring",
         body = gear.af3_body,
         hands = gear.af3_hands,
         ring1 = gear.varar_ring1,
@@ -497,7 +497,7 @@ function init_gear_sets()
     sets.midcast.Pet.PetEnmityGear = {
         head = gear.af3_head,
         neck = gear.jse_neck,
-        ear1 = "Pratik Earring",
+        ear1 = "Alabaster Earring",
         ear2 = gear.jse_ear2,
         body = gear.af3_body,
         hands = gear.af3_hands,
@@ -560,7 +560,7 @@ function init_gear_sets()
     sets.idle.Pet = {
         head = gear.af3_head,
         neck = gear.jse_neck,
-        ear1 = "Pratik Earring",
+        ear1 = "Alabaster Earring",
         ear2 = gear.jse_ear2,
         body = gear.af3_body,
         hands = gear.af3_hands,
@@ -580,7 +580,7 @@ function init_gear_sets()
     sets.idle.Pet.Engaged.Tank = set_combine(sets.midcast.Pet.PetEnmityGear, {})
     sets.idle.Pet.Engaged.Bruiser = set_combine(sets.idle.Pet.Engaged, {})
     sets.idle.Pet.Engaged.LightTank = set_combine(sets.idle.Pet.Engaged, {
-        ear1 = "Pratik Earring",
+        ear1 = "Alabaster Earring",
     })
     sets.idle.Pet.Engaged.Magic = set_combine(sets.midcast.Pet['Elemental Magic'], {})
     sets.idle.Pet.Engaged.Heal = sets.idle.Pet.Engaged.Magic

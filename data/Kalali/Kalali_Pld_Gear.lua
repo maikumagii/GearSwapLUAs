@@ -10,7 +10,7 @@ function character_user_job_setup()
     state.ResistDefenseMode:options('MEVA')
     state.IdleMode:options('Tank', 'Kiting', 'PDT', 'Block', 'MDT', 'Normal', 'Refresh')
     state.Weapons:options('BurtgangDuban', 'None', 'ExcaliburDuban', 'ExcaliburAegis',
-        'BurtgangAegis', 'BurtgangSrivatsa', 'LevanteDuban')
+        'BurtgangAegis', 'BurtgangSrivatsa')
 
     autows_list = {
         ExcaliburDuban = 'Knights of Round',
@@ -18,7 +18,6 @@ function character_user_job_setup()
         BurtgangDuban = 'Atonement',
         BurtgangAegis = 'Atonement',
         BurtgangSrivatsa = 'Atonement',
-        LevanteDuban = 'Aeolian Edge',
     }
 
     state.ExtraDefenseMode = M { ['description'] = 'Extra Defense Mode', 'None', 'MP' }
@@ -59,7 +58,8 @@ function character_user_job_setup()
     gear.fortified_ring = "Moonlight Ring"                 -- Fortified Ring
     gear.odyssean_helm = { name = "Yorium Barbuta", augments = { 'Phalanx +3' } } -- Odyssean Helm, target augment: Phalanx +5
     gear.jumalik_helm = "Chev. Armet +3"                   -- Jumalik Helm
-    gear.malevolence = "Levante Dagger"                   -- Malevolence
+    -- gear.malevolence = "Malevolence"                    -- Blank for now: the Aeolian Edge and XP sets keep the current weapon.
+    -- Levante Dagger was the substitute and is stored. To bring it back, set the alias above and restore the LevanteDuban weapon mode.
     gear.regal_gauntlets = gear.af2_hands                  -- Regal Gauntlets
     gear.orunmilas_torque = "Voltsurge Torque"             -- Orunmila's Torque
     gear.crepuscular_mail = "Sakpata's Plate"              -- Crepuscular Mail
@@ -891,7 +891,7 @@ function init_gear_sets()
     sets.weapons.BurtgangDuban = { main = "Burtgang", sub = "Duban" }
     sets.weapons.BurtgangAegis = { main = "Burtgang", sub = "Aegis" }
     sets.weapons.BurtgangSrivatsa = { main = "Burtgang", sub = "Srivatsa" }
-    sets.weapons.LevanteDuban = { main = "Levante Dagger", sub = "Duban" }
+    -- sets.weapons.LevanteDuban = { main = "Levante Dagger", sub = "Duban" }
 
     sets.defense.PDT = sets.idle.PDT
     sets.defense.MDT = sets.idle.MDT
