@@ -5,7 +5,7 @@ function character_user_job_setup()
     state.WeaponskillMode:options('Match', 'Acc', 'Proc', 'HighBuff', 'HighBuffAcc')
     state.CastingMode:options('Normal', 'Fodder', 'Proc')
     state.IdleMode:options('Normal', 'PDT', 'Refresh')
-    state.HybridMode:options('Normal', 'DT')
+    state.HybridMode:options('Normal', 'DT', 'AminonMNK')
     state.Weapons:options('Default', 'Ranged', 'Savage', 'DualWeapons',
         'DualSavageWeapons', 'DualLeadenRanged', 'DualLeadenMelee', 'DualAeolian')
     state.WeaponSets:options('Default', 'Dual')
@@ -522,6 +522,44 @@ function init_gear_sets()
     sets.precast.WS['Hot Shot'].HighBuff = set_combine(sets.precast.WS['Hot Shot'], {})
     sets.precast.WS['Hot Shot'].HighBuffAcc = set_combine(sets.precast.WS['Hot Shot'].Acc, {})
 
+    -- AminonMNK (Aminon with the MNK strat): used for every WS while HybridMode is AminonMNK, whatever the WeaponskillMode.
+    -- Subtle Blow 25: Chirich Ring +1 x2 (20), Digni. Earring (5). Keep all three to stay at 21 or more.
+    sets.precast.WS.AminonMNK = set_combine(sets.precast.WS.HighBuffAcc, {
+        ear1 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.precast.WS['Savage Blade'].AminonMNK = set_combine(sets.precast.WS['Savage Blade'].HighBuffAcc, {
+        ear1 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.precast.WS['Aeolian Edge'].AminonMNK = set_combine(sets.precast.WS['Aeolian Edge'].HighBuffAcc, {
+        ear1 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.precast.WS['Leaden Salute'].AminonMNK = set_combine(sets.precast.WS['Leaden Salute'].HighBuffAcc, {
+        ear1 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.precast.WS['Last Stand'].AminonMNK = set_combine(sets.precast.WS['Last Stand'].HighBuffAcc, {
+        ear1 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.precast.WS['Wildfire'].AminonMNK = set_combine(sets.precast.WS['Wildfire'].HighBuffAcc, {
+        ear1 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.precast.WS['Hot Shot'].AminonMNK = set_combine(sets.precast.WS['Hot Shot'].HighBuffAcc, {
+        ear1 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+
     -- Swap to these on Moonshade using WS if at 3000 TP
     sets.MaxTP = {}
     sets.AccMaxTP = {}
@@ -590,6 +628,13 @@ function init_gear_sets()
         waist = "Yemaya Belt",
         legs = "Malignance Tights",
         feet = "Malignance Boots"
+    }
+
+    -- AminonMNK: goes on over whichever ranged set is in use. Subtle Blow 25, same pieces as the TP set.
+    sets.midcast.RA.AminonMNK = {
+        ear1 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
     }
 
     sets.buff['Triple Shot'] = {
@@ -853,6 +898,35 @@ function init_gear_sets()
         legs = "Malignance Tights",
         feet = "Malignance Boots"
     }
+
+    -- AminonMNK (gs c aminon mnk): Subtle Blow 25 from Chirich Ring +1 x2 (20) and Digni. Earring (5).
+    -- The two rings alone are 20, one short of the 21 wanted here.
+    sets.engaged.Acc.AminonMNK = set_combine(sets.engaged.Acc, {
+        ear1 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.engaged.AminonMNK = sets.engaged.Acc.AminonMNK
+    sets.engaged.DW.Acc.AminonMNK = set_combine(sets.engaged.DW.Acc, {
+        ear2 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.engaged.DW.AminonMNK = sets.engaged.DW.Acc.AminonMNK
+end
+
+-- HybridMode AminonMNK forces the Subtle Blow WS sets, so TP and WS gear cannot get out of step.
+function get_custom_wsmode(spell, spellMap, ws_mode)
+    if state.HybridMode.value == 'AminonMNK' then
+        return 'AminonMNK'
+    end
+end
+
+-- Ranged attacks have no HybridMode sets, so the Subtle Blow pieces are added here.
+function user_job_post_midcast(spell, spellMap, eventArgs)
+    if spell.action_type == 'Ranged Attack' and state.HybridMode.value == 'AminonMNK' then
+        equip(sets.midcast.RA.AminonMNK)
+    end
 end
 
 -- Select default macro book on initial load or subjob change.

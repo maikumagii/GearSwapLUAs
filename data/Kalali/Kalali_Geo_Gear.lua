@@ -1,6 +1,7 @@
 function character_user_job_setup()
     -- Options: Override default values
     state.OffenseMode:options('Normal', 'Acc')
+    state.HybridMode:options('Normal', 'AminonMNK')
     state.CastingMode:options('Normal', 'Resistant', 'Fodder', 'Proc', 'OccultAcumen')
     state.WeaponskillMode:options('Match', 'Acc', 'Proc')
     state.IdleMode:options('Normal', 'PDT')
@@ -269,6 +270,33 @@ function init_gear_sets()
         feet = "Nyame Sollerets"
     }
 
+    -- AminonMNK (Aminon with the MNK strat): used for every WS while HybridMode is AminonMNK, whatever the WeaponskillMode.
+    -- Subtle Blow 25: Chirich Ring +1 x2 (20), Digni. Earring (5). Keep all three to stay at 21 or more.
+    sets.precast.WS.AminonMNK = set_combine(sets.precast.WS.Acc, {
+        ear1 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.precast.WS['Black Halo'].AminonMNK = set_combine(sets.precast.WS['Black Halo'].Acc, {
+        ear1 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.precast.WS['Judgment'].AminonMNK = set_combine(sets.precast.WS['Judgment'].Acc, {
+        ear1 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.precast.WS['Exudation'].AminonMNK = set_combine(sets.precast.WS['Exudation'].Acc, {
+        ear2 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.precast.WS['Flash Nova'].AminonMNK = set_combine(sets.precast.WS['Flash Nova'], {
+        ear2 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
 
     --------------------------------------
     -- Midcast sets
@@ -631,6 +659,14 @@ function init_gear_sets()
     sets.midcast.Impact.OccultAcumen = set_combine(sets.midcast['Elemental Magic'].OccultAcumen, {
         head = empty,
         body = "Crepuscular Cloak"
+    })
+
+    -- AminonMNK: Occult Acumen nukes with Subtle Blow 25: Chirich Ring +1 x2 (20), Digni. Earring (5).
+    sets.midcast['Elemental Magic'].AminonMNK = set_combine(sets.midcast['Elemental Magic'].OccultAcumen, {
+        ear2 = "Digni. Earring"
+    })
+    sets.midcast.Impact.AminonMNK = set_combine(sets.midcast.Impact.OccultAcumen, {
+        ear2 = "Digni. Earring"
     })
 
     sets.midcast.Dispel = {
@@ -1000,6 +1036,21 @@ function init_gear_sets()
         waist = "Windbuffet Belt +1"
     })
 
+    -- AminonMNK (gs c aminon mnk): Subtle Blow 25 from Chirich Ring +1 x2 (20) and Digni. Earring (5).
+    -- The two rings alone are 20, one short of the 21 wanted here.
+    sets.engaged.Acc.AminonMNK = set_combine(sets.engaged.Acc, {
+        ear1 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.engaged.AminonMNK = sets.engaged.Acc.AminonMNK
+    sets.engaged.DW.Acc.AminonMNK = set_combine(sets.engaged.DW.Acc, {
+        ear1 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.engaged.DW.AminonMNK = sets.engaged.DW.Acc.AminonMNK
+
     --------------------------------------
     -- Custom buff sets
     --------------------------------------
@@ -1039,6 +1090,24 @@ function extra_user_customize_idle_set(idleSet)
     end
 
     return idleSet
+end
+
+-- HybridMode AminonMNK forces the Subtle Blow WS sets, so TP and WS gear cannot get out of step.
+function get_custom_wsmode(spell, spellMap, ws_mode)
+    if state.HybridMode.value == 'AminonMNK' then
+        return 'AminonMNK'
+    end
+end
+
+-- In Occult Acumen mode, every nuke of any tier wears the Subtle Blow version while HybridMode is AminonMNK.
+function user_job_post_midcast(spell, spellMap, eventArgs)
+    if state.HybridMode.value == 'AminonMNK' and state.CastingMode.value == 'OccultAcumen' then
+        if spell.english == 'Impact' then
+            equip(sets.midcast.Impact.AminonMNK)
+        elseif spell.skill == 'Elemental Magic' then
+            equip(sets.midcast['Elemental Magic'].AminonMNK)
+        end
+    end
 end
 
 -- Select default macro book on initial load or subjob change.

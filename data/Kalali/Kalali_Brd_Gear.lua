@@ -2,7 +2,7 @@ function character_user_job_setup()
     -- Options: Override default values
     state.OffenseMode:options('Normal', 'Acc')
     state.WeaponskillMode:options('Match', 'Acc', 'HighBuff', 'HighBuffAcc', 'Proc')
-    state.HybridMode:options('Normal', 'DT')
+    state.HybridMode:options('Normal', 'DT', 'AminonMNK')
     state.CastingMode:options('Normal', 'Resistant', 'AoE')
     state.IdleMode:options('Normal', 'NoRefresh', 'DT')
     state.Weapons:options('None', 'Naegling', 'Prime', 'DualPrime', 'DualPrimeTP', --[[ 'Aeneas', 'DualWeapons',]] 'DualNaegling',
@@ -375,6 +375,39 @@ function init_gear_sets()
     -- Magical/hybrid damage and debuff landing retain their dedicated gear.
     sets.precast.WS['Aeolian Edge'].HighBuff = set_combine(sets.precast.WS['Aeolian Edge'], {})
     sets.precast.WS['Aeolian Edge'].HighBuffAcc = set_combine(sets.precast.WS['Aeolian Edge'], {})
+
+    -- AminonMNK (Aminon with the MNK strat): used for every WS while HybridMode is AminonMNK, whatever the WeaponskillMode.
+    -- Subtle Blow 25: Chirich Ring +1 x2 (20), Digni. Earring (5). Keep all three to stay at 21 or more.
+    sets.precast.WS.AminonMNK = set_combine(sets.precast.WS.HighBuffAcc, {
+        ear2 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.precast.WS['Savage Blade'].AminonMNK = set_combine(sets.precast.WS['Savage Blade'].HighBuffAcc, {
+        ear2 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.precast.WS["Rudra's Storm"].AminonMNK = set_combine(sets.precast.WS["Rudra's Storm"].HighBuffAcc, {
+        ear2 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.precast.WS['Ruthless Stroke'].AminonMNK = set_combine(sets.precast.WS['Ruthless Stroke'].HighBuffAcc, {
+        ear2 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.precast.WS['Mordant Rime'].AminonMNK = set_combine(sets.precast.WS['Mordant Rime'].HighBuffAcc, {
+        ear2 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.precast.WS['Aeolian Edge'].AminonMNK = set_combine(sets.precast.WS['Aeolian Edge'].HighBuffAcc, {
+        ear2 = "Digni. Earring",
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
 
     -- Swap to these on Moonshade using WS if at 3000 TP
     sets.MaxTP = {
@@ -809,6 +842,33 @@ function init_gear_sets()
         legs = gear.telchine_tp_legs,
         feet = gear.telchine_tp_feet
     }
+
+    -- AminonMNK (gs c aminon mnk): Subtle Blow 28 from Chirich Ring +1 x2 (20) and Volte Tights (8).
+    -- Volte Tights come from the base set. If gear.telchine_tp_legs changes, this drops to 20.
+    sets.engaged.Acc.AminonMNK = set_combine(sets.engaged.Acc, {
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.engaged.AminonMNK = sets.engaged.Acc.AminonMNK
+    sets.engaged.DW.Acc.AminonMNK = set_combine(sets.engaged.DW.Acc, {
+        ring1 = { name = "Chirich Ring +1", bag = "Wardrobe" },
+        ring2 = { name = "Chirich Ring +1", bag = "Wardrobe 2" }
+    })
+    sets.engaged.DW.AminonMNK = sets.engaged.DW.Acc.AminonMNK
+end
+
+-- HybridMode AminonMNK forces the Subtle Blow WS sets, so TP and WS gear cannot get out of step.
+function get_custom_wsmode(spell, spellMap, ws_mode)
+    if state.HybridMode.value == 'AminonMNK' then
+        return 'AminonMNK'
+    end
+end
+
+-- At 3000 TP the MaxTP sets replace both earrings. Put Digni. Earring back to keep Subtle Blow at 25.
+function user_job_post_precast(spell, spellMap, eventArgs)
+    if spell.type == 'WeaponSkill' and state.HybridMode.value == 'AminonMNK' then
+        equip({ ear2 = "Digni. Earring" })
+    end
 end
 
 -- Select default macro book on initial load or subjob change.

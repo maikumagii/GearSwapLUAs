@@ -352,14 +352,21 @@ local function user_set_aminon_addons(enabled)
     end
 end
 
-local function user_set_aminon_modes(enabled)
+-- mnk_strat: 'gs c aminon mnk'. Uses HybridMode AminonMNK on jobs that have it; MNK itself uses Aminon.
+local function user_set_aminon_modes(enabled, mnk_strat)
     local changed_modes = {}
 
     user_set_aminon_addons(enabled)
 
     if enabled then
         user_set_mode_if_available('IdleMode', 'Aminon', changed_modes)
-        user_set_mode_if_available('HybridMode', 'Aminon', changed_modes)
+        if user_mode_is_current('HybridMode', 'AminonMNK') and not mnk_strat then
+            user_set_mode_if_available('HybridMode', 'Normal', changed_modes)
+        end
+
+        if not (mnk_strat and user_set_mode_if_available('HybridMode', 'AminonMNK', changed_modes)) then
+            user_set_mode_if_available('HybridMode', 'Aminon', changed_modes)
+        end
         user_set_mode_if_available('CastingMode', 'OccultAcumen', changed_modes)
         user_set_mode_if_available('WeaponskillMode', 'HighBuffAcc', changed_modes)
         user_set_mode_if_available('OffenseMode', 'Acc', changed_modes)
@@ -1257,7 +1264,15 @@ function user_self_command(commandArgs, eventArgs)
 
     if command == 'aminon' then
         eventArgs.handled = true
-        user_set_aminon_modes(not user_aminon_modes_active())
+        local mnk_strat = commandArgs[2] and commandArgs[2]:lower() == 'mnk'
+        local active = user_aminon_modes_active()
+
+        -- 'aminon mnk' while plain Aminon is on switches over instead of turning everything off.
+        if mnk_strat and user_mode_is_available('HybridMode', 'AminonMNK') and not user_mode_is_current('HybridMode', 'AminonMNK') then
+            active = false
+        end
+
+        user_set_aminon_modes(not active, mnk_strat)
         return
     end
 
