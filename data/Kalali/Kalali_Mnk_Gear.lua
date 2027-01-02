@@ -2,6 +2,9 @@
 -- Aliases still set to nil are pieces not owned yet, so a slot that uses one is simply left out.
 -- Fill in the alias when a piece is acquired.
 --
+-- Fastest TP gain:
+--   gs c set OffenseMode TP     TP gain ahead of damage and accuracy. Set it to Normal to go back.
+--
 -- Aminon / Sortie:
 --   gs c aminon                 Subtle Blow TP and WS sets (HybridMode Aminon), and back off again.
 --   gs c toggle HoxneMode       Locks Hoxne Ampulla in the ammo slot. Use the item after it is on.
@@ -12,7 +15,7 @@
 include('Kalali_Mnk_Extras.lua')
 
 function character_user_job_setup()
-    state.OffenseMode:options('Normal', 'Acc', 'FullAcc')
+    state.OffenseMode:options('Normal', 'Acc', 'FullAcc', 'TP')
     state.WeaponskillMode:options('Match', 'Normal', 'Acc', 'FullAcc', 'HighBuff', 'HighBuffAcc')
     state.HybridMode:options('Normal', 'PDT', 'Aminon')
     state.PhysicalDefenseMode:options('PDT')
@@ -154,10 +157,30 @@ function init_gear_sets()
         waist = "Null Belt"
     })
 
+    -- OffenseMode TP: the most TP per attack round, ahead of damage and accuracy. Store TP and
+    -- multi-attack, with gear haste still capped (26%). Less accuracy than the default set.
+    -- The Store TP cape beats the Double Attack one here, and keeps Kick Attacks +10.
+    sets.engaged.TP = {
+        ammo = "Coiste Bodhar",
+        head = "Malignance Chapeau",
+        neck = gear.jse_neck, -- Kick Attacks +25. Kicks give TP too.
+        ear1 = "Sherida Earring",
+        ear2 = "Dedition Earring",
+        body = "Malignance Tabard", -- Stays on during Impetus. See user_job_customize_melee_set.
+        hands = "Adhemar Wrist. +1",
+        ring1 = "Epona's Ring",
+        ring2 = "Gere Ring",
+        back = gear.stp_back,
+        waist = "Moonbow Belt +1",
+        legs = gear.af3_legs,
+        feet = "Herculean Boots"
+    }
+
     -- Null Loop and Murky Ring take the default over the 50% DT cap.
     sets.engaged.PDT = set_combine(sets.engaged, { neck = "Null Loop", ring2 = "Murky Ring" })
     sets.engaged.Acc.PDT = set_combine(sets.engaged.Acc, { neck = "Null Loop", ring2 = "Murky Ring" })
     sets.engaged.FullAcc.PDT = set_combine(sets.engaged.FullAcc, { ring2 = "Murky Ring", waist = "Moonbow Belt +1" })
+    sets.engaged.TP.PDT = set_combine(sets.engaged.TP, { neck = "Null Loop", ring2 = "Murky Ring" })
 
     -- The "How to Punch Aminon" TP set, in its slot order. Missing pieces are aliases with stand-ins.
     -- Subtle Blow 17 here (Bhikku Crown 14, Schere 3) + 35 from traits (2100 JP) = capped 50.
@@ -182,6 +205,7 @@ function init_gear_sets()
     }
     sets.engaged.Acc.Aminon = sets.engaged.Aminon
     sets.engaged.FullAcc.Aminon = sets.engaged.Aminon
+    sets.engaged.TP.Aminon = sets.engaged.Aminon
 
     -- No Footwork TP set: Anch. Gaiters +4 are already the TP feet. Shukuyu Sune-Ate only matter
     -- when Footwork is used (sets.precast.JA['Footwork']).
@@ -551,6 +575,14 @@ function init_gear_sets()
     }
     sets.midcast.Absorb = set_combine(sets.midcast['Dark Magic'], {})
     sets.midcast.Stun = set_combine(sets.midcast['Dark Magic'], {})
+end
+
+-- Impetus normally swaps in Bhikku Cyclas +3, for damage. OffenseMode TP keeps its own body instead.
+function user_job_customize_melee_set(meleeSet)
+    if state.OffenseMode.value == 'TP' and state.HybridMode.value == 'Normal' and state.Buff['Impetus'] then
+        meleeSet = set_combine(meleeSet, { body = sets.engaged.TP.body })
+    end
+    return meleeSet
 end
 
 -- HybridMode Aminon forces the Subtle Blow WS sets, so TP and WS gear cannot get out of step.
