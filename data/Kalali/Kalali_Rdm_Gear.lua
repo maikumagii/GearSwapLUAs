@@ -820,7 +820,13 @@ function init_gear_sets()
         ammo = "Staunch Tathlum +1"]]
     }
     sets.Self_Phalanx.DW = { main = "Sakpata's Sword", sub = "Egeking" }
-    sets.Phalanx_Received = { body = "Sworn Platemail" } -- R24: Phalanx received +3
+    -- Phalanx received +13: Sworn Platemail (rank 27) 4, Taeon 3 each.
+    sets.Phalanx_Received = {
+        body = "Sworn Platemail",
+        hands = gear.taeon_phalanx_hands,
+        legs = gear.taeon_phalanx_legs,
+        feet = gear.taeon_phalanx_feet
+    }
 
     sets.midcast['Enfeebling Magic'] = {
         main = "Bunzi's Rod",

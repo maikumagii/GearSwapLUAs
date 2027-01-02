@@ -763,7 +763,7 @@ function can_use(spell)
 					windower.chat.input:schedule(4,'/ma "'..spell.english..'" '..spell.target.raw..'')
 				elseif player[consumable_bag][data.tools.toolbag_map[spell.english][language]] then --Specific toolbag in bag
 					send_command('get "'..data.tools.toolbag_map[spell.english][language]..'" '..consumable_bag..' 1')
-					windower.chat.input:schedule(1.5,'/item "'..data.tools.universal_toolbag_map[spell.english][language]..'" <me>')
+					windower.chat.input:schedule(1.5,'/item "'..data.tools.toolbag_map[spell.english][language]..'" <me>')
 					windower.chat.input:schedule(5.5,'/ma "'..spell.english..'" '..spell.target.raw..'')
 				else
 					add_to_chat(123,"Abort: You don't have the proper ninja tool available.")

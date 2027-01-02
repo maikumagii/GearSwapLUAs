@@ -37,7 +37,7 @@ function character_user_job_setup()
     gear.af1_legs = '' -- Runeist Trousers +3: Vivacious Pulse (Divine skill). The +1 is owned but not worth its slot.
     gear.af1_feet = '' -- Runeist's Boots +3: Pflug.
     -- Relic Gear
-    gear.af2_head = { name = "Fu. Bandeau +1", augments = { 'Enhances "Battuta" effect' } } -- Battuta / Phalanx received +5. Goal: +3.
+    gear.af2_head = { name = "Fu. Bandeau +3", augments = { 'Enhances "Battuta" effect' } } -- Battuta / Phalanx received +7.
     gear.af2_body = { name = "Futhark Coat +1", augments = { 'Enhances "Elemental Sforzo" effect' } } -- Liement duration +3 / Elemental Sforzo. Goal: +3.
     gear.af2_hands = '' -- Futhark Mitons +3: Swordplay.
     gear.af2_legs = { name = "Futhark Trousers +1", augments = { 'Enhances "Inspire" effect' } } -- Inspiration / Enhancing duration +20%. Goal: +3.
@@ -49,6 +49,7 @@ function character_user_job_setup()
     gear.enmity_jse_back = { name = "Ogma's Cape", augments = { 'HP+60', 'Eva.+20 /Mag. Eva.+20', 'Enmity+10', 'Damage taken-5%' } }
     gear.tp_jse_back = "Null Shawl"                     -- Ogma's Cape (DEX / Acc+Atk / Store TP)
     gear.ws_jse_back = "Null Shawl"                     -- Ogma's Cape (STR / Acc+Atk / WSD)
+    gear.embolden_back = { name = "Evasionist's Cape", augments = { 'Enmity+1', '"Embolden"+15', '"Dbl.Atk."+3', 'Damage taken-4%' } }
     gear.tank_back = "Moonlight Cape"                   -- Ogma's Cape (HP / Eva. / Parry / DT)
     gear.emet_harness = "Passion Jacket"                -- Emet Harness +1: Enmity+10, PDT-6%
     gear.trux_earring = "Cryptic Earring"               -- Trux Earring: Enmity+5
@@ -383,14 +384,27 @@ function init_gear_sets()
         feet = "Sworn Sabatons"
     }
 
-    -- Phalanx received: Futhark Bandeau +5, Sworn Platemail (rank 27) +4.
-    -- The SIRD version gives up Erilaz Galea's 20% for the Bandeau.
-    sets.midcast['Phalanx'] = set_combine(sets.midcast['Enhancing Magic'], { head = gear.af2_head, body = "Sworn Platemail" })
-    sets.midcast['Phalanx'].SIRD = set_combine(sets.midcast.FastRecast.SIRD, { head = gear.af2_head, body = "Sworn Platemail" })
+    -- Phalanx received +17: Futhark Bandeau 7, Sworn Platemail (rank 27) 4, Taeon Gloves 3, Taeon Boots 3.
+    -- Taeon Tights would add 3 more, but Futhark Trousers give Enhancing duration +20%.
+    sets.midcast['Phalanx'] = set_combine(sets.midcast['Enhancing Magic'], {
+        head = gear.af2_head,
+        body = "Sworn Platemail",
+        hands = gear.taeon_phalanx_hands,
+        feet = gear.taeon_phalanx_feet
+    })
+    -- SIRD 95%: gives up Erilaz Galea's 20% for the Bandeau, and the Taeon pieces give back 16%.
+    -- Carmine Cuisses +1 stay on for their 20%.
+    sets.midcast['Phalanx'].SIRD = set_combine(sets.midcast.FastRecast.SIRD, {
+        head = gear.af2_head,
+        body = "Sworn Platemail",
+        hands = gear.taeon_phalanx_hands,
+        feet = gear.taeon_phalanx_feet
+    })
 
     sets.midcast['Regen'] = set_combine(sets.midcast['Enhancing Magic'], {
         head = gear.af1_head ~= '' and gear.af1_head or nil,
-        neck = "Sacro Gorget"
+        neck = "Sacro Gorget",
+        waist = "Sroda Belt" -- Regen potency +20%, duration +15. MP cost +25%.
     })
     sets.midcast['Refresh'] = set_combine(sets.midcast['Enhancing Magic'], {})
     sets.midcast.Stoneskin = set_combine(sets.midcast['Enhancing Magic'], { waist = "Siegel Sash" })
@@ -417,14 +431,22 @@ function init_gear_sets()
         ear1 = "Mendi. Earring",
         body = "Vrikodara Jupon",
         ring1 = "Lebeche Ring",
+        waist = "Sroda Belt", -- Cure potency +35%, reaching the 50% cap. MP cost +25%.
         legs = "Carmine Cuisses +1"
     })
     sets.midcast['Wild Carrot'] = set_combine(sets.midcast.Cure, {})
 
-    sets.Self_Healing = { waist = "Gishdubar Sash" }
+    sets.Self_Healing = { waist = "Sroda Belt" } -- Beats Gishdubar Sash (received +10%) on your own cures.
     sets.Cure_Received = { waist = "Gishdubar Sash" }
     sets.Self_Refresh = { waist = "Gishdubar Sash" }
-    sets.Phalanx_Received = { head = gear.af2_head, body = "Sworn Platemail" }
+    -- Phalanx received +20: Futhark Bandeau 7, Sworn Platemail (rank 27) 4, Taeon 3 each.
+    sets.Phalanx_Received = {
+        head = gear.af2_head,
+        body = "Sworn Platemail",
+        hands = gear.taeon_phalanx_hands,
+        legs = gear.taeon_phalanx_legs,
+        feet = gear.taeon_phalanx_feet
+    }
 
     --------------------------------------
     -- Idle/resting/defense/etc sets
@@ -583,7 +605,7 @@ function init_gear_sets()
     sets.buff.Doom = { neck = "Nicander's Necklace", ring1 = "Purity Ring", waist = "Gishdubar Sash" }
     sets.buff.Sleep = {} -- Frenzy Sallet is not owned.
     sets.buff.Battuta = { hands = "Turms Mittens +1", feet = "Turms Leggings +1" }
-    sets.buff.Embolden = {} -- Evasionist's Cape (Embolden +12) is owned but not worth its slot.
+    sets.buff.Embolden = { back = gear.embolden_back } -- Embolden +15: duration penalty 30% -> 15%. Locked on until Embolden is used.
 end
 
 -- Select default macro book on initial load or subjob change.

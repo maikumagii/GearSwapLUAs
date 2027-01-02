@@ -722,7 +722,13 @@ function init_gear_sets()
 
     sets.Self_Healing = { waist = "Gishdubar Sash" }
     sets.Self_Refresh = { head = "Amalric Coif +1", waist = "Gishdubar Sash" }
-    sets.Phalanx_Received = {}
+    -- Phalanx received +13: Sworn Platemail (rank 27) 4, Taeon 3 each.
+    sets.Phalanx_Received = {
+        body = "Sworn Platemail",
+        hands = gear.taeon_phalanx_hands,
+        legs = gear.taeon_phalanx_legs,
+        feet = gear.taeon_phalanx_feet
+    }
 end
 
 -- Select default macro book on initial load or subjob change.

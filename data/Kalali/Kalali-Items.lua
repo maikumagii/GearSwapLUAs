@@ -30,6 +30,11 @@ gear.tvr_ring = "Ephramad's Ring"
 
 -- Geas Fete Augmented Gear
 gear.telchine_enhancing_duration_head = { name = "Telchine Cap", augments = { 'Enh. Mag. eff. dur. +10' } }
+gear.telchine_enhancing_duration_legs = { name = "Telchine Braconi", augments = { 'Enh. Mag. eff. dur. +9' } }
+gear.telchine_enhancing_duration_feet = { name = "Telchine Pigaches", augments = { 'Enh. Mag. eff. dur. +9' } }
+gear.taeon_phalanx_hands = { name = "Taeon Gloves", augments = { 'Spell interruption rate down -8%', 'Phalanx +3' } }
+gear.taeon_phalanx_legs = { name = "Taeon Tights", augments = { 'Phalanx +3' } }
+gear.taeon_phalanx_feet = { name = "Taeon Boots", augments = { 'Spell interruption rate down -8%', 'Phalanx +3' } }
 gear.chironic_macc_legs = { name = "Chironic Hose", augments = { 'CHR+6', 'Mag. Acc.+25 "Mag.Atk.Bns."+25', 'Haste+1', 'Mag. Acc.+15' } }
 gear.merlinic_oa_head = { name = "Merlinic Hood", augments = { '"Mag.Atk.Bns."+24', '"Occult Acumen"+11', 'CHR+2' } }
 gear.merlinic_oa_body = { name = "Merlinic Jubbah", augments = { 'Mag. Acc.+24', '"Occult Acumen"+11' } }

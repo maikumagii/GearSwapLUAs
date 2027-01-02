@@ -382,23 +382,23 @@ function init_gear_sets()
         head = gear.af3_head,
         -- body = { name = "Telchine Chas.", augments = { 'Enh. Mag. eff. dur. +10' } },
         back = "Bookworm's Cape",
-        -- legs = { name = "Telchine Braconi", augments = { 'Enh. Mag. eff. dur. +10' } },
-        -- feet = { name = "Telchine Pigaches", augments = { 'Enh. Mag. eff. dur. +10' } },
+        legs = gear.telchine_enhancing_duration_legs,
+        feet = gear.telchine_enhancing_duration_feet,
     })
 
 
     sets.midcast.Refresh = set_combine(sets.midcast['Enhancing Magic'], {
         head = "Amalric Coif +1",
         main = "Musa",
-        -- legs = { name = "Telchine Braconi", augments = { 'Enh. Mag. eff. dur. +10' } },
-        -- feet = { name = "Telchine Pigaches", augments = { 'Enh. Mag. eff. dur. +10' } },
+        legs = gear.telchine_enhancing_duration_legs,
+        feet = gear.telchine_enhancing_duration_feet,
     })
-    -- If Refresh potency is not needed, uncomment duration pieces here.
+    -- If Refresh potency is not needed, remove the Amalric Coif +1 to use the Telchine Cap.
 
     sets.midcast.Haste = set_combine(sets.midcast['Enhancing Magic'], {
         main = "Musa",
-        -- legs = { name = "Telchine Braconi", augments = { 'Enh. Mag. eff. dur. +10' } },
-        -- feet = { name = "Telchine Pigaches", augments = { 'Enh. Mag. eff. dur. +10' } },
+        legs = gear.telchine_enhancing_duration_legs,
+        feet = gear.telchine_enhancing_duration_feet,
     })
 
     sets.midcast.Aquaveil = set_combine(sets.midcast['Enhancing Magic'], {
@@ -420,30 +420,29 @@ function init_gear_sets()
         ring1 = { name = "Stikini Ring +1", bag = "Wardrobe" },
         ring2 = { name = "Stikini Ring +1", bag = "Wardrobe 2" },
         waist = "Embla Sash",
-        legs = "Shedir Seraweels",
-        -- legs = { name = "Telchine Braconi", augments = { 'Enh. Mag. eff. dur. +10' } },
-        -- feet = { name = "Telchine Pigaches", augments = { 'Enh. Mag. eff. dur. +10' } },
+        legs = "Shedir Seraweels", -- Bar-element resistance +15; worth more here than Telchine duration.
+        feet = gear.telchine_enhancing_duration_feet,
     })
     -- This reaches 524 in Light Arts and 454 in Dark Arts.
 
     sets.midcast.Storm = set_combine(sets.midcast['Enhancing Magic'], {
         main = "Musa",
-        -- legs = { name = "Telchine Braconi", augments = { 'Enh. Mag. eff. dur. +10' } },
-        -- feet = { name = "Telchine Pigaches", augments = { 'Enh. Mag. eff. dur. +10' } },
+        legs = gear.telchine_enhancing_duration_legs,
+        feet = gear.telchine_enhancing_duration_feet,
     })
     -- Keep Pedagogy Gown +3 over Telchine body for non-Regen enhancing duration.
     sets.midcast.Adloquium = set_combine(sets.midcast['Enhancing Magic'], {
         main = "Musa",
-        -- legs = { name = "Telchine Braconi", augments = { 'Enh. Mag. eff. dur. +10' } },
-        -- feet = { name = "Telchine Pigaches", augments = { 'Enh. Mag. eff. dur. +10' } },
+        legs = gear.telchine_enhancing_duration_legs,
+        feet = gear.telchine_enhancing_duration_feet,
     })
     sets.midcast.Phalanx = set_combine(sets.midcast['Enhancing Magic'], {
         ear1 = "Mimir Earring",
         main = "Musa",
-        -- legs = { name = "Telchine Braconi", augments = { 'Enh. Mag. eff. dur. +10' } },
-        -- feet = { name = "Telchine Pigaches", augments = { 'Enh. Mag. eff. dur. +10' } },
+        legs = gear.telchine_enhancing_duration_legs,
+        feet = gear.telchine_enhancing_duration_feet,
     })
-    -- This reaches 550 in Light Arts and 480 in Dark Arts.
+    -- Telchine legs and feet drop 36 skill, so this is 514 in Light Arts (Phalanx caps at 500) and 444 in Dark Arts.
     sets.midcast.Stoneskin = set_combine(sets.midcast['Enhancing Magic'], {
         neck = "Nodens Gorget",
         waist = "Siegel Sash",
@@ -457,16 +456,16 @@ function init_gear_sets()
     sets.midcast.Protect = set_combine(sets.midcast['Enhancing Magic'], {
         ring2 = "Sheltered Ring",
         main = "Musa",
-        -- legs = { name = "Telchine Braconi", augments = { 'Enh. Mag. eff. dur. +10' } },
-        -- feet = { name = "Telchine Pigaches", augments = { 'Enh. Mag. eff. dur. +10' } },
+        legs = gear.telchine_enhancing_duration_legs,
+        feet = gear.telchine_enhancing_duration_feet,
     })
     sets.midcast.Protectra = sets.midcast.Protect
 
     sets.midcast.Shell = set_combine(sets.midcast['Enhancing Magic'], {
         ring2 = "Sheltered Ring",
         main = "Musa",
-        -- legs = { name = "Telchine Braconi", augments = { 'Enh. Mag. eff. dur. +10' } },
-        -- feet = { name = "Telchine Pigaches", augments = { 'Enh. Mag. eff. dur. +10' } },
+        legs = gear.telchine_enhancing_duration_legs,
+        feet = gear.telchine_enhancing_duration_feet,
     })
     sets.midcast.Shellra = sets.midcast.Shell
 

@@ -1300,3 +1300,258 @@ function extra_user_setup()
 
     apply_dual_wield_weapon_defaults:schedule(1)
 end
+
+-- Incoming Phalanx: wear sets.Phalanx_Received while someone else casts Phalanx II on you, or while a
+-- party member near you casts Phalanx (self-target only) with Accession.
+-- Out of combat this is automatic when the cast starts. In combat your gear stays put.
+-- gs c phalanxready covers one Phalanx within the next 60 seconds. Use it again to cancel.
+--   Out of combat: wears the set right away and holds it until Phalanx lands, so cast speed and lag don't matter.
+--   In combat: allows the swap, but only once the cast starts.
+-- All of it works in defense modes.
+-- Jobs without sets.Phalanx_Received are unaffected. Your own casts use sets.midcast.Phalanx instead.
+local incoming_phalanx_casters = {} -- Caster ID = time to stop waiting for the cast.
+local accession_casters = {}        -- Caster ID = time Accession wears off.
+local phalanx_cast_timeout = 10
+local accession_range = 10
+local phalanx_ready_time = 60
+local phalanx_ready_until = 0
+local phalanx_set_worn = false
+
+-- Spells that use up Accession. Others, such as Haste, leave it up for the next one.
+local accession_spells = S{'Cure', 'Cure II', 'Cure III', 'Cure IV', 'Erase', 'Poisona', 'Paralyna', 'Blindna',
+    'Silena', 'Stona', 'Viruna', 'Cursna', 'Refresh', 'Adloquium', 'Phalanx', 'Stoneskin', 'Blink', 'Aquaveil',
+    'Animus Augeo', 'Animus Minuo', 'Invisible', 'Sneak', 'Deodorize', 'Embrava'}
+
+local function user_spell_uses_accession(spell)
+    local name = spell.en
+    return accession_spells:contains(name)
+        or name:match('^Protect ?[IV]*$') or name:match('^Shell ?[IV]*$') or name:match('^Regen ?[IV]*$')
+        or name:match('storm$') or name:match('storm II$')
+        or (spell.skill == 34 and (name:match('^Bar') or name:match('^En')))
+end
+
+local function user_phalanx_is_incoming()
+    for _, expires in pairs(incoming_phalanx_casters) do
+        if expires > os.clock() then return true end
+    end
+    return false
+end
+
+local function user_phalanx_in_combat()
+    return in_combat or player.status == 'Engaged'
+end
+
+local function user_phalanx_swap_allowed()
+    return phalanx_ready_until > os.clock() or not user_phalanx_in_combat()
+end
+
+local function user_should_wear_phalanx_set()
+    if user_phalanx_is_incoming() then return user_phalanx_swap_allowed() end
+    return phalanx_ready_until > os.clock() and not user_phalanx_in_combat()
+end
+
+-- Returns to normal gear if the 60 seconds ran out without a Phalanx.
+local function user_expire_phalanx_ready(ready_until)
+    if phalanx_ready_until == ready_until then
+        phalanx_ready_until = 0
+        add_to_chat(122, 'Phalanx swap expired.')
+        send_command('gs c update')
+    end
+end
+
+local function user_phalanx_landed_on_me(act, spell)
+    if not spell or (spell.en ~= 'Phalanx' and spell.en ~= 'Phalanx II') then return false end
+    for _, target in pairs(act.targets) do
+        if target.id == player.id then return true end
+    end
+    return false
+end
+
+-- The timeout passes expires, so an old timer can't end a newer cast by the same caster.
+local function user_finish_incoming_phalanx(caster_id, expires)
+    local current = incoming_phalanx_casters[caster_id]
+    if current and (not expires or expires == current) then
+        incoming_phalanx_casters[caster_id] = nil
+        send_command('gs c update')
+    end
+end
+
+local function user_phalanx_will_reach_me(caster_id, target_id, spell_name)
+    if target_id == player.id then return true end
+    if spell_name ~= 'Phalanx' or (accession_casters[caster_id] or 0) < os.clock() then return false end
+
+    local target = windower.ffxi.get_mob_by_id(target_id)
+    return target and target.in_party and math.sqrt(target.distance) <= accession_range
+end
+
+-- gs c phalanxcheck: after someone else's Phalanx lands on you, shows whether the server had already confirmed
+-- each piece of sets.Phalanx_Received. Only prints in your own chat log. Off after every reload.
+local phalanx_check_on = false
+local phalanx_check_margin = .1 -- Closer than this is too close to call.
+local phalanx_slot_names = {[0] = 'main', 'sub', 'range', 'ammo', 'head', 'body', 'hands', 'legs', 'feet', 'neck',
+    'waist', 'left_ear', 'right_ear', 'left_ring', 'right_ring', 'back'}
+local phalanx_slot_aliases = {ear1 = 'left_ear', ear2 = 'right_ear', ring1 = 'left_ring', ring2 = 'right_ring',
+    lear = 'left_ear', rear = 'right_ear', lring = 'left_ring', rring = 'right_ring'}
+local phalanx_confirmed_gear = {} -- Slot = {id = item ID, time = when the server confirmed it}.
+
+local function user_phalanx_confirm_slot(slot, bag, index, time)
+    local item = index ~= 0 and windower.ffxi.get_items(bag, index)
+    phalanx_confirmed_gear[slot] = {id = item and item.id or 0, time = time}
+end
+
+local function user_toggle_phalanx_check()
+    phalanx_check_on = not phalanx_check_on
+    phalanx_confirmed_gear = {}
+    if phalanx_check_on then
+        local worn = windower.ffxi.get_items('equipment')
+        for id = 0, 15 do
+            local slot = phalanx_slot_names[id]
+            user_phalanx_confirm_slot(slot, worn[slot .. '_bag'], worn[slot], 0)
+        end
+    end
+    add_to_chat(122, 'Phalanx timing check is now ' .. (phalanx_check_on and 'on.' or 'off.'))
+end
+
+local function user_report_phalanx_timing()
+    if not user_should_wear_phalanx_set() then
+        add_to_chat(122, 'Phalanx landed: no swap' .. (user_phalanx_in_combat() and ' (in combat, not ready).' or ' (cast start not seen).'))
+        return
+    end
+
+    local locked = {}
+    for slot in pairs(internal_disable or {}) do locked[phalanx_slot_aliases[slot] or slot] = true end
+
+    local total, on, last_time, missing = 0, 0, 0, {}
+    for set_slot, wanted in pairs(sets.Phalanx_Received) do
+        local slot = phalanx_slot_aliases[set_slot] or set_slot
+        if not locked[slot] then
+            local confirmed = phalanx_confirmed_gear[slot]
+            local item = confirmed and res.items[confirmed.id]
+            local name = (type(wanted) == 'table' and wanted.name or wanted):lower()
+            total = total + 1
+            if item and (item.en:lower() == name or item.enl:lower() == name) then
+                on = on + 1
+                last_time = math.max(last_time, confirmed.time)
+            else
+                table.insert(missing, slot)
+            end
+        end
+    end
+
+    local spare = os.clock() - last_time
+    if total == 0 then
+        add_to_chat(122, 'Phalanx landed: every slot in the set is locked.')
+    elseif on < total then
+        table.sort(missing)
+        add_to_chat(123, 'Phalanx landed LATE: ' .. on .. '/' .. total .. ' pieces on, missing ' .. table.concat(missing, ', ') .. '.')
+    elseif last_time == 0 then
+        add_to_chat(122, 'Phalanx landed: ' .. on .. '/' .. total .. ' pieces on, already worn.')
+    elseif spare < phalanx_check_margin then
+        add_to_chat(123, 'Phalanx landed: ' .. on .. '/' .. total .. ' pieces on, but too close to call.')
+    else
+        add_to_chat(122, ('Phalanx landed: %d/%d pieces on, %.1f sec to spare.'):format(on, total, spare))
+    end
+end
+
+windower.raw_register_event('incoming chunk', function(id, data)
+    if id == 0x050 and phalanx_check_on then -- Server confirming an equipment change.
+        local slot = phalanx_slot_names[data:byte(6)]
+        if slot then user_phalanx_confirm_slot(slot, data:byte(7), data:byte(5), os.clock()) end
+    end
+end)
+
+local function user_watch_incoming_phalanx(act)
+    if not player or not sets.Phalanx_Received then return end
+
+    if phalanx_set_worn and not user_should_wear_phalanx_set() then -- Combat started: go back to normal gear.
+        phalanx_set_worn = false
+        send_command('gs c update')
+    end
+
+    if act.actor_id == player.id then return end
+
+    local caster_id = act.actor_id
+    local target = act.targets[1]
+
+    if act.category == 6 then -- Job ability used.
+        local ability = res.job_abilities[act.param]
+        if ability and ability.en == 'Accession' then
+            accession_casters[caster_id] = os.clock() + 60
+        end
+    elseif act.category == 8 and act.param == 24931 then -- Spell started.
+        local spell = target and target.actions[1] and res.spells[target.actions[1].param]
+        if spell and (spell.en == 'Phalanx' or spell.en == 'Phalanx II')
+            and user_phalanx_will_reach_me(caster_id, target.id, spell.en) then
+            local expires = os.clock() + phalanx_cast_timeout
+            incoming_phalanx_casters[caster_id] = expires
+            if user_phalanx_swap_allowed() then send_command('gs c update') end
+            user_finish_incoming_phalanx:schedule(phalanx_cast_timeout, caster_id, expires)
+        end
+    elseif act.category == 8 and act.param == 28787 then -- Spell interrupted.
+        user_finish_incoming_phalanx(caster_id)
+    elseif act.category == 4 then -- Spell finished.
+        local spell = res.spells[act.param]
+        if spell and user_spell_uses_accession(spell) then
+            accession_casters[caster_id] = nil
+        end
+        if phalanx_check_on and user_phalanx_landed_on_me(act, spell) then user_report_phalanx_timing() end
+        if phalanx_ready_until > 0 and user_phalanx_landed_on_me(act, spell) then
+            phalanx_ready_until = 0
+            incoming_phalanx_casters[caster_id] = nil
+            send_command('gs c update')
+        end
+        user_finish_incoming_phalanx(caster_id)
+    end
+end
+
+windower.raw_register_event('action', user_watch_incoming_phalanx)
+
+-- Added on top of every gear update, so nothing in combat can undo it before the spell lands.
+local base_handle_equipping_gear = handle_equipping_gear
+function handle_equipping_gear(playerStatus, petStatus)
+    base_handle_equipping_gear(playerStatus, petStatus)
+
+    phalanx_set_worn = sets.Phalanx_Received ~= nil and user_should_wear_phalanx_set()
+    if phalanx_set_worn then
+        equip(sets.Phalanx_Received)
+        equip(internal_disable) -- Keeps locked weapons and other locked slots in place.
+    end
+end
+
+local base_user_self_command = user_self_command
+function user_self_command(commandArgs, eventArgs)
+    local command = commandArgs[1] and commandArgs[1]:lower() or ''
+
+    if command == 'phalanxcheck' then
+        eventArgs.handled = true
+        user_toggle_phalanx_check()
+        return
+    end
+
+    if command == 'phalanxready' then
+        if not sets.Phalanx_Received then
+            add_to_chat(123, 'This job has no sets.Phalanx_Received.')
+            eventArgs.handled = true
+        elseif phalanx_ready_until > os.clock() then
+            phalanx_ready_until = 0
+            add_to_chat(122, 'Phalanx swap cancelled.')
+        else
+            phalanx_ready_until = os.clock() + phalanx_ready_time
+            user_expire_phalanx_ready:schedule(phalanx_ready_time, phalanx_ready_until)
+            if user_phalanx_in_combat() then
+                add_to_chat(122, 'Phalanx swap ready: gear will change when the next Phalanx starts casting.')
+            else
+                add_to_chat(122, 'Phalanx gear on until Phalanx lands, up to ' .. phalanx_ready_time .. ' seconds.')
+            end
+        end
+        return -- Left unhandled so gear updates at once.
+    end
+
+    -- The library does its own Phalanx II swap, so hold that back in combat too.
+    if command == 'softequip' and commandArgs[2] == 'sets.Phalanx_Received' and not user_phalanx_swap_allowed() then
+        eventArgs.handled = true
+        return
+    end
+
+    if base_user_self_command then base_user_self_command(commandArgs, eventArgs) end
+end
